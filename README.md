@@ -3,15 +3,15 @@
 Technical product management portfolio grounded in enterprise workflows and hands-on .NET and Java engineering.
 
 - [Home](index.html) · [Work](work/index.html) · [Competencies](competencies.html) · [Experience](experience.html)
-- [Product playbook](approach.html) · [Product Evidence Lab](lab/index.html) · [About](about.html)
+- [Product playbook](approach.html) · [Product Workbench](lab/index.html) · [About](about.html)
 - [Resume HTML](assets/resumes/alireza-nobakht-technical-product-resume.html) · [PDF](assets/resumes/alireza-nobakht-technical-product-resume.pdf) · [plain text](assets/resumes/alireza-nobakht-technical-product-resume.txt)
-- [V4 implementation report](docs/portfolio-v4-report.md)
+- [V5 implementation report](docs/portfolio-v5-report.md)
 
 ## Update content and generate
 
-1. Edit [_content/portfolio.json](_content/portfolio.json) for profile, chronology, resume bullets, professional case studies and publications.
-2. Edit [_content/product.json](_content/product.json) for competencies, the product playbook, technical evidence and ERP pilot. Tie each capability to an appropriate route. Keep evidence for unconfirmed or confidential claims outside this public checkout.
-3. Label independent examples and proposed results. Review the Lab drafts before presenting them as personal demonstrated work.
+1. Edit [_content/portfolio.json](_content/portfolio.json) for the profile, dates, resume, professional cases and publications.
+2. Edit [_content/capabilities.json](_content/capabilities.json) for the eight pillars, 20 domains and 12-stage playbook. Keep each capability connected to an appropriate example and its resume group.
+3. Edit [_content/product.json](_content/product.json) for engineering cases and the ERP Workbench proposal. Keep private evidence outside the checkout. Review conceptual drafts before presenting them as personal work.
 4. Use Python 3.12 or newer. Resume export needs Chrome, Chromium or Edge and the development dependency pypdf. Pass --chrome PATH if the executable is not auto-detected.
 
 ~~~sh

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI reference assist | Alireza Nobakht</title>
+  <meta name="description" content="Conceptual evaluation plan for an assistive reference suggestion in an ERP approval pilot.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf8f1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a28">
+  <link rel="canonical" href="https://alirezanobakht2004.github.io/lab/ai-assist.html">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/portfolio.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI reference assist | Alireza Nobakht">
+  <meta property="og:description" content="Conceptual evaluation plan for an assistive reference suggestion in an ERP approval pilot.">
+  <meta property="og:url" content="https://alirezanobakht2004.github.io/lab/ai-assist.html">
+  <meta property="og:image" content="https://alirezanobakht2004.github.io/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Manager">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alirezanobakht2004.github.io/#person","name":"Alireza Nobakht","url":"https://alirezanobakht2004.github.io/","image":"https://alirezanobakht2004.github.io/assets/images/full_profile.webp","sameAs":["https://www.linkedin.com/in/alireza-nobakht-work","https://github.com/alirezanobakht2004"],"knowsAbout":["Technical Product Management","Enterprise Resource Planning","Product Discovery","C#/.NET","Java","Spring Boot","REST APIs"],"worksFor":{"@type":"Organization","name":"Top Tec · MVM Group"},"jobTitle":"Backend Developer & Software Engineer"},{"@type":"CreativeWork","@id":"https://alirezanobakht2004.github.io/lab/ai-assist.html#page","name":"AI reference assist | Alireza Nobakht","description":"Conceptual evaluation plan for an assistive reference suggestion in an ERP approval pilot.","url":"https://alirezanobakht2004.github.io/lab/ai-assist.html","author":{"@id":"https://alirezanobakht2004.github.io/#person"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html">Alireza Nobakht</a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../work/index.html">Work</a><a href="../competencies.html">Competencies</a><a href="../experience.html">Experience</a><a href="../lab/index.html" aria-current="page">Workbench</a><a href="../about.html">About</a></nav>
+    <a class="header-resume" href="../assets/resumes/alireza-nobakht-technical-product-resume.html">Resume</a>
+  </div>
+</header>
+<main id="main">
+
+<div class="shell interior"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="../lab/index.html">Product Workbench</a><span aria-current="page">AI evaluation</span></nav>
+<header class="interior-header"><p class="eyebrow">Independent conceptual draft · for review</p><h1>Should an AI assist suggest contract references?</h1><p class="hero-lede">An experiment plan for the same fictional ERP approval pilot. Compare rules-only lookup with an optional suggestion before expanding scope.</p></header>
+<div class="note"><strong>Product decision.</strong><p>Start with rules and search. Test a model only if ambiguity still causes meaningful rework and the pilot can measure improvement safely.</p></div>
+<figure class="artifact flow-art"><ol class="flow"><li><strong>Find candidates</strong><span>Use only references the current role can view</span></li><li><strong>Suggest or abstain</strong><span>Leave manual entry available if evidence is weak</span></li><li><strong>Human review</strong><span>Require confirmation and record the final choice</span></li></ol><figcaption>Conceptual human-in-the-loop workflow.</figcaption></figure>
+<div class="story">
+<section><h2>Data and feasibility</h2><p>Use de-identified or synthetic request descriptions and authorized reference candidates. Keep the evaluation set separate by project and time. Begin with a rules-only baseline and compare on the same held-out slices. The model reads candidate context within the user’s scope and cannot write the contract reference.</p></section>
+<section><h2>Evaluation and risk gates</h2><figure class="artifact"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Check</th><th role="columnheader" scope="col">Evaluate</th><th role="columnheader" scope="col">Decision</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Correctness</th><td role="cell"><span class="matrix-label" aria-hidden="true">Evaluate</span>Compare top suggestion with a reviewer-labeled reference; segment by change type and missing context.</td><td role="cell"><span class="matrix-label" aria-hidden="true">Decision</span>Prefer rules if useful suggestions do not justify the additional errors and cost.</td></tr><tr role="row"><th role="rowheader" scope="row">Safe abstention</th><td role="cell"><span class="matrix-label" aria-hidden="true">Evaluate</span>Use ambiguous, missing and inaccessible references; verify a manual path remains available.</td><td role="cell"><span class="matrix-label" aria-hidden="true">Decision</span>Disable suggestions if scope violations or unsafe guesses survive tests.</td></tr><tr role="row"><th role="rowheader" scope="row">Latency and cost</th><td role="cell"><span class="matrix-label" aria-hidden="true">Evaluate</span>Compare p95 suggestion latency and cost per accepted suggestion with the rules-only path.</td><td role="cell"><span class="matrix-label" aria-hidden="true">Decision</span>Keep suggestions optional and preserve manual entry if the dependency is slow or unavailable.</td></tr><tr role="row"><th role="rowheader" scope="row">Human control</th><td role="cell"><span class="matrix-label" aria-hidden="true">Evaluate</span>Review override behavior and inspect logged suggestion, reviewer action and model version.</td><td role="cell"><span class="matrix-label" aria-hidden="true">Decision</span>No automatic approval or permanent write. Require reviewer action.</td></tr></tbody></table><figcaption>Proposed evaluation rubric. No model, company or customer measurements are claimed.</figcaption></figure></section>
+<section><h2>Pilot and fallback</h2><p>Run offline evaluation before a limited opt-in comparison with the baseline. Review helpfulness, incorrect suggestions, override rate and operator time. Let operations turn off suggestions immediately. Investigate scope failures before any re-enable decision, and keep the manual path available throughout.</p></section>
+</div><div class="actions"><a class="button secondary" href="erp-approval.html">Return to the ERP pilot</a><a href="../work/tinyml.html">View academic AI evidence</a></div></div>
+</main>
+<footer class="shell footer">
+  <span>Alireza Nobakht</span>
+  <a href="../index.html#contact">Contact</a>
+</footer>
+</body>
+</html>

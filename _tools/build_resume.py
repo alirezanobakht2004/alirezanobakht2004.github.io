@@ -6,7 +6,7 @@ from shutil import which
 from subprocess import run
 from tempfile import TemporaryDirectory
 
-from build_site import RESUME, ROOT, resume
+from build_site import DATA, RESUME, ROOT, resume
 
 SECTIONS = (
     "Alireza Nobakht", "Core Competencies", "Professional Experience",
@@ -57,6 +57,9 @@ def verify(path):
         raise ValueError("Unexpected resume reading order.")
     if any(stack not in text for stack in ("Java/Spring Boot", "C#/.NET")):
         raise ValueError("Missing engineering foundation.")
+    normalized = " ".join(text.split())
+    if any(label not in normalized for label, _ in DATA["resumeCompetencies"]):
+        raise ValueError("Missing product competency group.")
     if len(links) < 7 or any(not link.startswith(("https://", "mailto:")) for link in links):
         raise ValueError("Missing or invalid external links in the resume.")
     return text, len(pages), len(links)

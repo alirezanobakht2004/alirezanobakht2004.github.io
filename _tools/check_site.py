@@ -9,7 +9,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
 from build_site import BASE, DATA, PAGES, RESUME, ROOT
-from product import PRODUCT
+from product import CAPABILITIES, PRODUCT
 
 
 class Page(HTMLParser):
@@ -67,13 +67,23 @@ def check_content():
         for item in entries:
             if "route" in item:
                 assert re.fullmatch(r"(?:work/|lab/)?[a-z][a-z0-9-]*\.html", item["route"]), item["route"]
-    competencies = [entry[0] for entry in PRODUCT["competencies"]]
-    assert len(competencies) == len(set(competencies)) == 11
-    assert [entry[0] for entry in PRODUCT["playbook"]] == ["Discover", "Define", "Prioritize", "Design", "Deliver", "Measure", "Improve"]
+    domains = CAPABILITIES["domains"]
+    pillars = CAPABILITIES["pillars"]
+    assert len({entry["id"] for entry in domains}) == len(domains) == 20
+    assert {entry["number"] for entry in domains} == set(range(1, 21))
+    assert len({entry["id"] for entry in pillars}) == len(pillars) == 8
+    assert {entry["pillar"] for entry in domains} == {entry["id"] for entry in pillars}
+    expected_groups = [{1, 2, 3}, {4, 5, 6}, {7, 8, 9, 20}, {15, 16, 17}, {18}, {10, 11}, {12, 13, 14}, {19}]
+    assert [{entry["number"] for entry in domains if entry["pillar"] == pillar["id"]} for pillar in pillars] == expected_groups
+    assert all(entry["confirmedByOwner"] and entry["statement"] and entry["route"] for entry in domains)
+    assert [entry[0] for entry in CAPABILITIES["lifecycle"]] == ["Strategy", "Discovery", "Research", "Requirements", "Prioritization", "Roadmap", "Design", "Delivery", "Launch", "Measurement", "Growth", "Improvement"]
+    assert [entry[0] for entry in DATA["resumeCompetencies"]] == [entry["title"] for entry in pillars]
     assert len({entry["id"] for entry in PRODUCT["flagship"]}) == len(PRODUCT["flagship"])
     for section in PRODUCT["flagship"]:
         if "rows" in section:
             assert all(len(row) == len(section["headers"]) for row in section["rows"]), section["id"]
+        if example := section.get("secondary"):
+            assert example["caption"] and all(len(row) == len(example["headers"]) for row in example["rows"]), section["id"]
     previous_start = None
     for entry in DATA["experience"]:
         start = datetime.strptime(entry["start"], "%b %Y")
@@ -110,6 +120,8 @@ def main():
         assert json.loads(schema)["@graph"][0]["@type"] == "Person", route
         pages[path] = page
 
+    competencies = pages[ROOT / "competencies.html"]
+    assert {entry["id"] for entry in CAPABILITIES["domains"] + CAPABILITIES["pillars"]} <= set(competencies.ids)
     downloads = set()
     for path, page in pages.items():
         for href in page.links + page.images:

@@ -1,11 +1,11 @@
 {
   "profile": {
     "name": "Alireza Nobakht",
-    "role": "Technical Product Management",
-    "title": "Technical Product Manager | Enterprise Software and APIs",
-    "tagline": "Product decisions for complex workflows",
-    "intake": "I turn operational needs into clear requirements and system behavior. My work spans EPC ERP, operations platforms and connected field software, with hands-on C#/.NET and Java/Spring Boot experience.",
-    "summary": "Technical product professional with 3+ years of software engineering experience across enterprise ERP, operations platforms and connected field software. Translates workflow and user constraints into requirements, role-based rules and API contracts. Uses hands-on C#/.NET and Java/Spring Boot to assess feasibility, clarify dependencies and validate delivery behavior.",
+    "role": "Technical Product Manager",
+    "title": "Technical Product Manager | Product Strategy & Delivery",
+    "tagline": "Technical Product Manager",
+    "intake": "I define and deliver technically feasible products for enterprise workflows, APIs and connected systems. Hands-on .NET and Java engineering informs how I scope work, manage dependencies and evaluate product decisions.",
+    "summary": "Technical Product Manager with 3+ years of hands-on software engineering across enterprise ERP, operational platforms and connected field software. Brings product strategy, requirements, delivery and measurement capabilities to complex workflows, grounded in C#/.NET, Java/Spring Boot, API design, data and systems thinking.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
     "url": "https://alirezanobakht2004.github.io/",
@@ -35,16 +35,16 @@
   },
   "about": [
     [
-      "Enterprise workflows",
-      "At Top Tec I contribute to EPC ERP across engineering and selected commercial processes. The product questions show up in the business rules: what can change, which records it affects, and what constraints the delivery team must preserve."
+      "Product decisions in technical systems",
+      "At Top Tec I contribute to EPC ERP across engineering and selected commercial processes. At Hiromap, access rules shaped what administrators could do, and intermittent connectivity shaped what surveyors needed to complete locally."
     ],
     [
       "Behavior at the point of use",
-      "At Hiromap, authorization rules determined what administrators could do, and unreliable connectivity determined what surveyors had to complete locally. I turn constraints like those into observable workflow behavior and testable API contracts."
+      "I turn operating constraints into observable workflow behavior and testable API contracts. For field software, that means preserving local work and explaining recovery. For an integration, it means defining the contract before coupling downstream teams to it."
     ],
     [
-      "Product direction",
-      "My focus is technical product management for enterprise software, platform products and APIs. I bring hands-on engineering to scope decisions, dependency analysis, release quality and the evidence needed to judge a change."
+      "Professional focus",
+      "Enterprise software, ERP, B2B SaaS, API platforms and AI-enabled products. I evaluate product options against user behavior, business constraints and the engineering work needed to deliver them reliably."
     ]
   ],
   "value": [
@@ -68,24 +68,25 @@
       "short": "Top Tec · MVM Group",
       "start": "Aug 2026",
       "end": "Present",
-      "web": "I contribute to engineering modules and selected commercial processes in an enterprise ERP for engineering, procurement and construction (EPC). My work uses C#, ASP.NET Core, EF Core and SQL Server.",
+      "web": "I build backend capabilities for an ERP used in engineering, procurement and construction (EPC). My work covers engineering and selected commercial processes using C#, ASP.NET Core, EF Core and SQL Server.",
       "resume": [
-        "Implement ASP.NET Core capabilities for engineering workflows in an engineering, procurement and construction ERP.",
-        "Contribute to selected commercial ERP processes, accounting for the contractual, legal and financial context of the workflow.",
-        "Develop application and data changes with C#, EF Core and SQL Server within the existing ERP."
+        "Develop ASP.NET Core capabilities for engineering workflows in an enterprise engineering, procurement and construction (EPC) ERP.",
+        "Translate engineering workflow needs into backend application behavior within the existing ERP.",
+        "Contribute to selected commercial ERP processes in their contractual, legal and financial context.",
+        "Implement and persist C# application changes using EF Core and SQL Server."
       ],
       "details": [
         [
           "Business workflows",
-          "The ERP brings engineering execution and selected commercial processes into a common environment. Contractual, legal and financial context informs the business rules the software has to preserve."
+          "I work across engineering and selected commercial processes in an EPC ERP. Contractual, legal and financial context informs how existing records, decisions and process boundaries must be preserved."
         ],
         [
           "Functional contribution",
-          "Work on backend capabilities that support engineering workflows and selected commercial processes. Keep application behavior aligned with the existing ERP process rather than treating a module as an isolated feature."
+          "Contribute to backend behavior in engineering and selected commercial workflows. The work takes place within an existing ERP, where application changes need to preserve established business records and process boundaries."
         ],
         [
           "Engineering foundation",
-          "Implement .NET backend changes and work with EF Core and SQL Server to persist workflow data within the existing application."
+          "Develop application and persistence changes in a .NET stack. Enterprise records and commercial context make data consistency and downstream dependencies relevant to scope."
         ]
       ],
       "id": "top-tec"
@@ -102,8 +103,9 @@
       "resume": [
         "Designed API contracts and dashboard data flows for Hiro across device, manufacturing, inventory and repair workflows.",
         "Implemented role and device ownership checks to enforce permitted actions in backend workflows.",
-        "Designed offline Java/Android capture, coordinate validation, local caching and Spring Boot synchronization for field surveyors.",
-        "Implemented progress, retry and resume behavior across Android, desktop tools and firmware for connected-device transfers."
+        "Structured Java/Android field capture for coordinates, notes and images, with local validation and Spring Boot synchronization.",
+        "Implemented progress, retry and resume for device transfers across Android, desktop tools and firmware.",
+        "Built Spring Boot and PostgreSQL/PostGIS services for survey upload, spatial queries and map visualization."
       ],
       "details": [
         [
@@ -121,6 +123,10 @@
         [
           "Connected tools",
           "Implemented progress, retry and resume behavior across Android, desktop and firmware."
+        ],
+        [
+          "Field data management",
+          "Built Java/Spring Boot services for geospatial survey workflows, using PostgreSQL/PostGIS for storage and spatial querying."
         ]
       ],
       "id": "hiromap"
@@ -254,7 +260,14 @@
         ]
       ],
       "measure": "Baseline time to find and resolve an operational exception by domain. Compare the median and 90th percentile before and after a workflow change, and monitor unauthorized-action errors separately.",
-      "reflection": "A shared operations view only helps if the underlying domains agree on what needs attention. The dashboard and the rules that produce its signals need to evolve together."
+      "reflection": "A shared operations view only helps if the underlying domains agree on what needs attention. The dashboard and the rules that produce its signals need to evolve together.",
+      "implications": "An administrator needs reliable ownership and status before they can act. A consistent contract across workflows makes it easier to keep permissions and dashboard signals aligned with the underlying records.",
+      "links": [
+        "requirements",
+        "architecture",
+        "security",
+        "analytics"
+      ]
     },
     {
       "id": "field",
@@ -307,7 +320,14 @@
         ]
       ],
       "measure": "Track validation failures per 100 observations, median time from local capture to successful sync, and the share of pending records older than one shift. Segment by connectivity and app version.",
-      "reflection": "Offline behavior is part of the core user journey. Capture, validation and sync each need distinct feedback and a clear definition of completion."
+      "reflection": "Offline behavior is part of the core user journey. Capture, validation and sync each need distinct feedback and a clear definition of completion.",
+      "implications": "Offline capture changes the workflow itself. Coordinate validation belongs at the moment of data entry, while synchronization needs a distinct state that tells a surveyor when a record is safe to leave.",
+      "links": [
+        "discovery",
+        "ux",
+        "data",
+        "infrastructure"
+      ]
     },
     {
       "id": "tender",
@@ -361,7 +381,13 @@
           "Return a documented response to the caller"
         ]
       ],
-      "acceptance": "Given a tender whose current state does not permit submissions, a vendor’s bid request is rejected without creating a bid. The response explains the lifecycle error in the documented format."
+      "acceptance": "Given a tender whose current state does not permit submissions, a vendor’s bid request is rejected without creating a bid. The response explains the lifecycle error in the documented format.",
+      "implications": "State and access decisions determine who can progress a procurement action and what history is available later. The reference product makes those rules explicit so new client behavior can be tested against them.",
+      "links": [
+        "delivery",
+        "requirements",
+        "business"
+      ]
     },
     {
       "id": "travel",
@@ -414,6 +440,12 @@
           "Role-specific actions",
           "Apply customer, vendor or admin permissions"
         ]
+      ],
+      "implications": "Consumers need a recognizable booking path across modes, while each transport type still enforces its own conditions. Keeping shared behavior separate from mode-specific rules reduces coupling when one mode changes.",
+      "links": [
+        "architecture",
+        "platform",
+        "ux"
       ]
     },
     {
@@ -451,7 +483,6 @@
   "resumeProjects": [
     "tender",
     "travel",
-    "geo",
     "ledger"
   ],
   "research": {
@@ -568,7 +599,7 @@
         ],
         [
           "Minimum useful release",
-          "Provide a documented read endpoint, a sandbox response, versioned fields, scoped access, and stable error codes. Include examples for unknown orders, temporary failures and permissions."
+          "Provide a scoped sandbox and a versioned status read such as GET /v1/orders/{orderId}/status. Return order ID, a normalized status and its last update time. Provide stable responses for invalid credentials, inaccessible orders, rate limits and temporary failures, with retry guidance where appropriate."
         ],
         [
           "Acceptance criteria",
@@ -583,6 +614,14 @@
           "Measure time to first successful sandbox call, share of partners completing the quickstart, support requests per integration and successful request rate. Review error categories before investing in more endpoints."
         ]
       ],
+      "decisionRecord": {
+        "headers": ["Choice", "Product and system trade-off", "Revisit when"],
+        "rows": [
+          ["Polling with a documented limit", "Simple onboarding and retries. Consumer freshness varies with polling frequency.", "Excess request volume or missed freshness needs recur across partners."],
+          ["Signed webhooks", "Faster updates with additional delivery, verification, replay and duplicate-handling work.", "Partner evidence shows they can consume events and freshness warrants the cost."]
+        ],
+        "caption": "Proposed integration decision for a fictional API. The first release uses polling."
+      },
       "diagram": [
         [
           "Quickstart",
@@ -601,12 +640,36 @@
   ],
   "resumeCompetencies": [
     [
-      "Product and business",
-      "Workflow analysis, requirements, role and state modeling, acceptance criteria and operational constraints."
+      "Product Strategy & Discovery",
+      "Product vision, opportunity framing, and user and customer research."
     ],
     [
-      "Technical product",
-      "API contracts, offline workflows, data validation, integration dependencies and technical feasibility."
+      "Requirements & Product Planning",
+      "Business analysis, acceptance criteria, MVP prioritization and roadmapping."
+    ],
+    [
+      "Product Execution & Leadership",
+      "Agile product management, delivery, stakeholder coordination and facilitation."
+    ],
+    [
+      "Analytics, Business & Growth",
+      "KPI design, experimentation, commercial evaluation and go-to-market planning."
+    ],
+    [
+      "User Experience & Product Design",
+      "User flows, workflow behavior and feedback in error and offline states."
+    ],
+    [
+      "Technical Product & Architecture",
+      "Software engineering, architecture, API contracts and platform product decisions."
+    ],
+    [
+      "Infrastructure, Data & Security",
+      "Cloud and DevOps considerations, SQL/data modeling, security, privacy and compliance."
+    ],
+    [
+      "AI Product Management",
+      "Feasibility, model evaluation, human review and fallback trade-offs."
     ]
   ]
 }

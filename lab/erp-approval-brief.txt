@@ -3,7 +3,8 @@ Independent conceptual draft · for review
 Fictional workflow and assumptions. No claims about employer processes or delivered results.
 
 Strategy and trade-offs
-The pilot targets single-project contract change requests where missing context and unclear assignment may create avoidable rework. Its objective is to shorten review time while preserving financial controls and auditability. A shared inbox is cheaper but leaves status invisible. A broad workflow platform raises migration and integration cost. A scoped rules-based approval flow targets the uncertainty directly.
+The product vision is a single, auditable path from an engineering change to a commercial decision. For project engineers and reviewers, a useful first release makes the next owner visible and preserves work if required context is missing. Compare the three options below against the main bottleneck before investing in platform-wide automation.
+Decision table for a fictional commercial workflow.
 Option | Value | Trade-off
 Shared inbox and template | Fast to test | Weak ownership and audit visibility
 Rules-based pilot | Visible owner, validation and traceable decisions | Requires identity and contract lookup
@@ -11,25 +12,40 @@ Full ERP automation | Wider integration coverage | High migration cost before th
 
 Discovery and user journey
 Start with project engineers, commercial reviewers and audit representatives. Ask participants to walk through their latest change request, show where they checked ownership, and explain what triggered a return. Observe submission, review and rework. Compare these accounts against anonymized event records. Treat missing references and unassigned review as hypotheses until the baseline confirms them.
+Illustrative artifact for the proposed pilot.
 User or JTBD | Question | Evidence to collect
 Submitter | Can I send a complete change without losing a draft? | Walkthrough, missing-field reasons and draft recovery
 Reviewer | Can I verify context and make a traceable decision? | Assignment delay, reference checks and return reasons
 Auditor | Can I reconstruct who made a decision and when? | Audit event coverage for each transition
+Interview prompts and assumption map for the proposed discovery round.
+Workflow step | Neutral interview prompt | Evidence and decision
+Prepare | Walk me through the last change. Where did you find the contract reference? | If returns rarely involve missing context, deprioritize validation prompts.
+Submit and wait | How did you find out who had the request? Show the last instance. | If event history shows most avoidable time before assignment, prioritize queue ownership.
+Review and return | Show the last change you sent back. What was missing? | Compare explanations with event records before changing return reasons or terminology.
 
 PRD and traceability
 MVP scope covers one change type, one project team and a read-only contract lookup. Finance posting, multi-company routing and automated pricing are deferred. Store the draft if validation fails. Enforce scoped authorization and record state transitions with actor and timestamp. Use version checks for concurrent edits and minimize sensitive fields in telemetry.
+Illustrative artifact for the proposed pilot.
 Requirement / story | Acceptance behavior | Outcome signal
 R1 · Save and submit a draft | A missing reference preserves the draft and explains the next action | Returns for missing information
 R2 · Decide as assigned reviewer | Unauthorized or stale updates change no state. A return requires a reason | Unassigned dwell time and decision errors
 R3 · Trace a decision | Each accepted transition records actor, prior state, next state and time | Auditable transition coverage
 R4 · Recover from an outage | Failed contract lookup blocks submission while allowing draft editing | Lookup failure and draft recovery
+State and authorization rules for a fictional change request.
+Transition | Authorized actor and guard | After transition
+Draft → Submitted | Submitter has project access and a valid reference | Lock the submitted version and record submission
+Submitted → Assigned | Operations assigns an eligible commercial reviewer | Record ownership and start the review timer
+Assigned → Approved or Rejected | Assigned reviewer holds scope and the latest version | Persist decision and audit event together
+Assigned → Returned → Submitted | Reviewer supplies a reason; submitter revises and resubmits | Keep prior history and start a new review cycle
 
 Prioritization and roadmap
 Build the required-field check before optional reporting. Pilot the review queue only if baseline evidence shows assignment delays. In this illustrative RICE example, reach means requests per month, impact uses a 0.5–3 scale, and effort is person-weeks. Scores are hypotheses, rounded for comparison.
+Illustrative artifact for the proposed pilot.
 Release decision | Dependency | Gate
 Now · Precheck and draft preservation | Contract lookup and request identity | Test failure paths and draft recovery
 Next · Assignment and audit pilot | Approval policy and role mapping | Baseline supports the problem and UAT passes
 Later · Escalations and wider adoption | Stable review windows and queue ownership | Pilot improves cycle time without weakening guardrails
+Fictional RICE inputs and scores for comparing candidate scope.
 Illustrative candidate | Reach × impact × confidence ÷ effort | Score
 Required-field precheck | 80 × 2 × 0.8 ÷ 2 | 64
 Ownership queue | 60 × 2 × 0.6 ÷ 4 | 18
@@ -37,30 +53,68 @@ Escalations | 40 × 1 × 0.5 ÷ 5 | 4
 
 Stakeholders, delivery and rollout
 Split delivery into request validation, review ownership and measurement. The first sprint goal is a complete draft-to-review path for one change type. Agree the state rules before frontend integration. In UAT, rehearse missing references, race conditions, delegation, outages and audit review. Pilot behind a flag. If audit or authorization checks fail, pause intake to the new flow and reconcile open requests against recorded transitions before routing them back.
+Illustrative artifact for the proposed pilot.
 Decision or risk | Accountable role | Control
 Scope and acceptance | Product owner in the exercise | Decision log and change review
 Contract meaning | Commercial lead | Confirm reference and approval rules
 Authorization and audit failure | Engineering lead | Block rollout and investigate
 Pilot readiness | Operations lead | UAT sign-off, support contact and rollback rehearsal
+Pilot gates and stakeholder handoffs for the exercise.
+Gate | Lead and handoff | Pass condition
+Scope lock | Product and commercial leads consult engineering and inform operations | Reference requirements, permissions and deferred work are recorded.
+UAT | Operations leads with project submitters, reviewers and engineering | Invalid access, stale edits and lookup outages behave as specified.
+Rollout | Operations owns pilot activation and support; engineering owns disablement | Roles mapped, state reconciled and rollback rehearsed.
+
+Pilot launch and adoption
+Recruit one engineering and commercial review group. Before enabling the pilot, confirm roles, support ownership and the route back to the existing process. Publish a one-page guide and triage confusion after the first review cycle. Expand in cohorts only when eligible users complete the core path and support load remains sustainable.
+Illustrative artifact for the proposed pilot.
+Adoption checkpoint | What to check | Decision
+Eligible | Requests of the pilot type within the selected project | Set the denominator before launch
+Activated | Eligible submitter completes a valid first request | Investigate validation friction before expansion
+First value | Reviewer records the first valid decision | Check wait time and authorization errors
+Return and retention | Submitter returns with a second eligible request or completes a returned one | Separate actual return opportunities from raw activity
 
 KPI tree and baseline
 Use median and p90 time from submission to terminal decision as the lagging signals. Decompose time into assignment, review and rework. Before rollout, measure the same request type during a comparable period. Compare pilot and baseline cohorts using the same definitions and disclose volume or complexity differences. Do not use missing events as evidence of improvement.
+Illustrative artifact for the proposed pilot.
 Signal | Definition | Events / guardrail
 Cycle time | Submission to terminal decision; exclude drafts | submitted, approved, rejected
 Rework | Share of submitted requests returned at least once | returned(reason_category)
 Assignment dwell | Submission to first eligible reviewer assignment | assigned
 Control guardrails | Complete audit trails and zero unreviewed permission failures | state_changed, access_denied
+Dashboard concept and comparison rules. Targets follow discovery and a reliable baseline.
+Dashboard view | Readout | Decision or safeguard
+Outcome / OKR | Median and p90 submission-to-decision time; decompose waiting and rework | Use comparable cases and publish volume and missing-event coverage.
+Workflow funnel | Eligible → submitted → assigned → decided, segmented by request type | Investigate the first meaningful drop before adding features.
+Pilot comparison | Run one cohort against a comparable baseline with the same outcome definitions | Document mix, novelty and seasonal effects before attributing a change to the pilot.
+Stop criteria | Audit coverage, unauthorized actions and unresolved requests | Stop rollout if audit events or access rules fail; reconcile records before resuming.
 
 Business value and adoption
 Compare existing email and spreadsheets, configurable ERP changes and a standalone workflow tool on traceability, data duplication and onboarding cost. Estimate monthly time saved as eligible requests × avoided returns per request × minutes per return. Compare with implementation, training and support costs. Start with one review group, a short onboarding guide and a named escalation contact. Expand only after readiness and adoption are observable.
+Alternative analysis for a fictional buyer. Scope, integration cost and operating value need validation.
+Alternative | Adoption profile | Commercial implication
+Existing inbox and spreadsheets | Low onboarding effort for the first team | Manual status checks and weak decision traceability increase operating work.
+Extend ERP | A bounded pilot can reuse reference and identity services | Integration effort buys one workflow and reduces duplicated records.
+Standalone workflow tool | Broader configuration and larger onboarding surface | Compare licensing, migration and reconciliation before committing.
+Planning model with variables rather than invented savings.
+Input | Calculation or source | Decision
+Monthly operating value | Eligible requests × avoided rework per request × time per return × labor rate | Estimate with baseline records and pilot observations.
+Cost of ownership | Implementation, training, support and dependency costs | Use approved internal estimates before evaluating payback.
+Adoption owners | Operations trains and supports users; commercial leads sponsor expansion | Expand when review quality and operating workload are sustainable.
 
 API and system context
 The request service reads contract references, checks role scope and commits state plus its audit event together. Use retry-safe submission identifiers, explicit conflict responses and a versioned API contract. Prefer a read-only dependency for the first release. Avoid copying contract values into events. If the dependency is unavailable, retain drafts and surface a retryable error.
+Illustrative artifact for the proposed pilot.
 Boundary | Contract | Failure handling
 Request client | Submit reference and draft version | Explain validation or conflict without dropping the draft
 Contract lookup | Read eligible reference | Timeout blocks submission; draft remains editable
 Review service | Authorize and persist transition | Duplicate submission or stale update returns a stable result
 Audit and reporting | Read recorded transitions and event timestamps | Reconcile pilot records before wider rollout
+Architecture decision record for the pilot’s dependency boundary.
+Option | Implication | Reconsider when
+Read existing contract summary | Preserves the source of truth and keeps the write boundary small | Lookup latency or availability repeatedly blocks eligible requests.
+Copy contract records | Offers more control over reads; increases reconciliation and privacy exposure | A cache can meet freshness and authorization requirements with a bounded scope.
+Automate downstream posting | Removes manual steps but widens the financial and rollback blast radius | An independently approved pilot demonstrates stable rules and audit coverage.
 
 Outcome and next iteration
 The output of this exercise is a proposed pilot and its acceptance, rollout and measurement artifacts. No deployment or result is claimed. If assignment dwell remains dominant, test ownership visibility before introducing escalations. If returns cluster around reference terminology, improve the prompt and validate it with submitters. Pause expansion if audit coverage or permission handling degrades.

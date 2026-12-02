@@ -1,179 +1,9 @@
 {
-  "competencies": [
-    [
-      "strategy",
-      "Product vision and strategy",
-      "Define the outcome and the smallest release worth testing.",
-      "Independent exercise",
-      "Compare a rules-first approval pilot with a broader ERP rollout using decision gates.",
-      "Opportunity brief · outcome roadmap",
-      "lab/erp-approval.html#strategy",
-      "Approval pilot strategy"
-    ],
-    [
-      "discovery",
-      "Discovery and research",
-      "Turn workflow uncertainty into questions that can be answered.",
-      "Professional contribution + draft plan",
-      "Offline Survey reflects a known connectivity constraint. The approval study proposes interviews and workflow observation.",
-      "Journey mapping · assumption map · interview guide",
-      "work/offline-survey.html#scope",
-      "Offline Survey and field constraints"
-    ],
-    [
-      "requirements",
-      "Requirements and business analysis",
-      "Make roles, transitions, validation and exception behavior explicit.",
-      "Professional contribution",
-      "Designed API contracts and access rules across Hiro administration workflows. Tender demonstrates testable lifecycle rules.",
-      "Workflow modeling · acceptance criteria · OpenAPI",
-      "hiro-operations-management-platform.html#requirements",
-      "Hiro requirements"
-    ],
-    [
-      "prioritization",
-      "Prioritization and roadmapping",
-      "Sequence by user impact, delivery cost and dependencies.",
-      "Independent exercise",
-      "Compare prechecks, reviewer assignment, exports and escalations, then set conditions for reordering.",
-      "Impact versus effort · RICE · Now/Next/Later",
-      "lab/enterprise-prioritization.html",
-      "Enterprise prioritization exercise"
-    ],
-    [
-      "delivery",
-      "Delivery and quality",
-      "Connect requirements to tests, integration dependencies and release readiness.",
-      "Engineering delivery + draft plan",
-      "Tender uses OpenAPI and automated tests. The approval pilot illustrates UAT and rollback gates.",
-      "Contract testing · UAT planning · release readiness",
-      "work/tender-management.html#architecture",
-      "Tender implementation and validation"
-    ],
-    [
-      "stakeholders",
-      "Stakeholder coordination",
-      "Make ownership, decisions and escalation paths visible.",
-      "Independent exercise",
-      "The ERP example gives each design decision a named accountable role and a route to escalation.",
-      "Responsibility mapping · decision log",
-      "lab/erp-approval.html#delivery",
-      "Stakeholder and delivery plan"
-    ],
-    [
-      "analytics",
-      "Product analytics and measurement",
-      "Define a metric, denominator and guardrails before judging a release.",
-      "Professional dashboard work + draft plan",
-      "Hiro surfaced operational signals. The approval study defines a baseline and proposed measures for cycle time, rework and audit coverage.",
-      "SQL · event taxonomy · KPI tree",
-      "lab/erp-approval.html#measurement",
-      "Approval measurement plan"
-    ],
-    [
-      "business",
-      "Business and commercial context",
-      "Evaluate operational value alongside adoption cost and control requirements.",
-      "Professional context + draft analysis",
-      "Top Tec work spans engineering and selected commercial ERP processes. The approval study models time savings and rollout cost.",
-      "EPC ERP · cost-benefit model · process mapping",
-      "experience.html#top-tec",
-      "Top Tec ERP experience"
-    ],
-    [
-      "ux",
-      "UX and design collaboration",
-      "Specify what people see when a system is offline, blocked or waiting.",
-      "Professional workflow design",
-      "Offline Survey makes local capture, validation and later synchronization distinct user states.",
-      "User journey · validation feedback · failure states",
-      "work/offline-survey.html#artifacts",
-      "Offline journey and feedback"
-    ],
-    [
-      "technical",
-      "Technical product management",
-      "Assess API, data, permissions and reliability trade-offs before committing scope.",
-      "Professional engineering + portfolio project",
-      ".NET and Java work spans ERP, operational APIs, geospatial services and offline delivery. LedgerFlow illustrates event-driven boundaries.",
-      "C#/.NET · Java/Spring Boot · REST/OpenAPI · SQL",
-      "work/ledgerflow.html",
-      "LedgerFlow architecture evidence"
-    ],
-    [
-      "ai",
-      "AI and emerging technologies",
-      "Frame an AI feature around a routing decision, evaluation and fallback.",
-      "Academic project",
-      "TinyML compares local and cloud inference paths for gesture recognition. Evaluation implications are identified as design questions.",
-      "Edge–cloud feasibility · feature transfer · evaluation design",
-      "work/tinyml.html",
-      "TinyML graduation project"
-    ]
-  ],
-  "playbook": [
-    [
-      "Discover",
-      "Identify who is blocked and why the current workflow fails.",
-      "Journey, constraints, assumption register",
-      "Observe representative workflows with operators. Establish which failures matter before proposing features.",
-      "work/offline-survey.html#scope",
-      "Field constraints"
-    ],
-    [
-      "Define",
-      "Turn the operating problem into testable behavior.",
-      "Roles, states, acceptance criteria",
-      "Model valid transitions, rejected requests and what each role can see. Confirm exceptions with domain owners.",
-      "work/tender-management.html#artifacts",
-      "Tender rules"
-    ],
-    [
-      "Prioritize",
-      "Choose the smallest coherent release.",
-      "MVP scope and gated roadmap",
-      "Compare impact, effort and risk. Identify the data that would reverse the order.",
-      "lab/enterprise-prioritization.html",
-      "Prioritization exercise"
-    ],
-    [
-      "Design",
-      "Agree on user feedback and system contracts.",
-      "Workflow, API and failure-state examples",
-      "Walk through edge cases with engineering and design. Prefer consistent behavior across clients.",
-      "lab/api-product-brief.html",
-      "API product brief"
-    ],
-    [
-      "Deliver",
-      "Connect scope to quality gates and rollout.",
-      "Acceptance tests, UAT and rollback checklist",
-      "Resolve blocking dependencies and agree who can pause a rollout.",
-      "lab/erp-approval.html#delivery",
-      "Pilot release plan"
-    ],
-    [
-      "Measure",
-      "Establish whether the workflow improved.",
-      "Baseline, events, KPI tree and guardrails",
-      "Use reliable denominators and compare like-for-like cohorts. Flag missing or biased data.",
-      "lab/erp-approval.html#measurement",
-      "Measurement plan"
-    ],
-    [
-      "Improve",
-      "Use the evidence to decide what changes next.",
-      "Decision log and next experiment",
-      "Review failed cases and trade off fixing a core path against widening scope.",
-      "lab/erp-approval.html#iteration",
-      "Iteration decision gates"
-    ]
-  ],
   "flagship": [
     {
       "id": "strategy",
       "title": "Strategy and trade-offs",
-      "copy": "The pilot targets single-project contract change requests where missing context and unclear assignment may create avoidable rework. Its objective is to shorten review time while preserving financial controls and auditability. A shared inbox is cheaper but leaves status invisible. A broad workflow platform raises migration and integration cost. A scoped rules-based approval flow targets the uncertainty directly.",
+      "copy": "The product vision is a single, auditable path from an engineering change to a commercial decision. For project engineers and reviewers, a useful first release makes the next owner visible and preserves work if required context is missing. Compare the three options below against the main bottleneck before investing in platform-wide automation.",
       "headers": [
         "Option",
         "Value",
@@ -195,7 +25,8 @@
           "Wider integration coverage",
           "High migration cost before the main bottleneck is understood"
         ]
-      ]
+      ],
+      "caption": "Decision table for a fictional commercial workflow."
     },
     {
       "id": "discovery",
@@ -222,7 +53,32 @@
           "Can I reconstruct who made a decision and when?",
           "Audit event coverage for each transition"
         ]
-      ]
+      ],
+      "secondary": {
+        "caption": "Interview prompts and assumption map for the proposed discovery round.",
+        "headers": [
+          "Workflow step",
+          "Neutral interview prompt",
+          "Evidence and decision"
+        ],
+        "rows": [
+          [
+            "Prepare",
+            "Walk me through the last change. Where did you find the contract reference?",
+            "If returns rarely involve missing context, deprioritize validation prompts."
+          ],
+          [
+            "Submit and wait",
+            "How did you find out who had the request? Show the last instance.",
+            "If event history shows most avoidable time before assignment, prioritize queue ownership."
+          ],
+          [
+            "Review and return",
+            "Show the last change you sent back. What was missing?",
+            "Compare explanations with event records before changing return reasons or terminology."
+          ]
+        ]
+      }
     },
     {
       "id": "requirements",
@@ -254,7 +110,37 @@
           "Failed contract lookup blocks submission while allowing draft editing",
           "Lookup failure and draft recovery"
         ]
-      ]
+      ],
+      "secondary": {
+        "caption": "State and authorization rules for a fictional change request.",
+        "headers": [
+          "Transition",
+          "Authorized actor and guard",
+          "After transition"
+        ],
+        "rows": [
+          [
+            "Draft → Submitted",
+            "Submitter has project access and a valid reference",
+            "Lock the submitted version and record submission"
+          ],
+          [
+            "Submitted → Assigned",
+            "Operations assigns an eligible commercial reviewer",
+            "Record ownership and start the review timer"
+          ],
+          [
+            "Assigned → Approved or Rejected",
+            "Assigned reviewer holds scope and the latest version",
+            "Persist decision and audit event together"
+          ],
+          [
+            "Assigned → Returned → Submitted",
+            "Reviewer supplies a reason; submitter revises and resubmits",
+            "Keep prior history and start a new review cycle"
+          ]
+        ]
+      }
     },
     {
       "id": "roadmap",
@@ -283,6 +169,7 @@
         ]
       ],
       "secondary": {
+        "caption": "Fictional RICE inputs and scores for comparing candidate scope.",
         "headers": [
           "Illustrative candidate",
           "Reach × impact × confidence ÷ effort",
@@ -337,6 +224,63 @@
           "Operations lead",
           "UAT sign-off, support contact and rollback rehearsal"
         ]
+      ],
+      "secondary": {
+        "caption": "Pilot gates and stakeholder handoffs for the exercise.",
+        "headers": [
+          "Gate",
+          "Lead and handoff",
+          "Pass condition"
+        ],
+        "rows": [
+          [
+            "Scope lock",
+            "Product and commercial leads consult engineering and inform operations",
+            "Reference requirements, permissions and deferred work are recorded."
+          ],
+          [
+            "UAT",
+            "Operations leads with project submitters, reviewers and engineering",
+            "Invalid access, stale edits and lookup outages behave as specified."
+          ],
+          [
+            "Rollout",
+            "Operations owns pilot activation and support; engineering owns disablement",
+            "Roles mapped, state reconciled and rollback rehearsed."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "launch",
+      "title": "Pilot launch and adoption",
+      "copy": "Recruit one engineering and commercial review group. Before enabling the pilot, confirm roles, support ownership and the route back to the existing process. Publish a one-page guide and triage confusion after the first review cycle. Expand in cohorts only when eligible users complete the core path and support load remains sustainable.",
+      "headers": [
+        "Adoption checkpoint",
+        "What to check",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Eligible",
+          "Requests of the pilot type within the selected project",
+          "Set the denominator before launch"
+        ],
+        [
+          "Activated",
+          "Eligible submitter completes a valid first request",
+          "Investigate validation friction before expansion"
+        ],
+        [
+          "First value",
+          "Reviewer records the first valid decision",
+          "Check wait time and authorization errors"
+        ],
+        [
+          "Return and retention",
+          "Submitter returns with a second eligible request or completes a returned one",
+          "Separate actual return opportunities from raw activity"
+        ]
       ]
     },
     {
@@ -369,12 +313,90 @@
           "Complete audit trails and zero unreviewed permission failures",
           "state_changed, access_denied"
         ]
-      ]
+      ],
+      "secondary": {
+        "caption": "Dashboard concept and comparison rules. Targets follow discovery and a reliable baseline.",
+        "headers": [
+          "Dashboard view",
+          "Readout",
+          "Decision or safeguard"
+        ],
+        "rows": [
+          [
+            "Outcome / OKR",
+            "Median and p90 submission-to-decision time; decompose waiting and rework",
+            "Use comparable cases and publish volume and missing-event coverage."
+          ],
+          [
+            "Workflow funnel",
+            "Eligible → submitted → assigned → decided, segmented by request type",
+            "Investigate the first meaningful drop before adding features."
+          ],
+          [
+            "Pilot comparison",
+            "Run one cohort against a comparable baseline with the same outcome definitions",
+            "Document mix, novelty and seasonal effects before attributing a change to the pilot."
+          ],
+          [
+            "Stop criteria",
+            "Audit coverage, unauthorized actions and unresolved requests",
+            "Stop rollout if audit events or access rules fail; reconcile records before resuming."
+          ]
+        ]
+      }
     },
     {
       "id": "business",
       "title": "Business value and adoption",
-      "copy": "Compare existing email and spreadsheets, configurable ERP changes and a standalone workflow tool on traceability, data duplication and onboarding cost. Estimate monthly time saved as eligible requests × avoided returns per request × minutes per return. Compare with implementation, training and support costs. Start with one review group, a short onboarding guide and a named escalation contact. Expand only after readiness and adoption are observable."
+      "copy": "Compare existing email and spreadsheets, configurable ERP changes and a standalone workflow tool on traceability, data duplication and onboarding cost. Estimate monthly time saved as eligible requests × avoided returns per request × minutes per return. Compare with implementation, training and support costs. Start with one review group, a short onboarding guide and a named escalation contact. Expand only after readiness and adoption are observable.",
+      "caption": "Alternative analysis for a fictional buyer. Scope, integration cost and operating value need validation.",
+      "headers": [
+        "Alternative",
+        "Adoption profile",
+        "Commercial implication"
+      ],
+      "rows": [
+        [
+          "Existing inbox and spreadsheets",
+          "Low onboarding effort for the first team",
+          "Manual status checks and weak decision traceability increase operating work."
+        ],
+        [
+          "Extend ERP",
+          "A bounded pilot can reuse reference and identity services",
+          "Integration effort buys one workflow and reduces duplicated records."
+        ],
+        [
+          "Standalone workflow tool",
+          "Broader configuration and larger onboarding surface",
+          "Compare licensing, migration and reconciliation before committing."
+        ]
+      ],
+      "secondary": {
+        "caption": "Planning model with variables rather than invented savings.",
+        "headers": [
+          "Input",
+          "Calculation or source",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "Monthly operating value",
+            "Eligible requests × avoided rework per request × time per return × labor rate",
+            "Estimate with baseline records and pilot observations."
+          ],
+          [
+            "Cost of ownership",
+            "Implementation, training, support and dependency costs",
+            "Use approved internal estimates before evaluating payback."
+          ],
+          [
+            "Adoption owners",
+            "Operations trains and supports users; commercial leads sponsor expansion",
+            "Expand when review quality and operating workload are sustainable."
+          ]
+        ]
+      }
     },
     {
       "id": "technical",
@@ -406,7 +428,32 @@
           "Read recorded transitions and event timestamps",
           "Reconcile pilot records before wider rollout"
         ]
-      ]
+      ],
+      "secondary": {
+        "caption": "Architecture decision record for the pilot’s dependency boundary.",
+        "headers": [
+          "Option",
+          "Implication",
+          "Reconsider when"
+        ],
+        "rows": [
+          [
+            "Read existing contract summary",
+            "Preserves the source of truth and keeps the write boundary small",
+            "Lookup latency or availability repeatedly blocks eligible requests."
+          ],
+          [
+            "Copy contract records",
+            "Offers more control over reads; increases reconciliation and privacy exposure",
+            "A cache can meet freshness and authorization requirements with a bounded scope."
+          ],
+          [
+            "Automate downstream posting",
+            "Removes manual steps but widens the financial and rollback blast radius",
+            "An independently approved pilot demonstrates stable rules and audit coverage."
+          ]
+        ]
+      }
     },
     {
       "id": "iteration",
@@ -476,7 +523,10 @@
           "Present query results in context"
         ]
       ],
-      "competency": "technical"
+      "competencies": [
+        "data",
+        "platform"
+      ]
     },
     {
       "id": "ledger",
@@ -518,7 +568,11 @@
           "Serve projections shaped for queries"
         ]
       ],
-      "competency": "technical"
+      "competencies": [
+        "architecture",
+        "data",
+        "infrastructure"
+      ]
     },
     {
       "id": "tiny",
@@ -560,7 +614,59 @@
           "Run locally or send the versioned feature set"
         ]
       ],
-      "competency": "ai"
+      "competencies": [
+        "ai",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "route": "work/connected-systems.html",
+      "title": "Connected System Transfers and Diagnostics",
+      "classification": "Selected engineering work",
+      "stack": "Android · Desktop · Firmware · STM32",
+      "lede": "Make interrupted device transfers understandable and recoverable.",
+      "sections": [
+        [
+          "Operational problem",
+          "Users moving data between devices can lose connectivity mid-transfer. They need visibility into progress and a way to recover without guessing whether a transfer finished."
+        ],
+        [
+          "My contribution",
+          "Implemented progress, retry and resume behavior across Android, desktop tools and firmware for connected-device transfers."
+        ],
+        [
+          "Product and engineering trade-off",
+          "Restarting from the beginning keeps state simple but wastes time and bandwidth. Resume requires consistent progress state and a clear distinction between interrupted and complete."
+        ],
+        [
+          "Delivered behavior",
+          "Connected tools report transfer progress and give users retry or resume behavior. Quantitative reliability claims require a measured baseline."
+        ],
+        [
+          "What I would measure",
+          "Interrupted transfers per session, resumed completion rate, duplicate or inconsistent results, and time spent recovering from a dropped connection."
+        ]
+      ],
+      "flow": [
+        [
+          "Transfer",
+          "Report current progress"
+        ],
+        [
+          "Interruption",
+          "Keep recovery behavior explicit"
+        ],
+        [
+          "Resume or retry",
+          "Recover with visible state"
+        ]
+      ],
+      "competencies": [
+        "ux",
+        "infrastructure",
+        "delivery"
+      ]
     }
   ]
 }

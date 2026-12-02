@@ -21,11 +21,12 @@ def flow(rows, caption):
 
 
 def matrix(headers, rows, caption):
-    headings = "".join(f'<th scope="col">{e(heading)}</th>' for heading in headers)
-    body = "".join(f'<tr><th scope="row">{e(row[0])}</th>' + "".join(
-        f"<td>{e(cell)}</td>" for cell in row[1:]
+    headings = "".join(f'<th role="columnheader" scope="col">{e(heading)}</th>' for heading in headers)
+    body = "".join(f'<tr role="row"><th role="rowheader" scope="row">{e(row[0])}</th>' + "".join(
+        f'<td role="cell"><span class="matrix-label" aria-hidden="true">{e(label)}</span>{e(cell)}</td>'
+        for label, cell in zip(headers[1:], row[1:], strict=True)
     ) + "</tr>" for row in rows)
-    return f'<figure class="artifact"><table><thead><tr>{headings}</tr></thead><tbody>{body}</tbody></table><figcaption>{e(caption)}</figcaption></figure>'
+    return f'<figure class="artifact"><table role="table"><thead role="rowgroup"><tr role="row">{headings}</tr></thead><tbody role="rowgroup">{body}</tbody></table><figcaption>{e(caption)}</figcaption></figure>'
 
 
 def links(route):
@@ -70,41 +71,35 @@ def education():
 
 
 def home():
+    from product import pillar_grid
+
     route = ""
-    dimensions = (
-        ("Product management", "Define user-facing behavior, acceptance criteria and the evidence needed for the next release.", "competencies.html#requirements"),
-        ("Business and systems", "Work with operational rules and dependencies across engineering and commercial ERP workflows.", "experience.html#top-tec"),
-        ("Software engineering", "Assess feasibility using .NET API and Java field software experience, including access, validation and offline behavior.", "#skills"),
-    )
-    dimensions_markup = "".join(
-        f'<article><h3>{e(title)}</h3><p>{e(copy)}</p><a href="{e(target)}" aria-label="Explore {e(title)}">Explore <span aria-hidden="true">↗</span></a></article>'
-        for title, copy, target in dimensions
-    )
     hiro, *other = CASES
     proof = "".join(f'<div><dt>{e(key)}</dt><dd>{e(value)}</dd></div>' for key, value in PROFILE["proof"])
-    skills = "".join(
+    foundation = "".join(
         f'<article><h3>{e(s["label"])}</h3><p>{e(s["items"])}</p><a href="{e(s["route"])}">{e(s["note"])}</a></article>'
-        for s in DATA["skills"]
+        for s in DATA["skills"][1:3]
     )
     role = DATA["experience"][0]
-    return site_page(route, f'{PROFILE["name"]} | Technical Product Management', PROFILE["intake"], f'''
+    return site_page(route, f'{PROFILE["name"]} | {PROFILE["role"]}', PROFILE["intake"], f'''
 <section class="shell hero" id="home" aria-labelledby="hero-title">
   <div>
-    <p class="eyebrow">{e(PROFILE["name"])} <span>Technical Product Management</span></p>
+    <p class="eyebrow">{e(PROFILE["name"])}</p>
     <h1 id="hero-title">{e(PROFILE["tagline"])}</h1>
+    <p class="hero-focus">Enterprise software, ERP and API platforms</p>
     <p class="hero-lede">{e(PROFILE["intake"])}</p>
     <div class="actions">
       <a class="button primary" href="{RESUME}.pdf" download>Download resume</a>
       <a class="button secondary" href="experience.html#product-contributions">Explore product experience</a>
-      <a class="plain-link" href="{e(PROFILE["linkedin"])}">LinkedIn</a>
     </div>
+    <div class="hero-links"><a href="competencies.html">View competencies</a><a href="{e(PROFILE["linkedin"])}">LinkedIn</a></div>
   </div>
   <figure class="portrait"><img src="{e(PROFILE["photo"])}" width="1200" height="1200" alt="Portrait of {e(PROFILE["name"])}" fetchpriority="high"><figcaption>{e(PROFILE["location"])}</figcaption></figure>
 </section>
 <dl class="shell facts" aria-label="Professional background">{proof}</dl>
 <section class="shell section dimensions-section" aria-labelledby="dimensions-title">
-  <div class="section-head"><h2 id="dimensions-title">What I bring to product work</h2><a href="competencies.html">Explore all 11 competencies</a></div>
-  <div class="dimensions">{dimensions_markup}</div>
+  <div class="section-head"><h2 id="dimensions-title">Product capability map</h2><a href="competencies.html">20 domains, with evidence</a></div>
+  {pillar_grid('competencies.html#')}
 </section>
 <section class="shell section" id="projects" aria-labelledby="work-title">
   <div class="section-head"><h2 id="work-title">Selected work</h2><a href="work/index.html">All work</a></div>
@@ -122,14 +117,14 @@ def home():
   <div class="experience-lead secondary-role"><div><p class="eyebrow">{e(dates(DATA["experience"][1]))}</p><h3>{e(DATA["experience"][1]["short"])}</h3></div><p>{e(DATA["experience"][1]["web"])}</p></div>
 </section>
 <section class="shell section lab-callout" id="product" aria-labelledby="lab-title">
-  <div><p class="eyebrow">Product evidence library</p><h2 id="lab-title">Product Lab</h2>
-    <p>Independent conceptual drafts for review, including an end-to-end ERP proposal.</p>
-    <a href="approach.html">See my product management approach</a></div>
+  <div><p class="eyebrow">Product evidence library</p><h2 id="lab-title">Product Workbench</h2>
+    <p>Review a conceptual ERP pilot, a partner API brief and an AI decision with explicit evaluation gates.</p>
+    <div class="actions"><a href="lab/index.html">Explore the Workbench</a><a href="approach.html">See my product approach</a></div></div>
   <ul>{''.join(f'<li><a href="{e(lab["route"])}">{e(lab["title"])}</a></li>' for lab in DATA["labs"])}</ul>
 </section>
 <section class="shell section" id="skills" aria-labelledby="skills-title">
-  <div class="section-head"><h2 id="skills-title">Product and engineering foundation</h2></div>
-  <div class="skills-grid">{skills}</div>
+  <div class="section-head"><h2 id="skills-title">Engineering foundation for product decisions</h2></div>
+  <div class="engineering-grid">{foundation}</div>
 </section>
 <section class="shell section academics" id="education" aria-label="Education and research">{education()}</section>
 <section class="shell section contact" id="resume" aria-labelledby="contact-title">
@@ -172,7 +167,7 @@ def work():
 
 
 def experience():
-    from product import functional_experience
+    from product import competency_links, functional_experience
 
     route = "experience.html"
     entries = []
@@ -181,6 +176,8 @@ def experience():
         project_link = ('<p><a href="hiro-operations-management-platform.html">Hiro case study</a> · '
                         '<a href="work/offline-survey.html">Offline Survey case study</a></p>') if role.get("case") else ""
         details_markup = f'<div class="skills-grid">{details}</div>' if details else ""
+        if role["id"] == "top-tec":
+            project_link = f'<nav class="actions related-competencies" aria-label="ERP competencies">{competency_links(("requirements", "business"), route)}</nav>'
         entries.append(f'''<article class="section role-section" id="{e(role["id"])}">
   <p class="eyebrow">{e(dates(role))}</p><h2>{e(role["short"])}</h2><p class="role-name">{e(role["title"])}</p>
   <p>{e(role["web"])}</p>{details_markup}{project_link}</article>''')
@@ -211,7 +208,7 @@ def adjacent(entries, entry, route):
 
 def case_page(project):
     route = project["route"]
-    competency = {"hiro": "requirements", "field": "ux", "tender": "delivery", "travel": "technical"}[project["id"]]
+    from product import competency_links
     headings = [
         ("scope","Problem and users"), ("requirements","Requirements"), ("decision","Decision and trade-offs"),
         ("contribution","My contribution"), ("artifacts","Product artifacts"), ("architecture","Implementation"),
@@ -237,7 +234,7 @@ def case_page(project):
         "artifacts": art,
         "architecture": f'<p>{e(project["solution"])}</p>',
         "outcome": f'<p>{e(project["outcome"])}</p>',
-        "reflection": f'<p>{e(project["reflection"])}</p>',
+        "reflection": f'<p>{e(project["implications"])}</p><p>{e(project["reflection"])}</p>',
         "measurement": f'<p>{e(project["measure"])}</p>',
     }
     detail = "".join(f'<section id="{key}"><h2>{names[key]}</h2>{copy[key]}</section>' for key,_ in headings)
@@ -255,23 +252,26 @@ def case_page(project):
 <div class="interior-grid">
   <nav class="toc" aria-label="Case study contents"><h2>On this page</h2><ol>{toc}</ol></nav>
   <div class="story">{detail}</div>
-</div>{adjacent(CASES,project,route)}<div class="actions"><a href="{p}competencies.html#{competency}">View related competency</a><a href="{p}work/index.html">All work</a></div></div>''')
+</div>{adjacent(CASES,project,route)}
+<nav class="actions related-competencies" aria-label="Related competencies">{competency_links(project["links"], route)}</nav>
+<div class="actions"><a href="{p}work/index.html">All work</a></div></div>''')
 
 
 def lab_index():
-    from product import FLAGSHIP, LAB_DRAFT
+    from product import FLAGSHIP, LAB_DRAFT, workbench_collections
 
     route = "lab/index.html"
     entries = "".join(f'''<article class="case-row">
       <p class="eyebrow">{e(LAB_DRAFT)}</p><div><h2><a href="../{e(lab["route"])}">{e(lab["title"])}</a></h2><p>{e(lab["lede"])}</p></div>
       <p class="case-proof">{e(lab["decision"])}</p></article>''' for lab in DATA["labs"] if lab["route"] != FLAGSHIP)
-    return site_page(route, f'Product Lab | {PROFILE["name"]}', "Independent product exercises in ERP, release prioritization and APIs.", f'''
-<div class="shell interior">{crumb(route,"Product Lab")}{intro("Product Evidence Lab", "Independent conceptual drafts prepared for review. The ERP and API scenarios are fictional.")}
+    return site_page(route, f'Product Workbench | {PROFILE["name"]}', "Conceptual product artifacts for enterprise ERP approval, API onboarding and AI evaluation.", f'''
+<div class="shell interior">{crumb(route,"Product Workbench")}{intro("Product Workbench", "Nine artifact collections built around an ERP approval pilot and partner integration. Each is a conceptual draft for review.")}
 <section class="feature" aria-labelledby="flagship-proposal"><div><p class="eyebrow">{e(LAB_DRAFT)}</p>
 <h2 id="flagship-proposal">Contract changes without approval rework</h2><p>One ERP pilot, from the discovery plan to rollout gates and a KPI tree.</p>
 <a class="plain-link" href="../{FLAGSHIP}">Open the ERP pilot proposal</a></div>
 {flow([("Discover","Validate missing references and assignment delays"),("Define","Specify roles, states and acceptance behavior"),("Measure","Compare rework and cycle time against guardrails")],"Conceptual case sequence.")}</section>
-<section aria-label="Companion drafts">{entries}</section></div>''')
+{workbench_collections()}
+<section class="section" aria-label="Companion drafts"><h2>Companion exercises</h2>{entries}</section></div>''')
 
 
 def lab_page(lab):
@@ -281,8 +281,11 @@ def lab_page(lab):
     story = "".join(f'<section><h2>{e(title)}</h2><p>{e(copy)}</p></section>' for title,copy in lab["sections"])
     art = (flow(lab["diagram"], "Proposed workflow for a fictional product.") if "diagram" in lab else
            matrix(["Candidate","Expected impact and effort","Decision"],lab["matrix"],"Illustrative judgments for this exercise."))
-    return site_page(route, f'{lab["title"]} | Product Lab', lab["lede"], f'''
-<div class="shell interior">{crumb(route,"Exercise",("lab/index.html","Product Lab"))}
+    if "decisionRecord" in lab:
+        record = lab["decisionRecord"]
+        story += f'<section><h2>Architecture decision record</h2>{matrix(record["headers"], record["rows"], record["caption"])}</section>'
+    return site_page(route, f'{lab["title"]} | Product Workbench', lab["lede"], f'''
+<div class="shell interior">{crumb(route,"Exercise",("lab/index.html","Product Workbench"))}
 {intro(lab["title"],lab["lede"],LAB_DRAFT)}
 <aside class="note"><strong>Decision</strong><p>{e(lab["decision"])}</p></aside>
 {art}<div class="story readable">{story}</div>{adjacent(DATA["labs"],lab,route)}</div>''')

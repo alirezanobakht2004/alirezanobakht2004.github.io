@@ -4,11 +4,11 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 from editorial import about, case_page, experience, home, lab_index, lab_page, work
-from product import (COMPETENCIES, FLAGSHIP, PLAYBOOK, PRODUCT, approach_page,
+from product import (AI_DRAFT, COMPETENCIES, FLAGSHIP, PLAYBOOK, PRODUCT, ai_page, approach_page,
                      competency_page, engineering_page, flagship, flagship_text)
 from site_shared import BASE, CASE_STUDIES, DATA, PROFILE, PROJECTS, RESUME, ROOT, dates, e, head, site_page
 
-PAGES = ("", "about.html", "experience.html", "work/index.html", "lab/index.html", COMPETENCIES, PLAYBOOK,
+PAGES = ("", "about.html", "experience.html", "work/index.html", "lab/index.html", COMPETENCIES, PLAYBOOK, AI_DRAFT,
          *(item["route"] for item in PRODUCT["engineering"]),
          *(project["route"] for project in CASE_STUDIES),
          *(lab["route"] for lab in DATA["labs"]), RESUME + ".html")
@@ -33,12 +33,15 @@ def resume():
   <div class="entry-heading"><h3>{e(role["title"])}</h3><span class="date">{e(dates(role))}</span></div>
   <p class="organization">{e(role["company"])}</p><ul>{''.join(f'<li>{item}</li>' for item in descriptions)}</ul>
 </article>''')
+    project_routes = {item["id"]: item["route"] for item in PRODUCT["engineering"]}
+    project_routes.update({item["id"]: item["route"] for item in CASE_STUDIES})
     projects = "".join(
-        f'<article class="entry project"><h3>{e(PROJECTS[key]["title"])}</h3><p>{e(PROJECTS[key]["resume"])}</p></article>'
+        f'<article class="entry project"><h3><a href="{e(urljoin(BASE, project_routes[key]))}">{e(PROJECTS[key]["title"])}</a></h3>'
+        f'<p>{e(PROJECTS[key]["resume"])}</p></article>'
         for key in DATA["resumeProjects"]
     )
-    skills = "".join(f'<p><strong>{e(item["label"])}.</strong> {e(item["items"])}</p>' for item in DATA["skills"][1:5])
-    competencies = "".join(f'<p><strong>{e(label)}.</strong> {e(copy)}</p>' for label, copy in DATA["resumeCompetencies"])
+    skills = "".join(f'<p><strong>{e(item["label"])}.</strong> {e(item["items"])}</p>' for item in DATA["skills"][1:3])
+    competencies = [f'<p><strong>{e(label)}.</strong> {e(copy)}</p>' for label, copy in DATA["resumeCompetencies"]]
     degrees = "".join(
         f'<p><strong>{e(item["degree"])}</strong>, {e(item["institution"])}. {e(item["date"])}. {e(item["detail"])}</p>'
         for item in DATA["education"]
@@ -65,10 +68,10 @@ def resume():
       <ul class="contact" aria-label="Contact and profiles">{contact}</ul>
       <p class="summary">{e(PROFILE["summary"])}</p>
     </header>
-    <section class="skills" aria-labelledby="competencies"><h2 id="competencies">Core Competencies</h2>{competencies}</section>
+    <section class="skills" aria-labelledby="competencies"><h2 id="competencies">Core Competencies</h2>{''.join(competencies[:4])}</section>
     <section aria-labelledby="experience"><h2 id="experience">Professional Experience</h2>{''.join(roles)}</section>
     <section class="resume-page-two" aria-labelledby="projects"><h2 id="projects">Selected Projects</h2>{projects}</section>
-    <section class="skills" aria-labelledby="skills"><h2 id="skills">Product &amp; Technical Skills</h2>{skills}</section>
+    <section class="skills" aria-labelledby="skills"><h2 id="skills">Product &amp; Technical Skills</h2>{''.join(competencies[4:])}{skills}</section>
     <section class="education" aria-labelledby="education"><h2 id="education">Education</h2>{degrees}</section>
     <section class="education" aria-labelledby="research"><h2 id="research">Research and Publication</h2>
       <p><strong><a href="{e(research["url"])}">{e(research["title"])}</a></strong>. {e(research["resume"])}</p>{publications}</section>
@@ -97,11 +100,11 @@ def social():
     return f'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><title>{e(PROFILE["name"])} social preview</title>
 <style>
-*{{box-sizing:border-box}}body{{margin:0;background:#0c2430;color:#fbf7ed;font:24px/1.3 "Segoe UI",sans-serif}}
-main{{width:1200px;height:630px;padding:68px;display:grid;grid-template-columns:1fr 345px;gap:50px;align-items:center;border-top:8px solid #f6b278}}
+*{{box-sizing:border-box}}body{{margin:0;background:#152236;color:#fbf8f1;font:24px/1.3 "Segoe UI",sans-serif}}
+main{{width:1200px;height:630px;padding:68px;display:grid;grid-template-columns:1fr 345px;gap:50px;align-items:center;border-top:8px solid #ffd0a1}}
 h1{{font-family:Georgia,serif;font-size:76px;line-height:1.02;letter-spacing:-.055em;margin:12px 0 23px}}
-small{{color:#f6b278;font-weight:650;letter-spacing:.045em}}p{{color:#d2e6e8;margin:0}}
-img{{display:block;width:345px;height:345px;object-fit:cover;border-radius:12px}}
+small{{color:#ffd0a1;font-weight:650;letter-spacing:.045em}}p{{color:#d8e0ed;margin:0}}
+img{{display:block;width:345px;height:410px;object-fit:cover;object-position:63% 20%;border-top:2px solid #ffd0a1}}
 </style>
 <main><div><small>{e(PROFILE["name"])}</small><h1>{e(PROFILE["role"])}</h1><p>Enterprise software · C#/.NET · Java/Spring Boot</p></div>
 <img src="../{e(PROFILE["photo"])}" alt=""></main></html>
@@ -114,6 +117,7 @@ def outputs():
     yield "experience.html", experience()
     yield COMPETENCIES, competency_page()
     yield PLAYBOOK, approach_page()
+    yield AI_DRAFT, ai_page()
     for item in PRODUCT["engineering"]:
         yield item["route"], engineering_page(item)
     yield "work/index.html", work()

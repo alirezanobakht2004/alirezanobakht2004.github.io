@@ -34,7 +34,7 @@ def schema_for(route, title, description):
         "url": BASE,
         "image": urljoin(BASE, PROFILE["photo"]),
         "sameAs": [PROFILE["linkedin"], PROFILE["github"]],
-        "knowsAbout": ["Technical Product Management", "C#/.NET", "Java", "Spring Boot", "REST APIs"],
+        "knowsAbout": ["Technical Product Management", "Enterprise Resource Planning", "Product Discovery", "C#/.NET", "Java", "Spring Boot", "REST APIs"],
         "worksFor": {"@type": "Organization", "name": DATA["experience"][0]["short"]},
         "jobTitle": DATA["experience"][0]["title"],
     }
@@ -66,7 +66,8 @@ def head(route, title, description, css):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <meta name="theme-color" content="#0c2430">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf8f1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a28">
   <link rel="canonical" href="{e(url)}">
   <link rel="icon" href="{prefix(route)}assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix(route)}css/{css}">
@@ -77,7 +78,7 @@ def head(route, title, description, css):
   <meta property="og:image" content="{social}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Management">
+  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Manager">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{graph}</script>
 </head>'''
@@ -97,7 +98,7 @@ def header(route):
         ("Work", "work/index.html", route.startswith("work/") or route.startswith("hiro-")),
         ("Competencies", "competencies.html", route == "competencies.html"),
         ("Experience", "experience.html", route == "experience.html"),
-        ("Product Lab", "lab/index.html", route.startswith("lab/")),
+        ("Workbench", "lab/index.html", route.startswith("lab/")),
         ("About", "about.html", route == "about.html"),
     ]
     links = "".join(

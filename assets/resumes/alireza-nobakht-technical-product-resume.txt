@@ -1,33 +1,37 @@
 Alireza Nobakht
-Technical Product Manager | Enterprise Software and APIs
+Technical Product Manager | Product Strategy & Delivery
 Tehran, Iran alireza.nobakht2004@gmail.com LinkedIn GitHub Portfolio
-Technical product professional with 3+ years of software engineering experience across enterprise
-ERP, operations platforms and connected field software. Translates workflow and user constraints
-into requirements, role-based rules and API contracts. Uses hands-on C#/.NET and Java/Spring Boot
-to assess feasibility, clarify dependencies and validate delivery behavior.
+Technical Product Manager with 3+ years of hands-on software engineering across enterprise ERP,
+operational platforms and connected field software. Brings product strategy, requirements, delivery and
+measurement capabilities to complex workflows, grounded in C#/.NET, Java/Spring Boot, API design,
+data and systems thinking.
 Core Competencies
-Product and business. Workflow analysis, requirements, role and state modeling, acceptance
-criteria and operational constraints.
-Technical product. API contracts, offline workflows, data validation, integration dependencies and
-technical feasibility.
+Product Strategy & Discovery. Product vision, opportunity framing, and user and customer research.
+Requirements & Product Planning. Business analysis, acceptance criteria, MVP prioritization and
+roadmapping.
+Product Execution & Leadership. Agile product management, delivery, stakeholder coordination and
+facilitation.
+Analytics, Business & Growth. KPI design, experimentation, commercial evaluation and go-to-market
+planning.
 Professional Experience
 Backend Developer & Software Engineer Aug 2026 - Present
 Tadbir Afzar Poshtiban Tec (Top Tec), MVM Group
-Implement ASP.NET Core capabilities for engineering workflows in an engineering, procurement
-and construction ERP.
-Contribute to selected commercial ERP processes, accounting for the contractual, legal and
-financial context of the workflow.
-Develop application and data changes with C#, EF Core and SQL Server within the existing ERP.
+Develop ASP.NET Core capabilities for engineering workflows in an enterprise engineering,
+procurement and construction (EPC) ERP.
+Translate engineering workflow needs into backend application behavior within the existing ERP.
+Contribute to selected commercial ERP processes in their contractual, legal and financial context.
+Implement and persist C# application changes using EF Core and SQL Server.
 Software Developer & Embedded Systems Engineer Sep 2023 - Aug 2026
 Hiromap (Hirongar Pars Company)
 Designed API contracts and dashboard data flows for Hiro across device, manufacturing, inventory
 and repair workflows.
-Implemented role and device ownership checks to enforce permitted actions in backend
-workflows.
-Designed offline Java/Android capture, coordinate validation, local caching and Spring Boot
-synchronization for field surveyors.
-Implemented progress, retry and resume behavior across Android, desktop tools and firmware for
-connected-device transfers.
+Implemented role and device ownership checks to enforce permitted actions in backend workflows.
+Structured Java/Android field capture for coordinates, notes and images, with local validation and
+Spring Boot synchronization.
+Implemented progress, retry and resume for device transfers across Android, desktop tools and
+firmware.
+Built Spring Boot and PostgreSQL/PostGIS services for survey upload, spatial queries and map
+visualization.
 Technical Instructor & Educational Consultant Aug 2022 - Jun 2023
 Ghalamchi Educational Institute
 Designed programming lessons and adapted exercises to learner feedback and progress.
@@ -37,27 +41,29 @@ Tender & Vendor Management
 Modeled tender and bid lifecycles, vendor permissions, and validation in .NET, with automated tests
 and OpenAPI contracts.
 Multi-Modal Reservations
-Modeled booking for three transport modes and three user roles and optimized the .NET API read
-path with caching and query changes.
-Geospatial Data Platform
-Built Java/Spring Boot and PostGIS services for survey-data upload, querying, and map visualization.
+Modeled booking for three transport modes and three user roles and optimized the .NET API read path
+with caching and query changes.
 LedgerFlow CQRS Backend
 Built a public .NET reference project using CQRS, RabbitMQ and separate read and write models for
 order, wallet and audit workflows.
 Product & Technical Skills
-Engineering with .NET. C#, ASP.NET Core, EF Core, SQL Server, REST/OpenAPI, Redis, CQRS
-and RabbitMQ.
+User Experience & Product Design. User flows, workflow behavior and feedback in error and offline
+states.
+Technical Product & Architecture. Software engineering, architecture, API contracts and platform
+product decisions.
+Infrastructure, Data & Security. Cloud and DevOps considerations, SQL/data modeling, security,
+privacy and compliance.
+AI Product Management. Feasibility, model evaluation, human review and fallback trade-offs.
+Engineering with .NET. C#, ASP.NET Core, EF Core, SQL Server, REST/OpenAPI, Redis, CQRS and
+RabbitMQ.
 Engineering with Java. Java, Android, Spring Boot, REST integration, PostgreSQL and PostGIS.
-Business and systems. ERP, domain workflows, lifecycle rules, permissions and data integrity.
-Collaboration and delivery. Technical documentation, contract clarity, validation and automated
-tests.
 Education
 M.Sc. Software Engineering, Amirkabir University of Technology. Oct 2026 - Present. In progress
-B.Sc. Computer Engineering, K.N. Toosi University of Technology. Sep 2026. GPA 18.31/20.
-Teaching assistant for core programming courses.
+B.Sc. Computer Engineering, K.N. Toosi University of Technology. Sep 2026. GPA 18.31/20. Teaching
+assistant for core programming courses.
 Research and Publication
-Adaptive Edge–Cloud Intelligent System Based on TinyML. Designed a TinyML gesture-
-recognition testbed with a learned local-versus-cloud policy and versioned feature transfer.
+Adaptive Edge–Cloud Intelligent System Based on TinyML. Designed a TinyML gesture-recognition
+testbed with a learned local-versus-cloud policy and versioned feature transfer.
 Alireza Nobakht and Kaebeh Yaeghoobi. AI and Jobs in Future of Iran: Blessing or Danger? 2026
 International Biennial Conference on Advances in Artificial Intelligence and Data Science (IBAAIDS),
 IEEE, 2026.
