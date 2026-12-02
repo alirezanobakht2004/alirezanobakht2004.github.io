@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Survey Data Collection | Alireza Nobakht</title>
+  <meta name="description" content="Capture and validate field observations even when a connection drops.">
+  <meta name="theme-color" content="#101715">
+  <link rel="canonical" href="https://alirezanobakht2004.github.io/work/offline-survey.html">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/portfolio.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Offline Survey Data Collection | Alireza Nobakht">
+  <meta property="og:description" content="Capture and validate field observations even when a connection drops.">
+  <meta property="og:url" content="https://alirezanobakht2004.github.io/work/offline-survey.html">
+  <meta property="og:image" content="https://alirezanobakht2004.github.io/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Management">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alirezanobakht2004.github.io/#person","name":"Alireza Nobakht","url":"https://alirezanobakht2004.github.io/","image":"https://alirezanobakht2004.github.io/assets/images/full_profile.webp","sameAs":["https://www.linkedin.com/in/alireza-nobakht-work","https://github.com/alirezanobakht2004"],"knowsAbout":["Technical Product Management","C#/.NET","Java","Spring Boot","REST APIs"],"worksFor":{"@type":"Organization","name":"Top Tec · MVM Group"},"jobTitle":"Backend Developer & Software Engineer"},{"@type":"CreativeWork","@id":"https://alirezanobakht2004.github.io/work/offline-survey.html#page","name":"Offline Survey Data Collection | Alireza Nobakht","description":"Capture and validate field observations even when a connection drops.","url":"https://alirezanobakht2004.github.io/work/offline-survey.html","author":{"@id":"https://alirezanobakht2004.github.io/#person"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html">Alireza Nobakht</a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../index.html#projects" aria-current="true">Work</a><a href="../about.html">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></nav>
+    <a class="header-resume" href="../assets/resumes/alireza-nobakht-technical-product-resume.html">Resume</a>
+  </div>
+</header>
+<main id="main">
+
+<div class="shell interior">
+  <nav aria-label="Breadcrumb" class="breadcrumb"><a href="../index.html">Home</a><a href="../index.html#projects">Work</a><span>Case study</span></nav>
+  <header class="interior-header"><p class="eyebrow">Field software · Hiromap</p>
+    <h1>Offline Survey Data Collection</h1><p class="hero-lede">Capture and validate field observations even when a connection drops.</p>
+  </header>
+  <dl class="case-meta">
+    <div><dt>Context</dt><dd>Professional work</dd></div>
+    <div><dt>My role</dt><dd>Software developer, Android and backend integration</dd></div>
+    <div><dt>Engineering</dt><dd>Java / Android · Spring Boot · REST</dd></div>
+  </dl>
+  <div class="interior-grid">
+    <div class="story">
+      <section id="scope"><h2>Problem</h2><p>Surveyors needed to capture coordinates, notes, and images where connectivity could be unreliable. Errors discovered after the survey could require another trip to the field.</p></section><section id="requirements"><h2>Requirements and constraints</h2><p>The workflow had to support local capture, coordinate validation, and delayed synchronization with a central service. The field experience needed to stay usable while connectivity changed.</p></section><section id="contribution"><h2>My contribution</h2><p>I designed the capture and synchronization behavior and implemented GPS tracking, local caching, validation, and REST synchronization with the Spring Boot backend.</p></section><section id="decision"><h2>Product and engineering decisions</h2><p>Validate coordinates during capture and keep records locally until synchronization is possible. This brings feedback forward to the moment the surveyor can still correct a reading.</p></section>
+      <section id="architecture"><h2>Technical implementation</h2><p>The Java Android app captures observations locally, validates coordinates, and sends records to the central service when a connection is available.</p></section>
+      <section id="outcome"><h2>Outcome</h2><p>Surveyors could record and check observations on site and synchronize them later. The workflow reduced dependence on live connectivity.</p></section>
+    </div>
+    <aside class="context">
+      <h2>At a glance</h2><p>Offline capture, validation at entry, and later synchronization.</p>
+      <ol class="flow" aria-label="Workflow overview">
+<li><strong>Capture</strong><span>Record field observations and coordinates</span></li><li><strong>Validate &amp; cache</strong><span>Check entries and save locally</span></li><li><strong>Synchronize</strong><span>Send records when connectivity returns</span></li>
+</ol>
+
+    </aside>
+  </div>
+  <div class="detail-footer"><a class="button secondary" href="../index.html#projects">All case studies</a><a class="button primary" href="../assets/resumes/alireza-nobakht-technical-product-resume.html">View resume</a></div>
+</div>
+</main>
+<footer class="shell footer">
+  <span>Alireza Nobakht</span>
+  <a href="../index.html#contact">Contact</a>
+</footer>
+</body>
+</html>

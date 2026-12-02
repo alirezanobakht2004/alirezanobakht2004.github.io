@@ -1,0 +1,254 @@
+{
+  "profile": {
+    "name": "Alireza Nobakht",
+    "role": "Technical Product Management",
+    "title": "Technical Product Manager | Software Engineering Background",
+    "tagline": "Product decisions grounded in engineering.",
+    "intake": "I turn operational needs into workflows, requirements, and API behavior. I bring 3+ years of software engineering and hands-on experience in C#/.NET and Java/Spring Boot to technical product roles.",
+    "summary": "Software engineer with 3+ years of experience building enterprise and field software, pursuing Technical Product Manager and Technical Product Owner roles. Translates operational needs into workflows, requirements, and API behavior. Hands-on experience in C#/.NET and Java/Spring Boot informs feasibility, permissions, integration dependencies, and delivery trade-offs across ERP, admin platforms, and connected products.",
+    "email": "alireza.nobakht2004@gmail.com",
+    "location": "Tehran, Iran",
+    "url": "https://alirezanobakht2004.github.io/",
+    "linkedin": "https://www.linkedin.com/in/alireza-nobakht-work",
+    "github": "https://github.com/alirezanobakht2004",
+    "photo": "assets/images/full_profile.webp",
+    "resume": "assets/resumes/alireza-nobakht-technical-product-resume",
+    "social": "assets/images/social-preview.png"
+  },
+  "about": [
+    [
+      "From implementation to product decisions",
+      "Building software for operations teams and field users taught me to look upstream from the implementation. A permission rule changes what an operator can do. A validation rule can catch a mistake before a surveyor leaves the site. I want to work on those decisions earlier in the product process."
+    ],
+    [
+      "What I bring to a product team",
+      "I can clarify how a workflow should behave, turn exceptions and dependencies into concrete requirements, and discuss feasibility with engineering. My experience with .NET and Java lets me ask specific questions about data, permissions, offline behavior, and the work needed to deliver a feature."
+    ],
+    [
+      "Where I want to apply it",
+      "I’m pursuing technical product roles in B2B and enterprise software, platform products, and API-driven workflows. I’m especially interested in products where improving a complex workflow matters as much as designing the feature itself."
+    ]
+  ],
+  "value": [
+    [
+      "Translate the workflow",
+      "At Hiro, I turned device, inventory, and repair workflows into API contracts, access rules, and dashboard signals."
+    ],
+    [
+      "Design for the operating conditions",
+      "When surveyors could lose connectivity, I helped define what the app should capture locally, validate on site, and synchronize later."
+    ],
+    [
+      "Scope with engineering",
+      "Hands-on work in .NET and Java helps me identify upstream dependencies and describe trade-offs in terms of what users can do."
+    ]
+  ],
+  "experience": [
+    {
+      "title": "Backend Developer & Software Engineer",
+      "company": "Tadbir Afzar Poshtiban Tec (Top Tec), MVM Group",
+      "short": "Top Tec · MVM Group",
+      "start": "Aug 2026",
+      "end": "Present",
+      "web": "Build .NET features for ERP workflows in engineering, procurement, and construction. The work spans technical and selected commercial processes, where implementation depends on fitting existing business rules.",
+      "resume": [
+        "Build ASP.NET Core and SQL Server features for engineering and selected commercial workflows in ERP software for engineering, procurement, and construction."
+      ]
+    },
+    {
+      "title": "Software Developer & Embedded Systems Engineer",
+      "company": "Hiromap (Hirongar Pars Company)",
+      "short": "Hiromap · Hirongar Pars Company",
+      "case": "hiro",
+      "caseLabel": "Hiro",
+      "start": "Sep 2023",
+      "end": "Aug 2026",
+      "web": "Built software for operations teams and field surveyors. Translated role permissions, data validation, intermittent connectivity, and device dependencies into admin and mobile behavior.",
+      "resume": [
+        "Designed API contracts, access rules, and dashboard data flows for Hiro, consolidating device, manufacturing, inventory, and repair workflows for operations teams.",
+        "Designed offline capture, validation, and synchronization for surveyors using Java/Android and Spring Boot."
+      ]
+    },
+    {
+      "title": "Technical Instructor & Educational Consultant",
+      "company": "Ghalamchi Educational Institute",
+      "short": "Ghalamchi Educational Institute",
+      "start": "Aug 2022",
+      "end": "Jun 2023",
+      "web": "Designed programming lessons and exercises, adapting explanations to learner feedback and progress.",
+      "resume": [
+        "Designed programming lessons and adapted exercises to learner feedback and progress."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.Sc. Software Engineering",
+      "institution": "Amirkabir University of Technology",
+      "date": "Oct 2026 - Present",
+      "detail": "In progress"
+    },
+    {
+      "degree": "B.Sc. Computer Engineering",
+      "institution": "K.N. Toosi University of Technology",
+      "date": "Sep 2026",
+      "detail": "GPA 18.31/20. Teaching assistant for core programming courses."
+    }
+  ],
+  "skills": [
+    {
+      "label": "Product work",
+      "items": "Requirements, user journeys, workflow mapping, role and state modeling, acceptance criteria, scope and feasibility.",
+      "note": "Applied to Hiro admin permissions and field survey workflows."
+    },
+    {
+      "label": "Software engineering",
+      "items": "C#/.NET, ASP.NET Core, EF Core, Java, Spring Boot, REST APIs, SQL Server, PostgreSQL/PostGIS, Redis, Docker.",
+      "note": "Applied across ERP, Hiro, the Android survey app, and geospatial services."
+    },
+    {
+      "label": "Data & delivery",
+      "items": "API contracts, role-based access, integration dependencies, caching, messaging, and delivery quality.",
+      "note": "Illustrated by booking performance work and the LedgerFlow reference project."
+    }
+  ],
+  "publications": [],
+  "certifications": [],
+  "projects": [
+    {
+      "id": "hiro",
+      "route": "hiro-operations-management-platform.html",
+      "title": "Hiro Operations Management Platform",
+      "category": "Enterprise operations · Hiromap",
+      "type": "Professional work",
+      "role": "Software developer, backend and admin integration",
+      "stack": "C#/.NET · SQL Server · Next.js integration",
+      "lede": "One operations platform for devices, manufacturing, inventory, and repairs.",
+      "proof": "Consolidated operational workflows into one admin experience.",
+      "problem": "Operations teams needed one place to manage devices, stock, manufacturing records, and repairs. Each area had its own states and access rules, but users needed a coherent way to work across them.",
+      "constraints": "The platform needed to respect role-based permissions and device ownership while surfacing operational information through an admin dashboard. Customer-facing Android flows also depended on some of the same backend domains.",
+      "contribution": "I designed and implemented backend contracts, SQL Server data access, authorization rules, and the integration points used by the admin dashboard. I worked on device, manufacturing, store, inventory, and repair workflows.",
+      "decision": "Separate workflow rules by domain and expose a shared dashboard view so the admin interface can summarize health and action items without duplicating the rules that govern individual workflows.",
+      "solution": "ASP.NET Core and SQL Server support domain workflows and admin APIs. The Next.js dashboard combines action items, trends, and system health. Backend authorization controls which actions each role can take.",
+      "outcome": "The admin dashboard gave operations teams one view of the work that needed attention and the state of each domain.",
+      "resume": "Designed backend contracts, role-based permissions, and dashboard integration for an enterprise operations platform.",
+      "diagram": [
+        [
+          "Operational workflows",
+          "Devices, inventory, manufacturing, and repairs"
+        ],
+        [
+          "Workflow rules",
+          "API contracts, permissions, and data validation"
+        ],
+        [
+          "Admin dashboard",
+          "Action items, KPIs, and service health"
+        ]
+      ]
+    },
+    {
+      "id": "field",
+      "route": "work/offline-survey.html",
+      "title": "Offline Survey Data Collection",
+      "category": "Field software · Hiromap",
+      "type": "Professional work",
+      "role": "Software developer, Android and backend integration",
+      "stack": "Java / Android · Spring Boot · REST",
+      "lede": "Capture and validate field observations even when a connection drops.",
+      "proof": "Offline capture, validation at entry, and later synchronization.",
+      "problem": "Surveyors needed to capture coordinates, notes, and images where connectivity could be unreliable. Errors discovered after the survey could require another trip to the field.",
+      "constraints": "The workflow had to support local capture, coordinate validation, and delayed synchronization with a central service. The field experience needed to stay usable while connectivity changed.",
+      "contribution": "I designed the capture and synchronization behavior and implemented GPS tracking, local caching, validation, and REST synchronization with the Spring Boot backend.",
+      "decision": "Validate coordinates during capture and keep records locally until synchronization is possible. This brings feedback forward to the moment the surveyor can still correct a reading.",
+      "solution": "The Java Android app captures observations locally, validates coordinates, and sends records to the central service when a connection is available.",
+      "outcome": "Surveyors could record and check observations on site and synchronize them later. The workflow reduced dependence on live connectivity.",
+      "resume": "Designed offline capture, validation, and synchronization with Java/Android and Spring Boot for surveyors in low-connectivity environments.",
+      "diagram": [
+        [
+          "Capture",
+          "Record field observations and coordinates"
+        ],
+        [
+          "Validate & cache",
+          "Check entries and save locally"
+        ],
+        [
+          "Synchronize",
+          "Send records when connectivity returns"
+        ]
+      ]
+    },
+    {
+      "id": "tender",
+      "route": "work/tender-management.html",
+      "title": "Tender & Vendor Management",
+      "category": "Procurement · .NET",
+      "type": "Portfolio project",
+      "role": "Backend design and implementation",
+      "stack": "C#/.NET · REST APIs · SQL Server",
+      "lede": "Model tender and bid lifecycles with role-based rules.",
+      "proof": "Documented lifecycle rules and tested permission-sensitive behavior.",
+      "problem": "A procurement workflow needed to handle tenders, bids, vendors, and identity consistently as records passed through different states.",
+      "constraints": "Different roles needed different permissions across lifecycle stages. Validation and errors needed consistent behavior across the API.",
+      "contribution": "I modeled lifecycle rules and role permissions, implemented REST workflows, and added automated tests and OpenAPI documentation.",
+      "decision": "Keep permission checks and lifecycle validation explicit at the API boundary. Document expected behavior so clients can integrate against a stable contract.",
+      "solution": "The .NET API handles tender, bid, vendor, and identity workflows with standardized validation, errors, and documented contracts.",
+      "outcome": "The project demonstrates a procurement workflow with testable lifecycle and permission behavior. It also includes query optimization and API documentation.",
+      "resume": "Modeled tender and bid lifecycles, vendor permissions, and validation in .NET, with automated tests and OpenAPI contracts."
+    },
+    {
+      "id": "travel",
+      "route": "work/multi-modal-reservations.html",
+      "title": "Multi-Modal Reservations",
+      "category": "Booking · .NET",
+      "type": "Independent portfolio project",
+      "role": "Workflow modeling and backend implementation",
+      "stack": "C#/.NET · REST APIs · Redis",
+      "lede": "A common booking model across three transport modes and three user roles.",
+      "proof": "Mapped three transport modes and three user roles.",
+      "problem": "A booking platform needed consistent reservation and permission behavior across three transport modes and admin, customer, and vendor roles.",
+      "constraints": "Each role needed different actions and the API needed consistent behavior across modes. Response time also mattered for the booking flow.",
+      "contribution": "I mapped booking flows, modeled role permissions and reservations, and implemented a .NET backend with caching and query improvements.",
+      "decision": "Use a shared reservation model for cross-mode behavior and keep role permissions explicit. Use caching and query changes to improve the supported read path without changing booking rules.",
+      "solution": "A layered .NET API exposes reservation workflows for three modes and roles, using SQL Server and Redis for data access and caching.",
+      "outcome": "The project demonstrates repeatable booking behavior across roles and transport modes and a tuned API read path.",
+      "resume": "Modeled booking for three transport modes and three user roles and optimized the .NET API read path with caching and query changes."
+    },
+    {
+      "id": "geo",
+      "title": "Geospatial Data Platform",
+      "category": "Data platform · Java",
+      "type": "Engineering evidence",
+      "lede": "Built Spring Boot and PostGIS services for uploading, querying, and visualizing survey data.",
+      "resume": "Built Java/Spring Boot and PostGIS services for survey-data upload, querying, and map visualization."
+    },
+    {
+      "id": "ledger",
+      "title": "LedgerFlow CQRS Backend",
+      "category": "Public reference project · .NET",
+      "type": "Personal project",
+      "url": "https://github.com/alirezanobakht2004/ledgerflow-cqrs-backend",
+      "lede": "Modeled orders, wallet activity, and audit events with RabbitMQ and separate read and write models."
+    },
+    {
+      "id": "diagnostics",
+      "title": "Diagnostics & Secure Transfer",
+      "category": "Connected systems",
+      "type": "Engineering evidence",
+      "lede": "Implemented progress, retry, and resume behavior across Android, desktop tools, and firmware."
+    },
+    {
+      "id": "rover",
+      "title": "Surveying Rover Firmware",
+      "category": "Embedded systems",
+      "type": "Engineering evidence",
+      "lede": "Built STM32 navigation, telemetry, and fault recovery for surveying equipment."
+    }
+  ],
+  "resumeProjects": [
+    "tender",
+    "travel",
+    "geo"
+  ]
+}
