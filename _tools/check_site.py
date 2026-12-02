@@ -1,12 +1,14 @@
 """Check generated public routes, assets, fragments, metadata and resume references."""
 from collections import Counter
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 import json
+import re
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
-from build_site import BASE, PAGES, RESUME, ROOT
+from build_site import BASE, DATA, PAGES, RESUME, ROOT
 
 
 class Page(HTMLParser):
@@ -51,7 +53,37 @@ def target(source, href):
     return dest, unquote(url.fragment)
 
 
+def check_content():
+    assert len(PAGES) == len(set(PAGES)), "Duplicate public route"
+    profile = DATA["profile"]
+    for key in ("name", "title", "summary", "email", "url", "resume"):
+        assert profile.get(key), f"Missing profile field {key}"
+    for collection in ("experience", "projects", "labs"):
+        entries = DATA[collection]
+        identifiers = [item["id"] for item in entries]
+        assert len(identifiers) == len(set(identifiers)), collection
+        assert all(re.fullmatch(r"[a-z][a-z0-9-]*", key) for key in identifiers), collection
+        for item in entries:
+            if "route" in item:
+                assert re.fullmatch(r"(?:work/|lab/)?[a-z][a-z0-9-]*\.html", item["route"]), item["route"]
+    previous_start = None
+    for entry in DATA["experience"]:
+        start = datetime.strptime(entry["start"], "%b %Y")
+        if entry["end"] != "Present":
+            assert start <= datetime.strptime(entry["end"], "%b %Y"), entry["id"]
+        assert previous_start is None or start <= previous_start, "Experience order"
+        previous_start = start
+    for item in DATA["projects"]:
+        assert item["type"] in {"Professional work", "Portfolio project", "Independent portfolio project", "Engineering evidence", "Personal project"}, item["id"]
+        if "route" in item:
+            for key in ("role", "stack", "problem", "constraints", "decision", "contribution", "artifact", "outcome", "measure"):
+                assert item.get(key), (item["id"], key)
+    for item in DATA["labs"]:
+        assert item["type"] == "Independent product exercise" and item["sections"], item["id"]
+
+
 def main():
+    check_content()
     pages = {}
     routes = [page or "index.html" for page in PAGES] + ["404.html"]
     listed = ElementTree.parse(ROOT / "sitemap.xml").getroot()
@@ -81,6 +113,7 @@ def main():
         for href in page.downloads:
             downloads.add(target(path, href)[0])
     assert downloads == {ROOT / (RESUME + ".pdf")}
+    assert (ROOT / (RESUME + ".txt")).is_file()
     assert (ROOT / "assets/images/social-preview.png").is_file()
     for name in ("dotnet-backend", "java-spring-boot-backend"):
         old = ROOT / f"assets/resumes/alireza-nobakht-{name}-resume"

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design a partner-friendly status API | Product Lab</title>
+  <meta name="description" content="A sample brief for partner developers integrating with a fictional order-status platform.">
+  <meta name="theme-color" content="#101521">
+  <link rel="canonical" href="https://alirezanobakht2004.github.io/lab/api-product-brief.html">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/portfolio.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design a partner-friendly status API | Product Lab">
+  <meta property="og:description" content="A sample brief for partner developers integrating with a fictional order-status platform.">
+  <meta property="og:url" content="https://alirezanobakht2004.github.io/lab/api-product-brief.html">
+  <meta property="og:image" content="https://alirezanobakht2004.github.io/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Management">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alirezanobakht2004.github.io/#person","name":"Alireza Nobakht","url":"https://alirezanobakht2004.github.io/","image":"https://alirezanobakht2004.github.io/assets/images/full_profile.webp","sameAs":["https://www.linkedin.com/in/alireza-nobakht-work","https://github.com/alirezanobakht2004"],"knowsAbout":["Technical Product Management","C#/.NET","Java","Spring Boot","REST APIs"],"worksFor":{"@type":"Organization","name":"Top Tec · MVM Group"},"jobTitle":"Backend Developer & Software Engineer"},{"@type":"CreativeWork","@id":"https://alirezanobakht2004.github.io/lab/api-product-brief.html#page","name":"Design a partner-friendly status API | Product Lab","description":"A sample brief for partner developers integrating with a fictional order-status platform.","url":"https://alirezanobakht2004.github.io/lab/api-product-brief.html","author":{"@id":"https://alirezanobakht2004.github.io/#person"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html">Alireza Nobakht</a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../work/index.html">Work</a><a href="../experience.html">Experience</a><a href="../lab/index.html" aria-current="page">Product Lab</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a></nav>
+    <a class="header-resume" href="../assets/resumes/alireza-nobakht-technical-product-resume.html">Resume</a>
+  </div>
+</header>
+<main id="main">
+
+<div class="shell interior"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="../lab/index.html">Product Lab</a><span aria-current="page">Exercise</span></nav>
+<header class="interior-header"><p class="eyebrow">Independent product exercise</p><h1>Design a partner-friendly status API</h1><p class="hero-lede">A sample brief for partner developers integrating with a fictional order-status platform.</p></header>
+<aside class="note"><strong>Decision</strong><p>Start with a documented read endpoint and a sandbox. Add push delivery only when integration evidence justifies it.</p></aside>
+<figure class="artifact flow-art"><ol class="flow"><li><strong>Quickstart</strong><span>Obtain scoped sandbox access</span></li><li><strong>Read status</strong><span>Call a documented versioned endpoint</span></li><li><strong>Handle errors</strong><span>Follow stable codes and retry guidance</span></li></ol><figcaption>Proposed workflow for a fictional product.</figcaption></figure><div class="story readable"><section><h2>Developer problem</h2><p>Partner engineers need to look up order state without reverse-engineering internal codes. Integration owners need predictable contracts, scoped access and clear errors.</p></section><section><h2>Minimum useful release</h2><p>Provide a documented read endpoint, a sandbox response, versioned fields, scoped access, and stable error codes. Include examples for unknown orders, temporary failures and permissions.</p></section><section><h2>Acceptance criteria</h2><p>A new partner can complete the sandbox request from the quickstart. A consumer restricted to one account cannot read another account’s order. Adding an optional field leaves existing clients working. Temporary failures include a retry policy.</p></section><section><h2>Compatibility and reliability</h2><p>Separate additive changes from breaking ones. Communicate migration windows before changing required fields. Start with polling and published rate limits. Evaluate webhooks when polling volumes or freshness needs justify delivery and retry support.</p></section><section><h2>Success measures</h2><p>Measure time to first successful sandbox call, share of partners completing the quickstart, support requests per integration and successful request rate. Review error categories before investing in more endpoints.</p></section></div><nav class="adjacent" aria-label="Related entries"><a href="../lab/enterprise-prioritization.html"><span>Previous</span>Prioritize a constrained enterprise release</a></nav></div>
+</main>
+<footer class="shell footer">
+  <span>Alireza Nobakht</span>
+  <a href="../index.html#contact">Contact</a>
+</footer>
+</body>
+</html>

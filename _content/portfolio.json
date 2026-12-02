@@ -3,8 +3,8 @@
     "name": "Alireza Nobakht",
     "role": "Technical Product Management",
     "title": "Technical Product Manager | Software Engineering Background",
-    "tagline": "Product decisions grounded in engineering.",
-    "intake": "I turn operational needs into workflows, requirements, and API behavior. I bring 3+ years of software engineering and hands-on experience in C#/.NET and Java/Spring Boot to technical product roles.",
+    "tagline": "From enterprise workflows to product decisions",
+    "intake": "I build software for complex operations and field teams. My next step is technical product management, bringing hands-on C#/.NET and Java/Spring Boot experience to requirements, feasibility and delivery decisions.",
     "summary": "Software engineer with 3+ years of experience building enterprise and field software, pursuing Technical Product Manager and Technical Product Owner roles. Translates operational needs into workflows, requirements, and API behavior. Hands-on experience in C#/.NET and Java/Spring Boot informs feasibility, permissions, integration dependencies, and delivery trade-offs across ERP, admin platforms, and connected products.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
@@ -13,12 +13,30 @@
     "github": "https://github.com/alirezanobakht2004",
     "photo": "assets/images/full_profile.webp",
     "resume": "assets/resumes/alireza-nobakht-technical-product-resume",
-    "social": "assets/images/social-preview.png"
+    "social": "assets/images/social-preview.png",
+    "proof": [
+      [
+        "3+ years",
+        "Software engineering"
+      ],
+      [
+        ".NET + Java",
+        "Backend and connected software"
+      ],
+      [
+        "ERP + B2B",
+        "Enterprise workflows"
+      ],
+      [
+        "M.Sc. in progress",
+        "Software Engineering"
+      ]
+    ]
   },
   "about": [
     [
-      "From implementation to product decisions",
-      "Building software for operations teams and field users taught me to look upstream from the implementation. A permission rule changes what an operator can do. A validation rule can catch a mistake before a surveyor leaves the site. I want to work on those decisions earlier in the product process."
+      "From engineering execution to product scope",
+      "At Hiromap, backend rules shaped what operations teams could see and do, while connectivity shaped how surveyors collected evidence. At Top Tec, ERP work has put engineering and commercial requirements in the same context. I want to take responsibility for framing those decisions earlier in the product process."
     ],
     [
       "What I bring to a product team",
@@ -50,10 +68,26 @@
       "short": "Top Tec · MVM Group",
       "start": "Aug 2026",
       "end": "Present",
-      "web": "Build .NET features for ERP workflows in engineering, procurement, and construction. The work spans technical and selected commercial processes, where implementation depends on fitting existing business rules.",
+      "web": "I build backend capabilities in an ERP environment for engineering, procurement and construction (EPC). My contribution centers on engineering and selected commercial workflows, using ASP.NET Core, EF Core and SQL Server.",
       "resume": [
-        "Build ASP.NET Core and SQL Server features for engineering and selected commercial workflows in ERP software for engineering, procurement, and construction."
-      ]
+        "Build ASP.NET Core and SQL Server capabilities for engineering workflows in an EPC ERP environment.",
+        "Contribute to selected commercial processes alongside engineering modules, with exposure to the contractual, legal and financial context of ERP workflows."
+      ],
+      "details": [
+        [
+          "Business context",
+          "EPC teams have to keep project execution aligned with commercial and contractual processes. Backend changes need to fit existing enterprise workflows."
+        ],
+        [
+          "Engineering contribution",
+          "Contribute to engineering modules and selected commercial processes. Work in the .NET application and SQL Server data layer with EF Core."
+        ],
+        [
+          "Product relevance",
+          "The scope connects engineering work with legal, financial and contractual context. That experience informs questions about workflow dependencies and the business rules a feature must preserve."
+        ]
+      ],
+      "id": "top-tec"
     },
     {
       "title": "Software Developer & Embedded Systems Engineer",
@@ -66,8 +100,24 @@
       "web": "Built software for operations teams and field surveyors. Translated role permissions, data validation, intermittent connectivity, and device dependencies into admin and mobile behavior.",
       "resume": [
         "Designed API contracts, access rules, and dashboard data flows for Hiro, consolidating device, manufacturing, inventory, and repair workflows for operations teams.",
-        "Designed offline capture, validation, and synchronization for surveyors using Java/Android and Spring Boot."
-      ]
+        "Designed offline capture, validation, and synchronization for surveyors using Java/Android and Spring Boot.",
+        "Implemented progress, retry and resume behavior for connected-device transfers across Android, desktop tools and firmware."
+      ],
+      "details": [
+        [
+          "Enterprise operations",
+          "Implemented backend contracts, permissions and dashboard data flows for device, manufacturing, inventory and repair workflows."
+        ],
+        [
+          "Offline field capture",
+          "Designed Java/Android capture, coordinate validation and synchronization behavior for surveyors working with unreliable connectivity."
+        ],
+        [
+          "Connected systems",
+          "Developed progress, retry and resume behavior across Android, desktop tooling and firmware."
+        ]
+      ],
+      "id": "hiromap"
     },
     {
       "title": "Technical Instructor & Educational Consultant",
@@ -78,7 +128,9 @@
       "web": "Designed programming lessons and exercises, adapting explanations to learner feedback and progress.",
       "resume": [
         "Designed programming lessons and adapted exercises to learner feedback and progress."
-      ]
+      ],
+      "details": [],
+      "id": "ghalamchi"
     }
   ],
   "education": [
@@ -97,22 +149,52 @@
   ],
   "skills": [
     {
-      "label": "Product work",
-      "items": "Requirements, user journeys, workflow mapping, role and state modeling, acceptance criteria, scope and feasibility.",
-      "note": "Applied to Hiro admin permissions and field survey workflows."
+      "label": "Product and requirements",
+      "items": "Workflow mapping, role and state modeling, acceptance criteria and dependency analysis.",
+      "note": "Hiro and Offline Survey show how these decisions translate into product behavior.",
+      "route": "hiro-operations-management-platform.html"
     },
     {
-      "label": "Software engineering",
-      "items": "C#/.NET, ASP.NET Core, EF Core, Java, Spring Boot, REST APIs, SQL Server, PostgreSQL/PostGIS, Redis, Docker.",
-      "note": "Applied across ERP, Hiro, the Android survey app, and geospatial services."
+      "label": "Engineering with .NET",
+      "items": "C#, ASP.NET Core, EF Core, SQL Server, REST/OpenAPI and Redis.",
+      "note": "Hands-on development across ERP, enterprise operations, procurement and booking.",
+      "route": "experience.html#top-tec"
     },
     {
-      "label": "Data & delivery",
-      "items": "API contracts, role-based access, integration dependencies, caching, messaging, and delivery quality.",
-      "note": "Illustrated by booking performance work and the LedgerFlow reference project."
+      "label": "Engineering with Java",
+      "items": "Java, Android, Spring Boot, REST integration, PostgreSQL and PostGIS.",
+      "note": "Hands-on work in offline capture, synchronization and geospatial services.",
+      "route": "work/offline-survey.html"
+    },
+    {
+      "label": "Business and systems",
+      "items": "ERP, domain workflows, lifecycle rules, permissions and data integrity.",
+      "note": "Evidenced by engineering and commercial processes at Top Tec and operations workflows at Hiromap.",
+      "route": "experience.html"
+    },
+    {
+      "label": "Collaboration and delivery",
+      "items": "Technical documentation, contract clarity, validation and automated tests.",
+      "note": "Procurement rules and errors were documented in OpenAPI and exercised in tests.",
+      "route": "work/tender-management.html"
+    },
+    {
+      "label": "Product judgment",
+      "items": "MVP scoping, trade-offs, prioritization and measurement design.",
+      "note": "Independent Product Lab exercises make assumptions and decision gates explicit.",
+      "route": "lab/index.html"
     }
   ],
-  "publications": [],
+  "publications": [
+    {
+      "title": "AI and Jobs in Future of Iran: Blessing or Danger?",
+      "authors": "Alireza Nobakht and Kaebeh Yaeghoobi",
+      "venue": "2026 International Biennial Conference on Advances in Artificial Intelligence and Data Science (IBAAIDS), IEEE",
+      "date": "2026-01-27",
+      "url": "https://doi.org/10.1109/IBAAIDS66771.2026.11567393",
+      "detail": "Examines opportunities and risks of AI adoption for employment in Iran."
+    }
+  ],
   "certifications": [],
   "projects": [
     {
@@ -124,7 +206,7 @@
       "role": "Software developer, backend and admin integration",
       "stack": "C#/.NET · SQL Server · Next.js integration",
       "lede": "One operations platform for devices, manufacturing, inventory, and repairs.",
-      "proof": "Consolidated operational workflows into one admin experience.",
+      "proof": "Operational action items and service health surfaced in one admin view.",
       "problem": "Operations teams needed one place to manage devices, stock, manufacturing records, and repairs. Each area had its own states and access rules, but users needed a coherent way to work across them.",
       "constraints": "The platform needed to respect role-based permissions and device ownership while surfacing operational information through an admin dashboard. Customer-facing Android flows also depended on some of the same backend domains.",
       "contribution": "I designed and implemented backend contracts, SQL Server data access, authorization rules, and the integration points used by the admin dashboard. I worked on device, manufacturing, store, inventory, and repair workflows.",
@@ -145,7 +227,28 @@
           "Admin dashboard",
           "Action items, KPIs, and service health"
         ]
-      ]
+      ],
+      "users": "Operations staff tracking devices, stock and repairs, with role-specific access.",
+      "alternative": "A dashboard that simply counted records would show volume without explaining what needed attention. The implemented dashboard surfaced action items and service health alongside counts.",
+      "artifact": [
+        [
+          "Devices",
+          "Track ownership and lifecycle",
+          "Ownership and role checks"
+        ],
+        [
+          "Inventory and manufacturing",
+          "Review operational records",
+          "Domain-specific rules"
+        ],
+        [
+          "Repairs",
+          "Track work needing attention",
+          "Status and authorized actions"
+        ]
+      ],
+      "measure": "Baseline time to find and resolve an operational exception by domain. Compare the median and 90th percentile before and after a workflow change, and monitor unauthorized-action errors separately.",
+      "reflection": "A shared operations view only helps if the underlying domains agree on what needs attention. The dashboard and the rules that produce its signals need to evolve together."
     },
     {
       "id": "field",
@@ -156,7 +259,7 @@
       "role": "Software developer, Android and backend integration",
       "stack": "Java / Android · Spring Boot · REST",
       "lede": "Capture and validate field observations even when a connection drops.",
-      "proof": "Offline capture, validation at entry, and later synchronization.",
+      "proof": "Field users could validate observations before leaving the site.",
       "problem": "Surveyors needed to capture coordinates, notes, and images where connectivity could be unreliable. Errors discovered after the survey could require another trip to the field.",
       "constraints": "The workflow had to support local capture, coordinate validation, and delayed synchronization with a central service. The field experience needed to stay usable while connectivity changed.",
       "contribution": "I designed the capture and synchronization behavior and implemented GPS tracking, local caching, validation, and REST synchronization with the Spring Boot backend.",
@@ -177,7 +280,28 @@
           "Synchronize",
           "Send records when connectivity returns"
         ]
-      ]
+      ],
+      "users": "Field surveyors collecting coordinates, notes and images with unreliable connectivity.",
+      "alternative": "Server-only validation would delay feedback until the user reconnected. Local checks surface fixable coordinate issues while the surveyor is still on site.",
+      "artifact": [
+        [
+          "Capture",
+          "Poor or absent connectivity",
+          "Save observations locally"
+        ],
+        [
+          "Validate",
+          "Coordinates need correction",
+          "Surface issues during capture"
+        ],
+        [
+          "Sync",
+          "Connection becomes available",
+          "Send staged records to Spring Boot"
+        ]
+      ],
+      "measure": "Track validation failures per 100 observations, median time from local capture to successful sync, and the share of pending records older than one shift. Segment by connectivity and app version.",
+      "reflection": "Offline behavior is part of the core user journey. Capture, validation and sync each need distinct feedback and a clear definition of completion."
     },
     {
       "id": "tender",
@@ -195,7 +319,43 @@
       "decision": "Keep permission checks and lifecycle validation explicit at the API boundary. Document expected behavior so clients can integrate against a stable contract.",
       "solution": "The .NET API handles tender, bid, vendor, and identity workflows with standardized validation, errors, and documented contracts.",
       "outcome": "The project demonstrates a procurement workflow with testable lifecycle and permission behavior. It also includes query optimization and API documentation.",
-      "resume": "Modeled tender and bid lifecycles, vendor permissions, and validation in .NET, with automated tests and OpenAPI contracts."
+      "resume": "Modeled tender and bid lifecycles, vendor permissions, and validation in .NET, with automated tests and OpenAPI contracts.",
+      "users": "Procurement staff and vendors using a portfolio demonstration of structured bidding.",
+      "alternative": "Client-only checks would make the workflow depend on which client issued a request. Putting transition and permission checks behind a documented API gave all callers the same rules.",
+      "artifact": [
+        [
+          "Tender",
+          "Set eligibility and lifecycle rules",
+          "Validate state before accepting bids"
+        ],
+        [
+          "Bid",
+          "Submit within the permitted workflow",
+          "Apply vendor and lifecycle checks"
+        ],
+        [
+          "Identity",
+          "Identify authorized participants",
+          "Apply the same API rules across clients"
+        ]
+      ],
+      "measure": "Measure rejected submissions by error category, time to diagnose an integration issue, and coverage of allowed and disallowed transitions in contract tests.",
+      "reflection": "Policy and lifecycle rules are product behavior. Naming expected rejections in the contract helps both client teams and testers.",
+      "diagram": [
+        [
+          "Open for bids",
+          "Validate the tender state"
+        ],
+        [
+          "Submit bid",
+          "Apply vendor permissions and input rules"
+        ],
+        [
+          "Accept or reject",
+          "Return a documented response to the caller"
+        ]
+      ],
+      "acceptance": "Given a tender whose current state does not permit submissions, a vendor’s bid request is rejected without creating a bid. The response explains the lifecycle error in the documented format."
     },
     {
       "id": "travel",
@@ -206,14 +366,49 @@
       "role": "Workflow modeling and backend implementation",
       "stack": "C#/.NET · REST APIs · Redis",
       "lede": "A common booking model across three transport modes and three user roles.",
-      "proof": "Mapped three transport modes and three user roles.",
+      "proof": "One reservation model with role-specific permissions and a cached read path.",
       "problem": "A booking platform needed consistent reservation and permission behavior across three transport modes and admin, customer, and vendor roles.",
       "constraints": "Each role needed different actions and the API needed consistent behavior across modes. Response time also mattered for the booking flow.",
       "contribution": "I mapped booking flows, modeled role permissions and reservations, and implemented a .NET backend with caching and query improvements.",
       "decision": "Use a shared reservation model for cross-mode behavior and keep role permissions explicit. Use caching and query changes to improve the supported read path without changing booking rules.",
       "solution": "A layered .NET API exposes reservation workflows for three modes and roles, using SQL Server and Redis for data access and caching.",
       "outcome": "The project demonstrates repeatable booking behavior across roles and transport modes and a tuned API read path.",
-      "resume": "Modeled booking for three transport modes and three user roles and optimized the .NET API read path with caching and query changes."
+      "resume": "Modeled booking for three transport modes and three user roles and optimized the .NET API read path with caching and query changes.",
+      "users": "Customers booking travel, vendors handling inventory, and admins overseeing the workflow in an independent project.",
+      "alternative": "Separate flows for every mode would multiply common booking rules. A shared reservation model reduced duplication while keeping role permissions explicit.",
+      "artifact": [
+        [
+          "Customer",
+          "Request a reservation",
+          "Use common booking rules across modes"
+        ],
+        [
+          "Vendor",
+          "Work with assigned inventory",
+          "Restrict actions to the vendor scope"
+        ],
+        [
+          "Admin",
+          "Oversee the workflow",
+          "Enforce admin permissions separately"
+        ]
+      ],
+      "measure": "Compare p50 and p95 latency by mode under a repeatable workload. Track permission errors and check that cached results do not hide availability changes.",
+      "reflection": "Make common behavior consistent across transport modes, then make genuine differences explicit in the contract. Performance work has to preserve permission and availability semantics.",
+      "diagram": [
+        [
+          "Transport modes",
+          "Three booking contexts"
+        ],
+        [
+          "Shared reservation behavior",
+          "Apply common booking and validation rules"
+        ],
+        [
+          "Role-specific actions",
+          "Apply customer, vendor or admin permissions"
+        ]
+      ]
     },
     {
       "id": "geo",
@@ -229,7 +424,8 @@
       "category": "Public reference project · .NET",
       "type": "Personal project",
       "url": "https://github.com/alirezanobakht2004/ledgerflow-cqrs-backend",
-      "lede": "Modeled orders, wallet activity, and audit events with RabbitMQ and separate read and write models."
+      "lede": "Modeled orders, wallet activity, and audit events with RabbitMQ and separate read and write models.",
+      "resume": "Built a public .NET reference project using CQRS, RabbitMQ and separate read and write models for order, wallet and audit workflows."
     },
     {
       "id": "diagnostics",
@@ -249,6 +445,152 @@
   "resumeProjects": [
     "tender",
     "travel",
-    "geo"
+    "geo",
+    "ledger"
+  ],
+  "research": {
+    "title": "Adaptive Edge–Cloud Intelligent System Based on TinyML",
+    "kind": "Undergraduate graduation project",
+    "url": "https://github.com/alirezanobakht2004/Adaptive-Edge-Cloud-TinyML",
+    "detail": "Designed an adaptive edge–cloud architecture for gesture recognition. The public implementation documents a learned policy that chooses between local inference and cloud processing. The cloud path sends ten derived features. The project distinguishes measured telemetry from unavailable network and energy measurements. The design compares keeping inference on the device with delegating it when appropriate. Local compute and connectivity shape that trade-off.",
+    "resume": "Designed a TinyML gesture-recognition testbed with a learned local-versus-cloud policy and versioned feature transfer."
+  },
+  "labs": [
+    {
+      "id": "erp",
+      "route": "lab/erp-approval.html",
+      "title": "Reduce rework in ERP approvals",
+      "type": "Independent product exercise",
+      "lede": "A fictional change-request workflow for project engineers and commercial reviewers.",
+      "decision": "Start with a single submission and return loop. Defer multi-company approvals and automated pricing until the team knows where requests stall.",
+      "sections": [
+        [
+          "Users and hypothesis",
+          "Project engineers submit changes. Commercial reviewers check cost and contract context. The hypothesis is that missing context and unclear ownership cause avoidable returns."
+        ],
+        [
+          "Scope and stories",
+          "A submitter can attach a scope change, link the relevant contract reference, and see the current owner. A reviewer can approve or return it with a reason. Finance integration stays outside the pilot."
+        ],
+        [
+          "Acceptance criteria",
+          "Submitting without a required reference leaves the draft intact and explains what is missing. Only the assigned reviewer can approve. Returning a request records the reason and sends it back to the submitter. Concurrent edits trigger a conflict message. Audit history records actor, state and time."
+        ],
+        [
+          "Dependencies and risk",
+          "Confirm role definitions and contract reference availability. Test delegated approvals and absent reviewers. Keep a readable audit trail and preserve drafts when validation fails."
+        ],
+        [
+          "Pilot and measurement",
+          "Pilot one request type with one project team. Compare median review time, the share returned for missing information and requests waiting beyond the agreed review window. Validate the baseline before choosing targets."
+        ]
+      ],
+      "diagram": [
+        [
+          "Draft",
+          "Capture scope and contract reference"
+        ],
+        [
+          "Review",
+          "Validate and assign a reviewer"
+        ],
+        [
+          "Approve or return",
+          "Record the decision and reason"
+        ]
+      ]
+    },
+    {
+      "id": "priority",
+      "route": "lab/enterprise-prioritization.html",
+      "title": "Prioritize a constrained enterprise release",
+      "type": "Independent product exercise",
+      "lede": "A decision matrix for a fictional team with one release window and limited backend capacity.",
+      "decision": "Ship the missing-field precheck first, then pilot an ownership queue. Defer exports and escalations behind evidence gates.",
+      "sections": [
+        [
+          "Assumptions and method",
+          "Use impact versus effort. Impact means fewer blocked approvals. Effort includes application work and cross-team dependencies. Ratings are hypotheses for this exercise."
+        ],
+        [
+          "Candidate comparison",
+          "Precheck required fields offers high expected impact at low effort. A review ownership queue offers high expected impact at medium effort because assignment rules need agreement. CSV exports have medium expected impact at low effort. SLA escalations have uncertain impact at high effort until routing is stable."
+        ],
+        [
+          "Sequencing and decision gates",
+          "Measure return reasons after the precheck. Build the queue if stalled requests still lack owners. Revisit exports if operations cannot answer recurring questions with existing reports. Add escalations after responsibility and review windows are agreed."
+        ],
+        [
+          "What would change my decision",
+          "If baseline data shows most delays come from unassigned reviewers rather than missing inputs, move the ownership queue first. If export work is a regulatory dependency, treat it as a release constraint."
+        ]
+      ],
+      "matrix": [
+        [
+          "Required-field precheck",
+          "High impact / low effort",
+          "Ship first"
+        ],
+        [
+          "Review ownership queue",
+          "High impact / medium effort",
+          "Pilot next"
+        ],
+        [
+          "CSV export",
+          "Medium impact / low effort",
+          "Defer pending demand"
+        ],
+        [
+          "SLA escalation",
+          "Uncertain impact / high effort",
+          "Wait for stable routing"
+        ]
+      ]
+    },
+    {
+      "id": "api",
+      "route": "lab/api-product-brief.html",
+      "title": "Design a partner-friendly status API",
+      "type": "Independent product exercise",
+      "lede": "A sample brief for partner developers integrating with a fictional order-status platform.",
+      "decision": "Start with a documented read endpoint and a sandbox. Add push delivery only when integration evidence justifies it.",
+      "sections": [
+        [
+          "Developer problem",
+          "Partner engineers need to look up order state without reverse-engineering internal codes. Integration owners need predictable contracts, scoped access and clear errors."
+        ],
+        [
+          "Minimum useful release",
+          "Provide a documented read endpoint, a sandbox response, versioned fields, scoped access, and stable error codes. Include examples for unknown orders, temporary failures and permissions."
+        ],
+        [
+          "Acceptance criteria",
+          "A new partner can complete the sandbox request from the quickstart. A consumer restricted to one account cannot read another account’s order. Adding an optional field leaves existing clients working. Temporary failures include a retry policy."
+        ],
+        [
+          "Compatibility and reliability",
+          "Separate additive changes from breaking ones. Communicate migration windows before changing required fields. Start with polling and published rate limits. Evaluate webhooks when polling volumes or freshness needs justify delivery and retry support."
+        ],
+        [
+          "Success measures",
+          "Measure time to first successful sandbox call, share of partners completing the quickstart, support requests per integration and successful request rate. Review error categories before investing in more endpoints."
+        ]
+      ],
+      "diagram": [
+        [
+          "Quickstart",
+          "Obtain scoped sandbox access"
+        ],
+        [
+          "Read status",
+          "Call a documented versioned endpoint"
+        ],
+        [
+          "Handle errors",
+          "Follow stable codes and retry guidance"
+        ]
+      ]
+    }
   ]
 }

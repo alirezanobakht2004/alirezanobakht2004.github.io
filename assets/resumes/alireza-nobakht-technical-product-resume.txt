@@ -1,0 +1,57 @@
+Alireza Nobakht
+Technical Product Manager | Software Engineering Background
+Tehran, Iran alireza.nobakht2004@gmail.com LinkedIn GitHub Portfolio
+Software engineer with 3+ years of experience building enterprise and field software, pursuing
+Technical Product Manager and Technical Product Owner roles. Translates operational needs into
+workflows, requirements, and API behavior. Hands-on experience in C#/.NET and Java/Spring Boot
+informs feasibility, permissions, integration dependencies, and delivery trade-offs across ERP, admin
+platforms, and connected products.
+Core Competencies
+Workflow mapping, role and state modeling, acceptance criteria and dependency analysis.
+Professional Experience
+Backend Developer & Software Engineer Aug 2026 - Present
+Tadbir Afzar Poshtiban Tec (Top Tec), MVM Group
+Build ASP.NET Core and SQL Server capabilities for engineering workflows in an EPC ERP
+environment.
+Contribute to selected commercial processes alongside engineering modules, with exposure to the
+contractual, legal and financial context of ERP workflows.
+Software Developer & Embedded Systems Engineer Sep 2023 - Aug 2026
+Hiromap (Hirongar Pars Company)
+Designed API contracts, access rules, and dashboard data flows for Hiro, consolidating device,
+manufacturing, inventory, and repair workflows for operations teams.
+Designed offline capture, validation, and synchronization for surveyors using Java/Android and
+Spring Boot.
+Implemented progress, retry and resume behavior for connected-device transfers across Android,
+desktop tools and firmware.
+Technical Instructor & Educational Consultant Aug 2022 - Jun 2023
+Ghalamchi Educational Institute
+Designed programming lessons and adapted exercises to learner feedback and progress.
+
+Selected Projects
+Tender & Vendor Management
+Modeled tender and bid lifecycles, vendor permissions, and validation in .NET, with automated tests
+and OpenAPI contracts.
+Multi-Modal Reservations
+Modeled booking for three transport modes and three user roles and optimized the .NET API read
+path with caching and query changes.
+Geospatial Data Platform
+Built Java/Spring Boot and PostGIS services for survey-data upload, querying, and map visualization.
+LedgerFlow CQRS Backend
+Built a public .NET reference project using CQRS, RabbitMQ and separate read and write models for
+order, wallet and audit workflows.
+Product & Technical Skills
+Engineering with .NET. C#, ASP.NET Core, EF Core, SQL Server, REST/OpenAPI and Redis.
+Engineering with Java. Java, Android, Spring Boot, REST integration, PostgreSQL and PostGIS.
+Business and systems. ERP, domain workflows, lifecycle rules, permissions and data integrity.
+Collaboration and delivery. Technical documentation, contract clarity, validation and automated
+tests.
+Education
+M.Sc. Software Engineering, Amirkabir University of Technology. Oct 2026 - Present. In progress
+B.Sc. Computer Engineering, K.N. Toosi University of Technology. Sep 2026. GPA 18.31/20.
+Teaching assistant for core programming courses.
+Research and Publication
+Adaptive Edge–Cloud Intelligent System Based on TinyML. Designed a TinyML gesture-
+recognition testbed with a learned local-versus-cloud policy and versioned feature transfer.
+Alireza Nobakht and Kaebeh Yaeghoobi. AI and Jobs in Future of Iran: Blessing or Danger? 2026
+International Biennial Conference on Advances in Artificial Intelligence and Data Science (IBAAIDS),
+IEEE, 2026.

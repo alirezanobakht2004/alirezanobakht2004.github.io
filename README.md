@@ -1,21 +1,29 @@
-# Alireza Nobakht | Technical Product Portfolio
+# Alireza Nobakht · Technical Product Portfolio
 
-The portfolio presents one professional direction in technical product management, backed by software engineering experience in .NET and Java.
+Technical product management portfolio backed by hands-on .NET and Java engineering.
 
-- [Portfolio](index.html)
-- [About](about.html)
-- [Hiro case study](hiro-operations-management-platform.html)
-- [Current resume](assets/resumes/alireza-nobakht-technical-product-resume.html) and [PDF](assets/resumes/alireza-nobakht-technical-product-resume.pdf)
-- [Redesign and maintenance report](docs/portfolio-redesign-report.md)
+- [Home](index.html), [Work](work/index.html), [Experience](experience.html), [Product Lab](lab/index.html), [About](about.html)
+- [Resume HTML](assets/resumes/alireza-nobakht-technical-product-resume.html), [PDF](assets/resumes/alireza-nobakht-technical-product-resume.pdf), [plain text](assets/resumes/alireza-nobakht-technical-product-resume.txt)
+- [V3 implementation and validation](docs/portfolio-v3-report.md)
 
-## Update and preview
+## Update content and generate
 
-1. Edit the shared profile, experience, education, skills, and case study records in [_content/portfolio.json](_content/portfolio.json). Resume bullets and website summaries can differ in length while sharing the same role, employer, and dates.
-2. Run `python _tools/build_site.py` to regenerate the public HTML, sitemap, robots file, and social preview source.
-3. From the repository root, run `python -m http.server 8000` and open `http://localhost:8000/`. Open the resume, print to A4 at 100% scale with browser headers and footers disabled, and save over the existing PDF. Inspect the printed page before replacing it.
-4. If the profile name, role, or portrait changes, render [_tools/social-preview.html](_tools/social-preview.html) at 1200 × 630 in Chrome and replace the existing `assets/images/social-preview.png`.
-5. Run `python _tools/build_site.py --check`, `python -B _tools/check_site.py`, and `git diff --check`.
+1. Edit [_content/portfolio.json](_content/portfolio.json). Experience records share titles, employers and dates, with separate website copy and resume bullets.
+2. Add projects with a unique ID, route and classification. Include the operating context, individual contribution, artifact and outcome. Label retrospective comparisons and proposed measures.
+3. Add Product Lab exercises to the lab collection with explicit assumptions, decisions, acceptance criteria or measurement plans. Link capabilities to supporting work.
+4. Add academic records with public primary sources. Keep internal evidence and employer materials outside this public checkout.
+5. Use Python 3.12 or newer. Resume export also needs Chrome, Chromium or Edge and the development dependency pypdf. Use --chrome PATH if the executable is not auto-detected.
 
-The checked-in HTML runs on GitHub Pages without a frontend build. Jekyll excludes the content source, generator, and documentation through `_config.yml`. The former Java and .NET HTML resume URLs forward to the unified resume. There is one current public PDF. The old PDFs and source materials were archived outside the checkout.
+~~~sh
+python -B _tools/build_site.py
+python -B _tools/build_resume.py
+python -B _tools/build_site.py --check
+python -B _tools/check_site.py
+python -B _tools/build_resume.py --check
+git diff --check
+python -m http.server 8000 --bind 127.0.0.1
+~~~
 
-The personal content and portrait are intended for Alireza Nobakht’s professional use.
+Open [local preview](http://127.0.0.1:8000/). Inspect the rendered A4 pages after export. To refresh the social preview, render [_tools/social-preview.html](_tools/social-preview.html) at 1200 × 630 in Chrome and replace the PNG.
+
+GitHub Pages publishes the generated HTML with the existing configuration. The public frontend has no runtime JavaScript or frontend build dependencies. It uses the system color scheme. Historical HTML resume URLs forward to the unified resume.

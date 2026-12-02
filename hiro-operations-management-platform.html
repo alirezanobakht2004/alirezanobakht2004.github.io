@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hiro Operations Management Platform | Alireza Nobakht</title>
   <meta name="description" content="One operations platform for devices, manufacturing, inventory, and repairs.">
-  <meta name="theme-color" content="#101715">
+  <meta name="theme-color" content="#101521">
   <link rel="canonical" href="https://alirezanobakht2004.github.io/hiro-operations-management-platform.html">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/portfolio.css">
@@ -25,38 +25,24 @@
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="index.html">Alireza Nobakht</a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="index.html#projects" aria-current="true">Work</a><a href="about.html">About</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><a href="work/index.html" aria-current="page">Work</a><a href="experience.html">Experience</a><a href="lab/index.html">Product Lab</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>
     <a class="header-resume" href="assets/resumes/alireza-nobakht-technical-product-resume.html">Resume</a>
   </div>
 </header>
 <main id="main">
 
-<div class="shell interior">
-  <nav aria-label="Breadcrumb" class="breadcrumb"><a href="index.html">Home</a><a href="index.html#projects">Work</a><span>Case study</span></nav>
-  <header class="interior-header"><p class="eyebrow">Enterprise operations · Hiromap</p>
-    <h1>Hiro Operations Management Platform</h1><p class="hero-lede">One operations platform for devices, manufacturing, inventory, and repairs.</p>
-  </header>
-  <dl class="case-meta">
-    <div><dt>Context</dt><dd>Professional work</dd></div>
-    <div><dt>My role</dt><dd>Software developer, backend and admin integration</dd></div>
-    <div><dt>Engineering</dt><dd>C#/.NET · SQL Server · Next.js integration</dd></div>
-  </dl>
-  <div class="interior-grid">
-    <div class="story">
-      <section id="scope"><h2>Problem</h2><p>Operations teams needed one place to manage devices, stock, manufacturing records, and repairs. Each area had its own states and access rules, but users needed a coherent way to work across them.</p></section><section id="requirements"><h2>Requirements and constraints</h2><p>The platform needed to respect role-based permissions and device ownership while surfacing operational information through an admin dashboard. Customer-facing Android flows also depended on some of the same backend domains.</p></section><section id="contribution"><h2>My contribution</h2><p>I designed and implemented backend contracts, SQL Server data access, authorization rules, and the integration points used by the admin dashboard. I worked on device, manufacturing, store, inventory, and repair workflows.</p></section><section id="decision"><h2>Product and engineering decisions</h2><p>Separate workflow rules by domain and expose a shared dashboard view so the admin interface can summarize health and action items without duplicating the rules that govern individual workflows.</p></section>
-      <section id="architecture"><h2>Technical implementation</h2><p>ASP.NET Core and SQL Server support domain workflows and admin APIs. The Next.js dashboard combines action items, trends, and system health. Backend authorization controls which actions each role can take.</p></section>
-      <section id="outcome"><h2>Outcome</h2><p>The admin dashboard gave operations teams one view of the work that needed attention and the state of each domain.</p></section>
-    </div>
-    <aside class="context">
-      <h2>At a glance</h2><p>Consolidated operational workflows into one admin experience.</p>
-      <ol class="flow" aria-label="Workflow overview">
-<li><strong>Operational workflows</strong><span>Devices, inventory, manufacturing, and repairs</span></li><li><strong>Workflow rules</strong><span>API contracts, permissions, and data validation</span></li><li><strong>Admin dashboard</strong><span>Action items, KPIs, and service health</span></li>
-</ol>
-      <p class="muted">The workflow diagram shows the product structure at a high level. The implementation is private.</p>
-    </aside>
-  </div>
-  <div class="detail-footer"><a class="button secondary" href="index.html#projects">All case studies</a><a class="button primary" href="assets/resumes/alireza-nobakht-technical-product-resume.html">View resume</a></div>
-</div>
+<div class="shell interior"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="work/index.html">Work</a><span aria-current="page">Case study</span></nav>
+<header class="interior-header"><p class="eyebrow">Enterprise operations · Hiromap</p><h1>Hiro Operations Management Platform</h1><p class="hero-lede">One operations platform for devices, manufacturing, inventory, and repairs.</p></header>
+<dl class="case-meta">
+  <div><dt>Context</dt><dd>Professional work</dd></div>
+  <div><dt>My role</dt><dd>Software developer, backend and admin integration</dd></div>
+  <div><dt>Engineering</dt><dd>C#/.NET · SQL Server · Next.js integration</dd></div>
+</dl>
+<aside class="note"><strong>What the work delivered</strong><p>Operational action items and service health surfaced in one admin view.</p></aside>
+<div class="interior-grid">
+  <nav class="toc" aria-label="Case study contents"><h2>On this page</h2><ol><li><a href="#scope">Problem and users</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#decision">Decision and trade-offs</a></li><li><a href="#contribution">My contribution</a></li><li><a href="#artifacts">Product artifacts</a></li><li><a href="#architecture">Implementation</a></li><li><a href="#outcome">Outcome and evidence</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#measurement">What I’d measure next</a></li></ol></nav>
+  <div class="story"><section id="scope"><h2>Problem and users</h2><p>Operations teams needed one place to manage devices, stock, manufacturing records, and repairs. Each area had its own states and access rules, but users needed a coherent way to work across them.</p><p><strong>Users.</strong> Operations staff tracking devices, stock and repairs, with role-specific access.</p></section><section id="requirements"><h2>Requirements</h2><p>The platform needed to respect role-based permissions and device ownership while surfacing operational information through an admin dashboard. Customer-facing Android flows also depended on some of the same backend domains.</p></section><section id="decision"><h2>Decision and trade-offs</h2><p>Separate workflow rules by domain and expose a shared dashboard view so the admin interface can summarize health and action items without duplicating the rules that govern individual workflows.</p><p><strong>Retrospective comparison.</strong> A dashboard that simply counted records would show volume without explaining what needed attention. The implemented dashboard surfaced action items and service health alongside counts.</p></section><section id="contribution"><h2>My contribution</h2><p>I designed and implemented backend contracts, SQL Server data access, authorization rules, and the integration points used by the admin dashboard. I worked on device, manufacturing, store, inventory, and repair workflows.</p></section><section id="artifacts"><h2>Product artifacts</h2><figure class="artifact flow-art"><ol class="flow"><li><strong>Operational workflows</strong><span>Devices, inventory, manufacturing, and repairs</span></li><li><strong>Workflow rules</strong><span>API contracts, permissions, and data validation</span></li><li><strong>Admin dashboard</strong><span>Action items, KPIs, and service health</span></li></ol><figcaption>Conceptual workflow based on the delivered capability.</figcaption></figure><figure class="artifact"><table><thead><tr><th scope="col">Area</th><th scope="col">User need</th><th scope="col">Behavior</th></tr></thead><tbody><tr><th scope="row">Devices</th><td>Track ownership and lifecycle</td><td>Ownership and role checks</td></tr><tr><th scope="row">Inventory and manufacturing</th><td>Review operational records</td><td>Domain-specific rules</td></tr><tr><th scope="row">Repairs</th><td>Track work needing attention</td><td>Status and authorized actions</td></tr></tbody></table><figcaption>Retrospective product artifact. The examples summarize workflow behavior at a conceptual level.</figcaption></figure></section><section id="architecture"><h2>Implementation</h2><p>ASP.NET Core and SQL Server support domain workflows and admin APIs. The Next.js dashboard combines action items, trends, and system health. Backend authorization controls which actions each role can take.</p></section><section id="outcome"><h2>Outcome and evidence</h2><p>The admin dashboard gave operations teams one view of the work that needed attention and the state of each domain.</p></section><section id="reflection"><h2>Reflection</h2><p>A shared operations view only helps if the underlying domains agree on what needs attention. The dashboard and the rules that produce its signals need to evolve together.</p></section><section id="measurement"><h2>What I’d measure next</h2><p>Baseline time to find and resolve an operational exception by domain. Compare the median and 90th percentile before and after a workflow change, and monitor unauthorized-action errors separately.</p></section></div>
+</div><nav class="adjacent" aria-label="Related entries"><a href="work/offline-survey.html"><span>Next</span>Offline Survey Data Collection</a></nav><p><a href="work/index.html">All work</a></p></div>
 </main>
 <footer class="shell footer">
   <span>Alireza Nobakht</span>
