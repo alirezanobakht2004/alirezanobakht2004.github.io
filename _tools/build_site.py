@@ -4,9 +4,12 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 from editorial import about, case_page, experience, home, lab_index, lab_page, work
+from product import (COMPETENCIES, FLAGSHIP, PLAYBOOK, PRODUCT, approach_page,
+                     competency_page, engineering_page, flagship, flagship_text)
 from site_shared import BASE, CASE_STUDIES, DATA, PROFILE, PROJECTS, RESUME, ROOT, dates, e, head, site_page
 
-PAGES = ("", "about.html", "experience.html", "work/index.html", "lab/index.html",
+PAGES = ("", "about.html", "experience.html", "work/index.html", "lab/index.html", COMPETENCIES, PLAYBOOK,
+         *(item["route"] for item in PRODUCT["engineering"]),
          *(project["route"] for project in CASE_STUDIES),
          *(lab["route"] for lab in DATA["labs"]), RESUME + ".html")
 
@@ -35,6 +38,7 @@ def resume():
         for key in DATA["resumeProjects"]
     )
     skills = "".join(f'<p><strong>{e(item["label"])}.</strong> {e(item["items"])}</p>' for item in DATA["skills"][1:5])
+    competencies = "".join(f'<p><strong>{e(label)}.</strong> {e(copy)}</p>' for label, copy in DATA["resumeCompetencies"])
     degrees = "".join(
         f'<p><strong>{e(item["degree"])}</strong>, {e(item["institution"])}. {e(item["date"])}. {e(item["detail"])}</p>'
         for item in DATA["education"]
@@ -61,7 +65,7 @@ def resume():
       <ul class="contact" aria-label="Contact and profiles">{contact}</ul>
       <p class="summary">{e(PROFILE["summary"])}</p>
     </header>
-    <section aria-labelledby="competencies"><h2 id="competencies">Core Competencies</h2><p>{e(DATA["skills"][0]["items"])}</p></section>
+    <section class="skills" aria-labelledby="competencies"><h2 id="competencies">Core Competencies</h2>{competencies}</section>
     <section aria-labelledby="experience"><h2 id="experience">Professional Experience</h2>{''.join(roles)}</section>
     <section class="resume-page-two" aria-labelledby="projects"><h2 id="projects">Selected Projects</h2>{projects}</section>
     <section class="skills" aria-labelledby="skills"><h2 id="skills">Product &amp; Technical Skills</h2>{skills}</section>
@@ -93,10 +97,10 @@ def social():
     return f'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><title>{e(PROFILE["name"])} social preview</title>
 <style>
-*{{box-sizing:border-box}}body{{margin:0;background:#101521;color:#f6f2ea;font:24px/1.3 "Segoe UI",sans-serif}}
-main{{width:1200px;height:630px;padding:68px;display:grid;grid-template-columns:1fr 345px;gap:50px;align-items:center;border-top:8px solid #e7ab75}}
-h1{{font-size:76px;line-height:1.02;letter-spacing:-.055em;margin:12px 0 23px}}
-small{{color:#e7ab75;font-weight:650;letter-spacing:.045em}}p{{color:#c1cee2;margin:0}}
+*{{box-sizing:border-box}}body{{margin:0;background:#0c2430;color:#fbf7ed;font:24px/1.3 "Segoe UI",sans-serif}}
+main{{width:1200px;height:630px;padding:68px;display:grid;grid-template-columns:1fr 345px;gap:50px;align-items:center;border-top:8px solid #f6b278}}
+h1{{font-family:Georgia,serif;font-size:76px;line-height:1.02;letter-spacing:-.055em;margin:12px 0 23px}}
+small{{color:#f6b278;font-weight:650;letter-spacing:.045em}}p{{color:#d2e6e8;margin:0}}
 img{{display:block;width:345px;height:345px;object-fit:cover;border-radius:12px}}
 </style>
 <main><div><small>{e(PROFILE["name"])}</small><h1>{e(PROFILE["role"])}</h1><p>Enterprise software · C#/.NET · Java/Spring Boot</p></div>
@@ -108,10 +112,15 @@ def outputs():
     yield "index.html", home()
     yield "about.html", about()
     yield "experience.html", experience()
+    yield COMPETENCIES, competency_page()
+    yield PLAYBOOK, approach_page()
+    for item in PRODUCT["engineering"]:
+        yield item["route"], engineering_page(item)
     yield "work/index.html", work()
     yield "lab/index.html", lab_index()
     for lab in DATA["labs"]:
-        yield lab["route"], lab_page(lab)
+        yield lab["route"], flagship() if lab["route"] == FLAGSHIP else lab_page(lab)
+    yield "lab/erp-approval-brief.txt", flagship_text()
     for project in CASE_STUDIES:
         yield project["route"], case_page(project)
     yield RESUME + ".html", resume()
@@ -127,7 +136,7 @@ def outputs():
     <a class="button secondary" href="/">Go to homepage</a></div></header></div>'''
     page = site_page("404.html", "Page not found | Alireza Nobakht", "Find the current portfolio or resume.", missing)
     page = page.replace("<meta charset", '<meta name="robots" content="noindex">\n  <meta charset', 1)
-    for relative in ("css/", "assets/", "about.html", "experience.html", "work/", "lab/", "index.html"):
+    for relative in ("css/", "assets/", "about.html", "experience.html", "work/", "lab/", "competencies.html", "index.html"):
         page = page.replace(f'href="{relative}', f'href="/{relative}')
     yield "404.html", page
 

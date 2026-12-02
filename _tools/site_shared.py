@@ -66,7 +66,7 @@ def head(route, title, description, css):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <meta name="theme-color" content="#101521">
+  <meta name="theme-color" content="#0c2430">
   <link rel="canonical" href="{e(url)}">
   <link rel="icon" href="{prefix(route)}assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix(route)}css/{css}">
@@ -95,10 +95,10 @@ def header(route):
     p = prefix(route)
     paths = [
         ("Work", "work/index.html", route.startswith("work/") or route.startswith("hiro-")),
+        ("Competencies", "competencies.html", route == "competencies.html"),
         ("Experience", "experience.html", route == "experience.html"),
         ("Product Lab", "lab/index.html", route.startswith("lab/")),
         ("About", "about.html", route == "about.html"),
-        ("Contact", "index.html#contact", False),
     ]
     links = "".join(
         f'<a href="{p}{target}"' + (' aria-current="page"' if current else '') + f'>{label}</a>'

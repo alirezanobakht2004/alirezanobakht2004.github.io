@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LedgerFlow CQRS Backend | Alireza Nobakht</title>
+  <meta name="description" content="Separate order and wallet writes from the read models used by consumers.">
+  <meta name="theme-color" content="#0c2430">
+  <link rel="canonical" href="https://alirezanobakht2004.github.io/work/ledgerflow.html">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/portfolio.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LedgerFlow CQRS Backend | Alireza Nobakht">
+  <meta property="og:description" content="Separate order and wallet writes from the read models used by consumers.">
+  <meta property="og:url" content="https://alirezanobakht2004.github.io/work/ledgerflow.html">
+  <meta property="og:image" content="https://alirezanobakht2004.github.io/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Management">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alirezanobakht2004.github.io/#person","name":"Alireza Nobakht","url":"https://alirezanobakht2004.github.io/","image":"https://alirezanobakht2004.github.io/assets/images/full_profile.webp","sameAs":["https://www.linkedin.com/in/alireza-nobakht-work","https://github.com/alirezanobakht2004"],"knowsAbout":["Technical Product Management","C#/.NET","Java","Spring Boot","REST APIs"],"worksFor":{"@type":"Organization","name":"Top Tec · MVM Group"},"jobTitle":"Backend Developer & Software Engineer"},{"@type":"CreativeWork","@id":"https://alirezanobakht2004.github.io/work/ledgerflow.html#page","name":"LedgerFlow CQRS Backend | Alireza Nobakht","description":"Separate order and wallet writes from the read models used by consumers.","url":"https://alirezanobakht2004.github.io/work/ledgerflow.html","author":{"@id":"https://alirezanobakht2004.github.io/#person"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html">Alireza Nobakht</a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../work/index.html" aria-current="page">Work</a><a href="../competencies.html">Competencies</a><a href="../experience.html">Experience</a><a href="../lab/index.html">Product Lab</a><a href="../about.html">About</a></nav>
+    <a class="header-resume" href="../assets/resumes/alireza-nobakht-technical-product-resume.html">Resume</a>
+  </div>
+</header>
+<main id="main">
+
+<div class="shell interior"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="../work/index.html">Work</a><span aria-current="page">Engineering evidence</span></nav>
+<header class="interior-header"><p class="eyebrow">Public independent engineering project</p><h1>LedgerFlow CQRS Backend</h1><p class="hero-lede">Separate order and wallet writes from the read models used by consumers.</p></header>
+<p class="note"><strong>Engineering foundation.</strong> C#/.NET · CQRS · RabbitMQ</p>
+<figure class="artifact flow-art"><ol class="flow"><li><strong>Command</strong><span>Apply order or wallet rules</span></li><li><strong>Integration event</strong><span>Relay changes with RabbitMQ</span></li><li><strong>Read model</strong><span>Serve projections shaped for queries</span></li></ol><figcaption>Conceptual view of the implemented system.</figcaption></figure>
+<div class="story readable"><section><h2>Domain need</h2><p>Order, wallet and audit workflows have different data needs. Write operations need enforceable business rules, while read consumers need useful projections.</p></section><section><h2>My contribution</h2><p>Built the public reference project with separate command and query models and RabbitMQ integration events.</p></section><section><h2>Architecture trade-off</h2><p>A shared model is simpler initially. Separate projections are useful when the read shape differs materially, but consumers need a way to reason about stale data and delayed updates.</p></section><section><h2>What I would measure</h2><p>Projection lag, replay and duplicate behavior, and the time it takes a consumer to understand inconsistent read states.</p></section></div>
+<div class="actions"><a class="button primary" href="../competencies.html#technical">View related competency</a><a class="button secondary" href="https://github.com/alirezanobakht2004/ledgerflow-cqrs-backend">View source repository</a></div></div>
+</main>
+<footer class="shell footer">
+  <span>Alireza Nobakht</span>
+  <a href="../index.html#contact">Contact</a>
+</footer>
+</body>
+</html>

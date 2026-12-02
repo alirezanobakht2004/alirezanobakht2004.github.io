@@ -2,10 +2,10 @@
   "profile": {
     "name": "Alireza Nobakht",
     "role": "Technical Product Management",
-    "title": "Technical Product Manager | Software Engineering Background",
-    "tagline": "From enterprise workflows to product decisions",
-    "intake": "I build software for complex operations and field teams. My next step is technical product management, bringing hands-on C#/.NET and Java/Spring Boot experience to requirements, feasibility and delivery decisions.",
-    "summary": "Software engineer with 3+ years of experience building enterprise and field software, pursuing Technical Product Manager and Technical Product Owner roles. Translates operational needs into workflows, requirements, and API behavior. Hands-on experience in C#/.NET and Java/Spring Boot informs feasibility, permissions, integration dependencies, and delivery trade-offs across ERP, admin platforms, and connected products.",
+    "title": "Technical Product Manager | Enterprise Software and APIs",
+    "tagline": "Product decisions for complex workflows",
+    "intake": "I turn operational needs into clear requirements and system behavior. My work spans EPC ERP, operations platforms and connected field software, with hands-on C#/.NET and Java/Spring Boot experience.",
+    "summary": "Technical product professional with 3+ years of software engineering experience across enterprise ERP, operations platforms and connected field software. Translates workflow and user constraints into requirements, role-based rules and API contracts. Uses hands-on C#/.NET and Java/Spring Boot to assess feasibility, clarify dependencies and validate delivery behavior.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
     "url": "https://alirezanobakht2004.github.io/",
@@ -35,16 +35,16 @@
   },
   "about": [
     [
-      "From engineering execution to product scope",
-      "At Hiromap, backend rules shaped what operations teams could see and do, while connectivity shaped how surveyors collected evidence. At Top Tec, ERP work has put engineering and commercial requirements in the same context. I want to take responsibility for framing those decisions earlier in the product process."
+      "Enterprise workflows",
+      "At Top Tec I contribute to EPC ERP across engineering and selected commercial processes. The product questions show up in the business rules: what can change, which records it affects, and what constraints the delivery team must preserve."
     ],
     [
-      "What I bring to a product team",
-      "I can clarify how a workflow should behave, turn exceptions and dependencies into concrete requirements, and discuss feasibility with engineering. My experience with .NET and Java lets me ask specific questions about data, permissions, offline behavior, and the work needed to deliver a feature."
+      "Behavior at the point of use",
+      "At Hiromap, authorization rules determined what administrators could do, and unreliable connectivity determined what surveyors had to complete locally. I turn constraints like those into observable workflow behavior and testable API contracts."
     ],
     [
-      "Where I want to apply it",
-      "I’m pursuing technical product roles in B2B and enterprise software, platform products, and API-driven workflows. I’m especially interested in products where improving a complex workflow matters as much as designing the feature itself."
+      "Product direction",
+      "My focus is technical product management for enterprise software, platform products and APIs. I bring hands-on engineering to scope decisions, dependency analysis, release quality and the evidence needed to judge a change."
     ]
   ],
   "value": [
@@ -68,23 +68,24 @@
       "short": "Top Tec · MVM Group",
       "start": "Aug 2026",
       "end": "Present",
-      "web": "I build backend capabilities in an ERP environment for engineering, procurement and construction (EPC). My contribution centers on engineering and selected commercial workflows, using ASP.NET Core, EF Core and SQL Server.",
+      "web": "I contribute to engineering modules and selected commercial processes in an enterprise ERP for engineering, procurement and construction (EPC). My work uses C#, ASP.NET Core, EF Core and SQL Server.",
       "resume": [
-        "Build ASP.NET Core and SQL Server capabilities for engineering workflows in an EPC ERP environment.",
-        "Contribute to selected commercial processes alongside engineering modules, with exposure to the contractual, legal and financial context of ERP workflows."
+        "Implement ASP.NET Core capabilities for engineering workflows in an engineering, procurement and construction ERP.",
+        "Contribute to selected commercial ERP processes, accounting for the contractual, legal and financial context of the workflow.",
+        "Develop application and data changes with C#, EF Core and SQL Server within the existing ERP."
       ],
       "details": [
         [
-          "Business context",
-          "EPC teams have to keep project execution aligned with commercial and contractual processes. Backend changes need to fit existing enterprise workflows."
+          "Business workflows",
+          "The ERP brings engineering execution and selected commercial processes into a common environment. Contractual, legal and financial context informs the business rules the software has to preserve."
         ],
         [
-          "Engineering contribution",
-          "Contribute to engineering modules and selected commercial processes. Work in the .NET application and SQL Server data layer with EF Core."
+          "Functional contribution",
+          "Work on backend capabilities that support engineering workflows and selected commercial processes. Keep application behavior aligned with the existing ERP process rather than treating a module as an isolated feature."
         ],
         [
-          "Product relevance",
-          "The scope connects engineering work with legal, financial and contractual context. That experience informs questions about workflow dependencies and the business rules a feature must preserve."
+          "Engineering foundation",
+          "Implement .NET backend changes and work with EF Core and SQL Server to persist workflow data within the existing application."
         ]
       ],
       "id": "top-tec"
@@ -97,24 +98,29 @@
       "caseLabel": "Hiro",
       "start": "Sep 2023",
       "end": "Aug 2026",
-      "web": "Built software for operations teams and field surveyors. Translated role permissions, data validation, intermittent connectivity, and device dependencies into admin and mobile behavior.",
+      "web": "I built operational and field software at Hiromap, including role-aware Hiro APIs, offline survey capture and connected-device tools. My contributions made permissions, validation, dashboard signals and synchronization behavior explicit.",
       "resume": [
-        "Designed API contracts, access rules, and dashboard data flows for Hiro, consolidating device, manufacturing, inventory, and repair workflows for operations teams.",
-        "Designed offline capture, validation, and synchronization for surveyors using Java/Android and Spring Boot.",
-        "Implemented progress, retry and resume behavior for connected-device transfers across Android, desktop tools and firmware."
+        "Designed API contracts and dashboard data flows for Hiro across device, manufacturing, inventory and repair workflows.",
+        "Implemented role and device ownership checks to enforce permitted actions in backend workflows.",
+        "Designed offline Java/Android capture, coordinate validation, local caching and Spring Boot synchronization for field surveyors.",
+        "Implemented progress, retry and resume behavior across Android, desktop tools and firmware for connected-device transfers."
       ],
       "details": [
         [
-          "Enterprise operations",
-          "Implemented backend contracts, permissions and dashboard data flows for device, manufacturing, inventory and repair workflows."
+          "Operational workflows",
+          "Designed backend contracts and dashboard data flows for devices, manufacturing, inventory and repairs."
         ],
         [
-          "Offline field capture",
-          "Designed Java/Android capture, coordinate validation and synchronization behavior for surveyors working with unreliable connectivity."
+          "Permissions and visibility",
+          "Implemented role and ownership checks in Hiro backend workflows and surfaced action items and service health in dashboard integration."
         ],
         [
-          "Connected systems",
-          "Developed progress, retry and resume behavior across Android, desktop tooling and firmware."
+          "Offline field experience",
+          "Structured capture of coordinates, notes and images. Added validation and local caching so surveyors could check data before reconnecting."
+        ],
+        [
+          "Connected tools",
+          "Implemented progress, retry and resume behavior across Android, desktop and firmware."
         ]
       ],
       "id": "hiromap"
@@ -156,7 +162,7 @@
     },
     {
       "label": "Engineering with .NET",
-      "items": "C#, ASP.NET Core, EF Core, SQL Server, REST/OpenAPI and Redis.",
+      "items": "C#, ASP.NET Core, EF Core, SQL Server, REST/OpenAPI, Redis, CQRS and RabbitMQ.",
       "note": "Hands-on development across ERP, enterprise operations, procurement and booking.",
       "route": "experience.html#top-tec"
     },
@@ -211,7 +217,7 @@
       "constraints": "The platform needed to respect role-based permissions and device ownership while surfacing operational information through an admin dashboard. Customer-facing Android flows also depended on some of the same backend domains.",
       "contribution": "I designed and implemented backend contracts, SQL Server data access, authorization rules, and the integration points used by the admin dashboard. I worked on device, manufacturing, store, inventory, and repair workflows.",
       "decision": "Separate workflow rules by domain and expose a shared dashboard view so the admin interface can summarize health and action items without duplicating the rules that govern individual workflows.",
-      "solution": "ASP.NET Core and SQL Server support domain workflows and admin APIs. The Next.js dashboard combines action items, trends, and system health. Backend authorization controls which actions each role can take.",
+      "solution": "ASP.NET Core and SQL Server support domain workflows and admin APIs. Dapper-backed data access and MediatR command/query handlers structure the application path. Next.js dashboard integration surfaces action items, trends and service health. Backend authorization controls which actions each role can take.",
       "outcome": "The admin dashboard gave operations teams one view of the work that needed attention and the state of each domain.",
       "resume": "Designed backend contracts, role-based permissions, and dashboard integration for an enterprise operations platform.",
       "diagram": [
@@ -264,7 +270,7 @@
       "constraints": "The workflow had to support local capture, coordinate validation, and delayed synchronization with a central service. The field experience needed to stay usable while connectivity changed.",
       "contribution": "I designed the capture and synchronization behavior and implemented GPS tracking, local caching, validation, and REST synchronization with the Spring Boot backend.",
       "decision": "Validate coordinates during capture and keep records locally until synchronization is possible. This brings feedback forward to the moment the surveyor can still correct a reading.",
-      "solution": "The Java Android app captures observations locally, validates coordinates, and sends records to the central service when a connection is available.",
+      "solution": "The Java Android app captures coordinates, notes and images locally, validates coordinates and sends records to the Spring Boot service when a connection is available. Local caching separates completion of an observation from its server arrival.",
       "outcome": "Surveyors could record and check observations on site and synchronize them later. The workflow reduced dependence on live connectivity.",
       "resume": "Designed offline capture, validation, and synchronization with Java/Android and Spring Boot for surveyors in low-connectivity environments.",
       "diagram": [
@@ -459,10 +465,10 @@
     {
       "id": "erp",
       "route": "lab/erp-approval.html",
-      "title": "Reduce rework in ERP approvals",
+      "title": "Contract changes without approval rework",
       "type": "Independent product exercise",
-      "lede": "A fictional change-request workflow for project engineers and commercial reviewers.",
-      "decision": "Start with a single submission and return loop. Defer multi-company approvals and automated pricing until the team knows where requests stall.",
+      "lede": "A conceptual end-to-end ERP pilot with a PRD, roadmap, rollout and measurement plan.",
+      "decision": "Test one contract change type with a rules-based approval pilot.",
       "sections": [
         [
           "Users and hypothesis",
@@ -592,5 +598,15 @@
         ]
       ]
     }
+  ],
+  "resumeCompetencies": [
+    [
+      "Product and business",
+      "Workflow analysis, requirements, role and state modeling, acceptance criteria and operational constraints."
+    ],
+    [
+      "Technical product",
+      "API contracts, offline workflows, data validation, integration dependencies and technical feasibility."
+    ]
   ]
 }

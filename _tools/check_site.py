@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
 from build_site import BASE, DATA, PAGES, RESUME, ROOT
+from product import PRODUCT
 
 
 class Page(HTMLParser):
@@ -66,6 +67,13 @@ def check_content():
         for item in entries:
             if "route" in item:
                 assert re.fullmatch(r"(?:work/|lab/)?[a-z][a-z0-9-]*\.html", item["route"]), item["route"]
+    competencies = [entry[0] for entry in PRODUCT["competencies"]]
+    assert len(competencies) == len(set(competencies)) == 11
+    assert [entry[0] for entry in PRODUCT["playbook"]] == ["Discover", "Define", "Prioritize", "Design", "Deliver", "Measure", "Improve"]
+    assert len({entry["id"] for entry in PRODUCT["flagship"]}) == len(PRODUCT["flagship"])
+    for section in PRODUCT["flagship"]:
+        if "rows" in section:
+            assert all(len(row) == len(section["headers"]) for row in section["rows"]), section["id"]
     previous_start = None
     for entry in DATA["experience"]:
         start = datetime.strptime(entry["start"], "%b %Y")
@@ -112,7 +120,7 @@ def main():
                     assert fragment in pages[dest].ids, (path, href)
         for href in page.downloads:
             downloads.add(target(path, href)[0])
-    assert downloads == {ROOT / (RESUME + ".pdf")}
+    assert downloads == {ROOT / (RESUME + ".pdf"), ROOT / "lab/erp-approval-brief.txt"}
     assert (ROOT / (RESUME + ".txt")).is_file()
     assert (ROOT / "assets/images/social-preview.png").is_file()
     for name in ("dotnet-backend", "java-spring-boot-backend"):

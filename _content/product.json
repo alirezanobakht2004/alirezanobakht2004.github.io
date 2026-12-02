@@ -1,0 +1,566 @@
+{
+  "competencies": [
+    [
+      "strategy",
+      "Product vision and strategy",
+      "Define the outcome and the smallest release worth testing.",
+      "Independent exercise",
+      "Compare a rules-first approval pilot with a broader ERP rollout using decision gates.",
+      "Opportunity brief · outcome roadmap",
+      "lab/erp-approval.html#strategy",
+      "Approval pilot strategy"
+    ],
+    [
+      "discovery",
+      "Discovery and research",
+      "Turn workflow uncertainty into questions that can be answered.",
+      "Professional contribution + draft plan",
+      "Offline Survey reflects a known connectivity constraint. The approval study proposes interviews and workflow observation.",
+      "Journey mapping · assumption map · interview guide",
+      "work/offline-survey.html#scope",
+      "Offline Survey and field constraints"
+    ],
+    [
+      "requirements",
+      "Requirements and business analysis",
+      "Make roles, transitions, validation and exception behavior explicit.",
+      "Professional contribution",
+      "Designed API contracts and access rules across Hiro administration workflows. Tender demonstrates testable lifecycle rules.",
+      "Workflow modeling · acceptance criteria · OpenAPI",
+      "hiro-operations-management-platform.html#requirements",
+      "Hiro requirements"
+    ],
+    [
+      "prioritization",
+      "Prioritization and roadmapping",
+      "Sequence by user impact, delivery cost and dependencies.",
+      "Independent exercise",
+      "Compare prechecks, reviewer assignment, exports and escalations, then set conditions for reordering.",
+      "Impact versus effort · RICE · Now/Next/Later",
+      "lab/enterprise-prioritization.html",
+      "Enterprise prioritization exercise"
+    ],
+    [
+      "delivery",
+      "Delivery and quality",
+      "Connect requirements to tests, integration dependencies and release readiness.",
+      "Engineering delivery + draft plan",
+      "Tender uses OpenAPI and automated tests. The approval pilot illustrates UAT and rollback gates.",
+      "Contract testing · UAT planning · release readiness",
+      "work/tender-management.html#architecture",
+      "Tender implementation and validation"
+    ],
+    [
+      "stakeholders",
+      "Stakeholder coordination",
+      "Make ownership, decisions and escalation paths visible.",
+      "Independent exercise",
+      "The ERP example gives each design decision a named accountable role and a route to escalation.",
+      "Responsibility mapping · decision log",
+      "lab/erp-approval.html#delivery",
+      "Stakeholder and delivery plan"
+    ],
+    [
+      "analytics",
+      "Product analytics and measurement",
+      "Define a metric, denominator and guardrails before judging a release.",
+      "Professional dashboard work + draft plan",
+      "Hiro surfaced operational signals. The approval study defines a baseline and proposed measures for cycle time, rework and audit coverage.",
+      "SQL · event taxonomy · KPI tree",
+      "lab/erp-approval.html#measurement",
+      "Approval measurement plan"
+    ],
+    [
+      "business",
+      "Business and commercial context",
+      "Evaluate operational value alongside adoption cost and control requirements.",
+      "Professional context + draft analysis",
+      "Top Tec work spans engineering and selected commercial ERP processes. The approval study models time savings and rollout cost.",
+      "EPC ERP · cost-benefit model · process mapping",
+      "experience.html#top-tec",
+      "Top Tec ERP experience"
+    ],
+    [
+      "ux",
+      "UX and design collaboration",
+      "Specify what people see when a system is offline, blocked or waiting.",
+      "Professional workflow design",
+      "Offline Survey makes local capture, validation and later synchronization distinct user states.",
+      "User journey · validation feedback · failure states",
+      "work/offline-survey.html#artifacts",
+      "Offline journey and feedback"
+    ],
+    [
+      "technical",
+      "Technical product management",
+      "Assess API, data, permissions and reliability trade-offs before committing scope.",
+      "Professional engineering + portfolio project",
+      ".NET and Java work spans ERP, operational APIs, geospatial services and offline delivery. LedgerFlow illustrates event-driven boundaries.",
+      "C#/.NET · Java/Spring Boot · REST/OpenAPI · SQL",
+      "work/ledgerflow.html",
+      "LedgerFlow architecture evidence"
+    ],
+    [
+      "ai",
+      "AI and emerging technologies",
+      "Frame an AI feature around a routing decision, evaluation and fallback.",
+      "Academic project",
+      "TinyML compares local and cloud inference paths for gesture recognition. Evaluation implications are identified as design questions.",
+      "Edge–cloud feasibility · feature transfer · evaluation design",
+      "work/tinyml.html",
+      "TinyML graduation project"
+    ]
+  ],
+  "playbook": [
+    [
+      "Discover",
+      "Identify who is blocked and why the current workflow fails.",
+      "Journey, constraints, assumption register",
+      "Observe representative workflows with operators. Establish which failures matter before proposing features.",
+      "work/offline-survey.html#scope",
+      "Field constraints"
+    ],
+    [
+      "Define",
+      "Turn the operating problem into testable behavior.",
+      "Roles, states, acceptance criteria",
+      "Model valid transitions, rejected requests and what each role can see. Confirm exceptions with domain owners.",
+      "work/tender-management.html#artifacts",
+      "Tender rules"
+    ],
+    [
+      "Prioritize",
+      "Choose the smallest coherent release.",
+      "MVP scope and gated roadmap",
+      "Compare impact, effort and risk. Identify the data that would reverse the order.",
+      "lab/enterprise-prioritization.html",
+      "Prioritization exercise"
+    ],
+    [
+      "Design",
+      "Agree on user feedback and system contracts.",
+      "Workflow, API and failure-state examples",
+      "Walk through edge cases with engineering and design. Prefer consistent behavior across clients.",
+      "lab/api-product-brief.html",
+      "API product brief"
+    ],
+    [
+      "Deliver",
+      "Connect scope to quality gates and rollout.",
+      "Acceptance tests, UAT and rollback checklist",
+      "Resolve blocking dependencies and agree who can pause a rollout.",
+      "lab/erp-approval.html#delivery",
+      "Pilot release plan"
+    ],
+    [
+      "Measure",
+      "Establish whether the workflow improved.",
+      "Baseline, events, KPI tree and guardrails",
+      "Use reliable denominators and compare like-for-like cohorts. Flag missing or biased data.",
+      "lab/erp-approval.html#measurement",
+      "Measurement plan"
+    ],
+    [
+      "Improve",
+      "Use the evidence to decide what changes next.",
+      "Decision log and next experiment",
+      "Review failed cases and trade off fixing a core path against widening scope.",
+      "lab/erp-approval.html#iteration",
+      "Iteration decision gates"
+    ]
+  ],
+  "flagship": [
+    {
+      "id": "strategy",
+      "title": "Strategy and trade-offs",
+      "copy": "The pilot targets single-project contract change requests where missing context and unclear assignment may create avoidable rework. Its objective is to shorten review time while preserving financial controls and auditability. A shared inbox is cheaper but leaves status invisible. A broad workflow platform raises migration and integration cost. A scoped rules-based approval flow targets the uncertainty directly.",
+      "headers": [
+        "Option",
+        "Value",
+        "Trade-off"
+      ],
+      "rows": [
+        [
+          "Shared inbox and template",
+          "Fast to test",
+          "Weak ownership and audit visibility"
+        ],
+        [
+          "Rules-based pilot",
+          "Visible owner, validation and traceable decisions",
+          "Requires identity and contract lookup"
+        ],
+        [
+          "Full ERP automation",
+          "Wider integration coverage",
+          "High migration cost before the main bottleneck is understood"
+        ]
+      ]
+    },
+    {
+      "id": "discovery",
+      "title": "Discovery and user journey",
+      "copy": "Start with project engineers, commercial reviewers and audit representatives. Ask participants to walk through their latest change request, show where they checked ownership, and explain what triggered a return. Observe submission, review and rework. Compare these accounts against anonymized event records. Treat missing references and unassigned review as hypotheses until the baseline confirms them.",
+      "headers": [
+        "User or JTBD",
+        "Question",
+        "Evidence to collect"
+      ],
+      "rows": [
+        [
+          "Submitter",
+          "Can I send a complete change without losing a draft?",
+          "Walkthrough, missing-field reasons and draft recovery"
+        ],
+        [
+          "Reviewer",
+          "Can I verify context and make a traceable decision?",
+          "Assignment delay, reference checks and return reasons"
+        ],
+        [
+          "Auditor",
+          "Can I reconstruct who made a decision and when?",
+          "Audit event coverage for each transition"
+        ]
+      ]
+    },
+    {
+      "id": "requirements",
+      "title": "PRD and traceability",
+      "copy": "MVP scope covers one change type, one project team and a read-only contract lookup. Finance posting, multi-company routing and automated pricing are deferred. Store the draft if validation fails. Enforce scoped authorization and record state transitions with actor and timestamp. Use version checks for concurrent edits and minimize sensitive fields in telemetry.",
+      "headers": [
+        "Requirement / story",
+        "Acceptance behavior",
+        "Outcome signal"
+      ],
+      "rows": [
+        [
+          "R1 · Save and submit a draft",
+          "A missing reference preserves the draft and explains the next action",
+          "Returns for missing information"
+        ],
+        [
+          "R2 · Decide as assigned reviewer",
+          "Unauthorized or stale updates change no state. A return requires a reason",
+          "Unassigned dwell time and decision errors"
+        ],
+        [
+          "R3 · Trace a decision",
+          "Each accepted transition records actor, prior state, next state and time",
+          "Auditable transition coverage"
+        ],
+        [
+          "R4 · Recover from an outage",
+          "Failed contract lookup blocks submission while allowing draft editing",
+          "Lookup failure and draft recovery"
+        ]
+      ]
+    },
+    {
+      "id": "roadmap",
+      "title": "Prioritization and roadmap",
+      "copy": "Build the required-field check before optional reporting. Pilot the review queue only if baseline evidence shows assignment delays. In this illustrative RICE example, reach means requests per month, impact uses a 0.5–3 scale, and effort is person-weeks. Scores are hypotheses, rounded for comparison.",
+      "headers": [
+        "Release decision",
+        "Dependency",
+        "Gate"
+      ],
+      "rows": [
+        [
+          "Now · Precheck and draft preservation",
+          "Contract lookup and request identity",
+          "Test failure paths and draft recovery"
+        ],
+        [
+          "Next · Assignment and audit pilot",
+          "Approval policy and role mapping",
+          "Baseline supports the problem and UAT passes"
+        ],
+        [
+          "Later · Escalations and wider adoption",
+          "Stable review windows and queue ownership",
+          "Pilot improves cycle time without weakening guardrails"
+        ]
+      ],
+      "secondary": {
+        "headers": [
+          "Illustrative candidate",
+          "Reach × impact × confidence ÷ effort",
+          "Score"
+        ],
+        "rows": [
+          [
+            "Required-field precheck",
+            "80 × 2 × 0.8 ÷ 2",
+            "64"
+          ],
+          [
+            "Ownership queue",
+            "60 × 2 × 0.6 ÷ 4",
+            "18"
+          ],
+          [
+            "Escalations",
+            "40 × 1 × 0.5 ÷ 5",
+            "4"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "delivery",
+      "title": "Stakeholders, delivery and rollout",
+      "copy": "Split delivery into request validation, review ownership and measurement. The first sprint goal is a complete draft-to-review path for one change type. Agree the state rules before frontend integration. In UAT, rehearse missing references, race conditions, delegation, outages and audit review. Pilot behind a flag. If audit or authorization checks fail, pause intake to the new flow and reconcile open requests against recorded transitions before routing them back.",
+      "headers": [
+        "Decision or risk",
+        "Accountable role",
+        "Control"
+      ],
+      "rows": [
+        [
+          "Scope and acceptance",
+          "Product owner in the exercise",
+          "Decision log and change review"
+        ],
+        [
+          "Contract meaning",
+          "Commercial lead",
+          "Confirm reference and approval rules"
+        ],
+        [
+          "Authorization and audit failure",
+          "Engineering lead",
+          "Block rollout and investigate"
+        ],
+        [
+          "Pilot readiness",
+          "Operations lead",
+          "UAT sign-off, support contact and rollback rehearsal"
+        ]
+      ]
+    },
+    {
+      "id": "measurement",
+      "title": "KPI tree and baseline",
+      "copy": "Use median and p90 time from submission to terminal decision as the lagging signals. Decompose time into assignment, review and rework. Before rollout, measure the same request type during a comparable period. Compare pilot and baseline cohorts using the same definitions and disclose volume or complexity differences. Do not use missing events as evidence of improvement.",
+      "headers": [
+        "Signal",
+        "Definition",
+        "Events / guardrail"
+      ],
+      "rows": [
+        [
+          "Cycle time",
+          "Submission to terminal decision; exclude drafts",
+          "submitted, approved, rejected"
+        ],
+        [
+          "Rework",
+          "Share of submitted requests returned at least once",
+          "returned(reason_category)"
+        ],
+        [
+          "Assignment dwell",
+          "Submission to first eligible reviewer assignment",
+          "assigned"
+        ],
+        [
+          "Control guardrails",
+          "Complete audit trails and zero unreviewed permission failures",
+          "state_changed, access_denied"
+        ]
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Business value and adoption",
+      "copy": "Compare existing email and spreadsheets, configurable ERP changes and a standalone workflow tool on traceability, data duplication and onboarding cost. Estimate monthly time saved as eligible requests × avoided returns per request × minutes per return. Compare with implementation, training and support costs. Start with one review group, a short onboarding guide and a named escalation contact. Expand only after readiness and adoption are observable."
+    },
+    {
+      "id": "technical",
+      "title": "API and system context",
+      "copy": "The request service reads contract references, checks role scope and commits state plus its audit event together. Use retry-safe submission identifiers, explicit conflict responses and a versioned API contract. Prefer a read-only dependency for the first release. Avoid copying contract values into events. If the dependency is unavailable, retain drafts and surface a retryable error.",
+      "headers": [
+        "Boundary",
+        "Contract",
+        "Failure handling"
+      ],
+      "rows": [
+        [
+          "Request client",
+          "Submit reference and draft version",
+          "Explain validation or conflict without dropping the draft"
+        ],
+        [
+          "Contract lookup",
+          "Read eligible reference",
+          "Timeout blocks submission; draft remains editable"
+        ],
+        [
+          "Review service",
+          "Authorize and persist transition",
+          "Duplicate submission or stale update returns a stable result"
+        ],
+        [
+          "Audit and reporting",
+          "Read recorded transitions and event timestamps",
+          "Reconcile pilot records before wider rollout"
+        ]
+      ]
+    },
+    {
+      "id": "iteration",
+      "title": "Outcome and next iteration",
+      "copy": "The output of this exercise is a proposed pilot and its acceptance, rollout and measurement artifacts. No deployment or result is claimed. If assignment dwell remains dominant, test ownership visibility before introducing escalations. If returns cluster around reference terminology, improve the prompt and validate it with submitters. Pause expansion if audit coverage or permission handling degrades."
+    }
+  ],
+  "functional": [
+    [
+      "Problem and operating constraints",
+      "Offline Survey responds to unreliable connectivity and the need to correct coordinates while the surveyor is still on site.",
+      "work/offline-survey.html#scope"
+    ],
+    [
+      "Requirements and feature behavior",
+      "Hiro translates workflow and permission needs into backend contracts, access rules and administrator-visible signals.",
+      "hiro-operations-management-platform.html#requirements"
+    ],
+    [
+      "Quality and delivery",
+      "Tender ties lifecycle and permission rules to documented API behavior and automated tests.",
+      "work/tender-management.html#architecture"
+    ],
+    [
+      "Engineering and commercial context",
+      "Top Tec work spans engineering and selected commercial processes within EPC ERP.",
+      "experience.html#top-tec"
+    ]
+  ],
+  "engineering": [
+    {
+      "id": "geo",
+      "route": "work/geospatial.html",
+      "title": "Geospatial Data Platform",
+      "classification": "Selected engineering work",
+      "stack": "Java · Spring Boot · PostgreSQL/PostGIS",
+      "lede": "Make location and survey data queryable and usable on a map.",
+      "sections": [
+        [
+          "User problem",
+          "Survey data is more useful when a consumer can upload it, query it by geographic context and inspect it on a map."
+        ],
+        [
+          "My contribution",
+          "Built Spring Boot and PostGIS services for survey-data upload, querying and map visualization."
+        ],
+        [
+          "Technical decision",
+          "Use spatial queries at the database boundary so spatial matching can be consistent across clients. For future planning, compare load, query patterns and dataset freshness before adding caching."
+        ],
+        [
+          "What I would measure",
+          "Upload failure rate, query response by view area, freshness and completeness of returned records. These are proposed measures."
+        ]
+      ],
+      "flow": [
+        [
+          "Upload",
+          "Accept survey data"
+        ],
+        [
+          "Spatial query",
+          "Retrieve geographic records with PostGIS"
+        ],
+        [
+          "Map view",
+          "Present query results in context"
+        ]
+      ],
+      "competency": "technical"
+    },
+    {
+      "id": "ledger",
+      "route": "work/ledgerflow.html",
+      "title": "LedgerFlow CQRS Backend",
+      "classification": "Public independent engineering project",
+      "stack": "C#/.NET · CQRS · RabbitMQ",
+      "lede": "Separate order and wallet writes from the read models used by consumers.",
+      "url": "https://github.com/alirezanobakht2004/ledgerflow-cqrs-backend",
+      "sections": [
+        [
+          "Domain need",
+          "Order, wallet and audit workflows have different data needs. Write operations need enforceable business rules, while read consumers need useful projections."
+        ],
+        [
+          "My contribution",
+          "Built the public reference project with separate command and query models and RabbitMQ integration events."
+        ],
+        [
+          "Architecture trade-off",
+          "A shared model is simpler initially. Separate projections are useful when the read shape differs materially, but consumers need a way to reason about stale data and delayed updates."
+        ],
+        [
+          "What I would measure",
+          "Projection lag, replay and duplicate behavior, and the time it takes a consumer to understand inconsistent read states."
+        ]
+      ],
+      "flow": [
+        [
+          "Command",
+          "Apply order or wallet rules"
+        ],
+        [
+          "Integration event",
+          "Relay changes with RabbitMQ"
+        ],
+        [
+          "Read model",
+          "Serve projections shaped for queries"
+        ]
+      ],
+      "competency": "technical"
+    },
+    {
+      "id": "tiny",
+      "route": "work/tinyml.html",
+      "title": "Adaptive Edge–Cloud Intelligent System Based on TinyML",
+      "classification": "Undergraduate graduation project",
+      "stack": "TinyML · Embedded systems · Edge–cloud architecture",
+      "lede": "An academic gesture-recognition testbed for deciding when to infer locally or in the cloud.",
+      "url": "https://github.com/alirezanobakht2004/Adaptive-Edge-Cloud-TinyML",
+      "sections": [
+        [
+          "Problem",
+          "A resource-constrained device must balance local inference against cloud processing without assuming a stable connection."
+        ],
+        [
+          "Engineering evidence",
+          "The published implementation documents a learned LOCAL/CLOUD policy and versioned feature transfer. Its cloud path sends ten derived features."
+        ],
+        [
+          "AI product implications",
+          "An AI-dependent workflow needs a clear fallback, privacy boundaries, and an evaluation plan before a routing policy can be trusted."
+        ],
+        [
+          "What I would measure",
+          "Compare policy accuracy and failure rates by conditions. Track coverage and fallback separately. Treat energy and total end-to-end latency as unavailable until appropriately instrumented."
+        ]
+      ],
+      "flow": [
+        [
+          "Device input",
+          "Derive a compact feature representation"
+        ],
+        [
+          "Routing policy",
+          "Choose local or cloud processing"
+        ],
+        [
+          "Inference path",
+          "Run locally or send the versioned feature set"
+        ]
+      ],
+      "competency": "ai"
+    }
+  ]
+}
