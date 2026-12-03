@@ -13,7 +13,7 @@ def main():
     if target == ROOT or ROOT in target.parents or target.exists():
         parser.error("Use a new directory outside the source checkout.")
     target.mkdir(parents=True)
-    for folder in ("assets", "css", "js"):
+    for folder in ("assets", "css"):
         copytree(ROOT / folder, target / folder)
     for route, _ in outputs():
         if route.startswith(("_", "assets/")):
