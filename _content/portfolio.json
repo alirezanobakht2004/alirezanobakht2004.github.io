@@ -1,11 +1,9 @@
 {
   "profile": {
     "name": "Alireza Nobakht",
-    "role": "Technical Product Manager",
-    "title": "Technical Product Manager | Product Strategy & Delivery",
-    "tagline": "Technical Product Manager",
-    "intake": "I define and deliver technically feasible products for enterprise workflows, APIs and connected systems. Hands-on .NET and Java engineering informs how I scope work, manage dependencies and evaluate product decisions.",
-    "summary": "Technical Product Manager with 3+ years of hands-on software engineering across enterprise ERP, operational platforms and connected field software. Brings product strategy, requirements, delivery and measurement capabilities to complex workflows, grounded in C#/.NET, Java/Spring Boot, API design, data and systems thinking.",
+    "role": "Technical Product Manager | Software Engineer",
+    "intake": "I turn business needs into working software, from discovery and scope through API design, hands-on development and release. My work spans ERP, enterprise operations and connected field software.",
+    "summary": "Technical product manager and software engineer with 3+ years of hands-on development across enterprise ERP, operational platforms and field systems. I turn business rules and user needs into testable software behavior, then build the APIs and integrations behind it. My work connects product strategy, discovery, prioritization, Agile delivery and measurement with software architecture, C#/.NET, Java/Spring Boot and relational data.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
     "url": "https://alirezanobakht2004.github.io/",
@@ -31,20 +29,22 @@
         "M.Sc. in progress",
         "Software Engineering"
       ]
-    ]
+    ],
+    "support": "Product Strategy & Delivery · .NET & Java · Enterprise Software",
+    "availability": "Open to technical product management, product ownership and software engineering roles in enterprise software, B2B platforms and API-driven products."
   },
   "about": [
     [
-      "Product decisions in technical systems",
-      "At Top Tec I contribute to EPC ERP across engineering and selected commercial processes. At Hiromap, access rules shaped what administrators could do, and intermittent connectivity shaped what surveyors needed to complete locally."
+      "Enterprise software and product decisions",
+      "I work on EPC ERP at Top Tec, where engineering workflows and selected commercial processes meet. At Hiromap I built .NET operations APIs, Java/Android field software and Spring Boot services. The work taught me to define who can take an action, what they need to see and how to recover when a dependency fails."
     ],
     [
-      "Behavior at the point of use",
-      "I turn operating constraints into observable workflow behavior and testable API contracts. For field software, that means preserving local work and explaining recovery. For an integration, it means defining the contract before coupling downstream teams to it."
+      "How I work across the lifecycle",
+      "I use discovery and customer research to understand the workflow, then define rules, acceptance criteria and the smallest useful release. I use Scrum or Kanban practices to make dependencies and decisions visible. For each release I want an outcome, a measurement plan and a clear response if the evidence calls for a change."
     ],
     [
-      "Professional focus",
-      "Enterprise software, ERP, B2B SaaS, API platforms and AI-enabled products. I evaluate product options against user behavior, business constraints and the engineering work needed to deliver them reliably."
+      "Computer engineering and applied research",
+      "My computer engineering degree and graduate study in software engineering inform my work on backend architecture, data systems and connected devices. In my TinyML graduation project, I built a testbed for choosing between local and cloud inference."
     ]
   ],
   "value": [
@@ -68,25 +68,24 @@
       "short": "Top Tec · MVM Group",
       "start": "Aug 2026",
       "end": "Present",
-      "web": "I build backend capabilities for an ERP used in engineering, procurement and construction (EPC). My work covers engineering and selected commercial processes using C#, ASP.NET Core, EF Core and SQL Server.",
+      "web": "I build C# and ASP.NET Core functionality for an enterprise ERP in engineering, procurement and construction (EPC). My work is primarily in engineering workflows and also covers selected commercial processes with contractual, legal and financial context.",
       "resume": [
-        "Develop ASP.NET Core capabilities for engineering workflows in an enterprise engineering, procurement and construction (EPC) ERP.",
-        "Translate engineering workflow needs into backend application behavior within the existing ERP.",
-        "Contribute to selected commercial ERP processes in their contractual, legal and financial context.",
-        "Implement and persist C# application changes using EF Core and SQL Server."
+        "Develop ASP.NET Core features for engineering workflows in an enterprise engineering, procurement and construction (EPC) ERP.",
+        "Contribute to selected commercial ERP workflows where contractual, legal and financial rules shape backend behavior.",
+        "Implement C# application and persistence changes with Entity Framework Core and SQL Server in the existing ERP."
       ],
       "details": [
         [
-          "Business workflows",
-          "I work across engineering and selected commercial processes in an EPC ERP. Contractual, legal and financial context informs how existing records, decisions and process boundaries must be preserved."
+          "Workflow context",
+          "Engineering and selected commercial processes run within the same ERP. I translate workflow needs into backend behavior while accounting for existing records and the boundaries between processes."
         ],
         [
-          "Functional contribution",
-          "Contribute to backend behavior in engineering and selected commercial workflows. The work takes place within an existing ERP, where application changes need to preserve established business records and process boundaries."
+          "Commercial work",
+          "Selected commercial workflows require understanding the contractual, legal and financial context behind the records the software handles."
         ],
         [
-          "Engineering foundation",
-          "Develop application and persistence changes in a .NET stack. Enterprise records and commercial context make data consistency and downstream dependencies relevant to scope."
+          "Backend implementation",
+          "I develop C# and ASP.NET Core application changes and use Entity Framework Core and SQL Server for persistence within the ERP."
         ]
       ],
       "id": "top-tec"
@@ -99,34 +98,34 @@
       "caseLabel": "Hiro",
       "start": "Sep 2023",
       "end": "Aug 2026",
-      "web": "I built operational and field software at Hiromap, including role-aware Hiro APIs, offline survey capture and connected-device tools. My contributions made permissions, validation, dashboard signals and synchronization behavior explicit.",
+      "web": "I built operational and field software across two stacks. For Hiro, I developed .NET APIs and SQL Server data access for operations teams. For surveyors, I built Java/Android capture and Spring Boot services that support work in areas with unreliable connectivity.",
       "resume": [
-        "Designed API contracts and dashboard data flows for Hiro across device, manufacturing, inventory and repair workflows.",
-        "Implemented role and device ownership checks to enforce permitted actions in backend workflows.",
-        "Structured Java/Android field capture for coordinates, notes and images, with local validation and Spring Boot synchronization.",
-        "Implemented progress, retry and resume for device transfers across Android, desktop tools and firmware.",
-        "Built Spring Boot and PostgreSQL/PostGIS services for survey upload, spatial queries and map visualization."
+        "Designed Hiro REST APIs for devices, manufacturing, inventory and repairs using ASP.NET Core, MediatR, Dapper and SQL Server.",
+        "Enforced role-based and device ownership rules and integrated operational signals with a Next.js admin dashboard.",
+        "Built offline-first Java/Android survey capture with GPS, local validation and Spring Boot REST synchronization.",
+        "Built geospatial services with Spring Boot, Hibernate and PostgreSQL/PostGIS for spatial queries and map views.",
+        "Implemented retry and resume for Android and desktop transfers and built STM32-connected diagnostics."
       ],
       "details": [
         [
-          "Operational workflows",
-          "Designed backend contracts and dashboard data flows for devices, manufacturing, inventory and repairs."
+          "Operations APIs and data",
+          "Designed REST APIs and SQL Server data access for device, manufacturing, inventory and repair workflows with ASP.NET Core, MediatR and Dapper."
         ],
         [
-          "Permissions and visibility",
-          "Implemented role and ownership checks in Hiro backend workflows and surfaced action items and service health in dashboard integration."
+          "Access and operational visibility",
+          "Enforced role and device ownership checks. Integrated action items, trend data and service health into the Next.js admin dashboard."
         ],
         [
-          "Offline field experience",
-          "Structured capture of coordinates, notes and images. Added validation and local caching so surveyors could check data before reconnecting."
+          "Offline-first field software",
+          "Built Java/Android GPS capture for coordinates, notes and images. Added local caching and validation, with Spring Boot synchronization after reconnection."
         ],
         [
-          "Connected tools",
-          "Implemented progress, retry and resume behavior across Android, desktop and firmware."
+          "Spatial data and maps",
+          "Built Java and Spring Boot REST services with Hibernate and PostgreSQL/PostGIS for ingesting and querying survey data. Integrated interactive map views."
         ],
         [
-          "Field data management",
-          "Built Java/Spring Boot services for geospatial survey workflows, using PostgreSQL/PostGIS for storage and spatial querying."
+          "Diagnostics and transfers",
+          "Built C++/Qt and C# diagnostics tools and implemented progress, retry and resume for device transfers across Android, desktop and firmware."
         ]
       ],
       "id": "hiromap"
@@ -168,15 +167,15 @@
     },
     {
       "label": "Engineering with .NET",
-      "items": "C#, ASP.NET Core, EF Core, SQL Server, REST/OpenAPI, Redis, CQRS and RabbitMQ.",
-      "note": "Hands-on development across ERP, enterprise operations, procurement and booking.",
-      "route": "experience.html#top-tec"
+      "items": "C#, .NET, ASP.NET Core Web API, Entity Framework Core, Dapper, SQL Server, REST and OpenAPI.",
+      "note": "See enterprise .NET and API projects",
+      "route": "engineering.html#dotnet"
     },
     {
       "label": "Engineering with Java",
-      "items": "Java, Android, Spring Boot, REST integration, PostgreSQL and PostGIS.",
-      "note": "Hands-on work in offline capture, synchronization and geospatial services.",
-      "route": "work/offline-survey.html"
+      "items": "Java, Spring Boot, Android, Hibernate/JPA, REST APIs, PostgreSQL and PostGIS.",
+      "note": "See Java services and field software",
+      "route": "engineering.html#java"
     },
     {
       "label": "Business and systems",
@@ -193,7 +192,7 @@
     {
       "label": "Product judgment",
       "items": "MVP scoping, trade-offs, prioritization and measurement design.",
-      "note": "Independent Product Lab exercises make assumptions and decision gates explicit.",
+      "note": "Independent Workbench exercises make assumptions and decision gates explicit.",
       "route": "lab/index.html"
     }
   ],
@@ -345,7 +344,7 @@
       "decision": "Keep permission checks and lifecycle validation explicit at the API boundary. Document expected behavior so clients can integrate against a stable contract.",
       "solution": "The .NET API handles tender, bid, vendor, and identity workflows with standardized validation, errors, and documented contracts.",
       "outcome": "The project demonstrates a procurement workflow with testable lifecycle and permission behavior. It also includes query optimization and API documentation.",
-      "resume": "Modeled tender and bid lifecycles, vendor permissions, and validation in .NET, with automated tests and OpenAPI contracts.",
+      "resume": "Built an ASP.NET Core procurement API with tender and bid lifecycle rules, role-based permissions, OpenAPI documentation, and xUnit unit and integration tests.",
       "users": "Procurement staff and vendors using a portfolio demonstration of structured bidding.",
       "alternative": "Client-only checks would make the workflow depend on which client issued a request. Putting transition and permission checks behind a documented API gave all callers the same rules.",
       "artifact": [
@@ -405,7 +404,7 @@
       "decision": "Use a shared reservation model for cross-mode behavior and keep role permissions explicit. Use caching and query changes to improve the supported read path without changing booking rules.",
       "solution": "A layered .NET API exposes reservation workflows for three modes and roles, using SQL Server and Redis for data access and caching.",
       "outcome": "The project demonstrates repeatable booking behavior across roles and transport modes and a tuned API read path.",
-      "resume": "Modeled booking for three transport modes and three user roles and optimized the .NET API read path with caching and query changes.",
+      "resume": "Modeled a booking flow for three transport modes and three roles. Optimized read paths with Redis caching and SQL query changes.",
       "users": "Customers booking travel, vendors handling inventory, and admins overseeing the workflow in an independent project.",
       "alternative": "Separate flows for every mode would multiply common booking rules. A shared reservation model reduced duplication while keeping role permissions explicit.",
       "artifact": [
@@ -454,7 +453,7 @@
       "category": "Data platform · Java",
       "type": "Engineering evidence",
       "lede": "Built Spring Boot and PostGIS services for uploading, querying, and visualizing survey data.",
-      "resume": "Built Java/Spring Boot and PostGIS services for survey-data upload, querying, and map visualization."
+      "resume": "Built Java/Spring Boot REST services for survey ingestion, spatial queries and map layers using Hibernate and PostgreSQL/PostGIS."
     },
     {
       "id": "ledger",
@@ -463,7 +462,7 @@
       "type": "Personal project",
       "url": "https://github.com/alirezanobakht2004/ledgerflow-cqrs-backend",
       "lede": "Modeled orders, wallet activity, and audit events with RabbitMQ and separate read and write models.",
-      "resume": "Built a public .NET reference project using CQRS, RabbitMQ and separate read and write models for order, wallet and audit workflows."
+      "resume": "Built a Dockerized .NET CQRS reference system with SQL Server writes, MongoDB read projections and RabbitMQ integration events."
     },
     {
       "id": "diagnostics",
@@ -482,8 +481,9 @@
   ],
   "resumeProjects": [
     "tender",
-    "travel",
-    "ledger"
+    "geo",
+    "ledger",
+    "travel"
   ],
   "research": {
     "title": "Adaptive Edge–Cloud Intelligent System Based on TinyML",
@@ -615,10 +615,22 @@
         ]
       ],
       "decisionRecord": {
-        "headers": ["Choice", "Product and system trade-off", "Revisit when"],
+        "headers": [
+          "Choice",
+          "Product and system trade-off",
+          "Revisit when"
+        ],
         "rows": [
-          ["Polling with a documented limit", "Simple onboarding and retries. Consumer freshness varies with polling frequency.", "Excess request volume or missed freshness needs recur across partners."],
-          ["Signed webhooks", "Faster updates with additional delivery, verification, replay and duplicate-handling work.", "Partner evidence shows they can consume events and freshness warrants the cost."]
+          [
+            "Polling with a documented limit",
+            "Simple onboarding and retries. Consumer freshness varies with polling frequency.",
+            "Excess request volume or missed freshness needs recur across partners."
+          ],
+          [
+            "Signed webhooks",
+            "Faster updates with additional delivery, verification, replay and duplicate-handling work.",
+            "Partner evidence shows they can consume events and freshness warrants the cost."
+          ]
         ],
         "caption": "Proposed integration decision for a fictional API. The first release uses polling."
       },
@@ -638,38 +650,70 @@
       ]
     }
   ],
-  "resumeCompetencies": [
+  "resumeCompetencies": {
+    "product": [
+      [
+        "Strategy & discovery",
+        "Product strategy and vision, product discovery, customer research and market analysis."
+      ],
+      [
+        "Planning & requirements",
+        "Product roadmaps, prioritization and MVP scope. Requirements engineering, business analysis, PRDs, user stories and acceptance criteria."
+      ],
+      [
+        "Agile delivery",
+        "Product backlog refinement, Scrum, Kanban, sprint planning and release readiness."
+      ]
+    ],
+    "business": [
+      [
+        "Analytics & commercial decisions",
+        "Product analytics, KPIs, OKRs, experimentation, commercial analysis, go-to-market and product growth."
+      ],
+      [
+        "Leadership & user experience",
+        "Stakeholder management, cross-functional facilitation, user journeys and usability."
+      ]
+    ],
+    "engineering": [
+      [
+        "Engineering with .NET",
+        "C#, .NET, ASP.NET Core Web API, Entity Framework Core, Dapper, SQL Server, REST and OpenAPI."
+      ],
+      [
+        "Engineering with Java",
+        "Java, Spring Boot, Android, Hibernate/JPA, REST APIs, PostgreSQL and PostGIS."
+      ]
+    ],
+    "additional": [
+      [
+        "Architecture & delivery",
+        "System design, Clean Architecture, DDD, CQRS, distributed workflows, Redis, RabbitMQ, Docker, Git and automated testing. Cloud and DevOps practices include CI/CD and release readiness."
+      ],
+      [
+        "Data, security & AI",
+        "Relational data modeling, role-based authorization, privacy and compliance constraints, AI Product Management and TinyML evaluation."
+      ]
+    ]
+  },
+  "professionalDimensions": [
     [
-      "Product Strategy & Discovery",
-      "Product vision, opportunity framing, and user and customer research."
+      "Product Management",
+      "Define the problem, scope the minimum useful release and translate priorities into roadmap and backlog decisions.",
+      "competencies.html#strategy-discovery",
+      "Explore product competencies"
     ],
     [
-      "Requirements & Product Planning",
-      "Business analysis, acceptance criteria, MVP prioritization and roadmapping."
+      "Business, Analytics & Leadership",
+      "Weigh commercial trade-offs, define KPIs and OKRs, and make decisions clear across business, design and engineering.",
+      "competencies.html#analytics-growth",
+      "Explore business and analytics"
     ],
     [
-      "Product Execution & Leadership",
-      "Agile product management, delivery, stakeholder coordination and facilitation."
-    ],
-    [
-      "Analytics, Business & Growth",
-      "KPI design, experimentation, commercial evaluation and go-to-market planning."
-    ],
-    [
-      "User Experience & Product Design",
-      "User flows, workflow behavior and feedback in error and offline states."
-    ],
-    [
-      "Technical Product & Architecture",
-      "Software engineering, architecture, API contracts and platform product decisions."
-    ],
-    [
-      "Infrastructure, Data & Security",
-      "Cloud and DevOps considerations, SQL/data modeling, security, privacy and compliance."
-    ],
-    [
-      "AI Product Management",
-      "Feasibility, model evaluation, human review and fallback trade-offs."
+      "Software Engineering & Technology",
+      "Build .NET and Java systems with predictable API contracts, reliable data and recoverable workflows.",
+      "engineering.html",
+      "Explore engineering expertise"
     ]
   ]
 }

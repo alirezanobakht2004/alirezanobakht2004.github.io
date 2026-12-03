@@ -55,11 +55,11 @@
       "id": "strategy",
       "pillar": "strategy-discovery",
       "title": "Product Strategy & Vision",
-      "statement": "Define the target user, value proposition and outcomes that justify a product investment.",
+      "statement": "Frame the user, market context, product vision and outcomes that justify investment.",
       "confirmedByOwner": true,
       "context": "Owner-confirmed capability",
       "application": "Compare a focused ERP approval pilot with a broader workflow rollout. Prefer the option that tests the highest-risk assumption at lower commitment.",
-      "methods": "Opportunity assessment · outcome-driven planning",
+      "methods": "Market analysis · product strategy · outcome-driven planning",
       "deliverable": "Product strategy brief",
       "route": "lab/erp-approval.html#strategy",
       "label": "ERP strategy options",
@@ -70,11 +70,11 @@
       "id": "discovery",
       "pillar": "strategy-discovery",
       "title": "Product Discovery",
-      "statement": "Identify workflow friction, make assumptions explicit and define what evidence would change scope.",
+      "statement": "Use product discovery to identify workflow friction, make assumptions explicit and define what evidence would change scope.",
       "confirmedByOwner": true,
       "context": "Professional workflow work + draft discovery plan",
       "application": "Offline Survey addressed an operating constraint: surveyors needed to capture and validate data without a dependable connection. The ERP draft shows how to test similar assumptions.",
-      "methods": "Problem framing · feasibility checks",
+      "methods": "Problem framing · discovery interviews · feasibility checks",
       "deliverable": "Workflow constraints and assumption register",
       "route": "work/offline-survey.html#scope",
       "label": "Offline Survey problem and users",
@@ -85,11 +85,11 @@
       "id": "research",
       "pillar": "strategy-discovery",
       "title": "User & Customer Research",
-      "statement": "Plan interviews and observation, map journeys and synthesize feedback into decisions.",
+      "statement": "Plan customer research, map journeys and synthesize evidence into product decisions.",
       "confirmedByOwner": true,
       "context": "Owner-confirmed capability",
       "application": "Use the draft research guide to separate what an operator says from what the latest request and its event history show.",
-      "methods": "Contextual inquiry · JTBD · journey mapping",
+      "methods": "Contextual inquiry · JTBD · interviews · journey mapping",
       "deliverable": "Interview guide and assumption map",
       "route": "lab/erp-approval.html#discovery",
       "label": "ERP research plan",
@@ -130,11 +130,11 @@
       "id": "roadmapping",
       "pillar": "requirements-planning",
       "title": "Product Roadmapping",
-      "statement": "Sequence outcomes into releases and revisit the plan as dependencies and evidence change.",
+      "statement": "Sequence outcomes in a product roadmap and revisit the plan as dependencies and evidence change.",
       "confirmedByOwner": true,
       "context": "Owner-confirmed capability",
       "application": "The ERP roadmap gates wider rollout on pilot results, audit checks and stable assignment rules.",
-      "methods": "Now / Next / Later · release sequencing",
+      "methods": "Outcome roadmapping · Now / Next / Later",
       "deliverable": "Outcome roadmap",
       "route": "lab/erp-approval.html#roadmap",
       "label": "ERP roadmap and RICE example",
@@ -145,14 +145,14 @@
       "id": "agile",
       "pillar": "execution-leadership",
       "title": "Agile Product Management",
-      "statement": "Break scope into testable increments and use feedback to refine the backlog.",
+      "statement": "Use Agile, Scrum and Kanban practices to refine the product backlog, plan small increments and assess delivery flow.",
       "confirmedByOwner": true,
       "context": "Owner-confirmed capability",
       "application": "The release packet illustrates sprint goals, concise backlog slices and readiness checks. It is a practice example, separate from employer delivery history.",
-      "methods": "Backlog refinement · incremental delivery · Definition of Done",
+      "methods": "Scrum sprint planning · Kanban work-in-progress limits · backlog refinement",
       "deliverable": "Sprint and readiness packet",
-      "route": "lab/erp-approval.html#delivery",
-      "label": "Draft delivery and UAT gates",
+      "route": "lab/erp-approval.html#sprint",
+      "label": "Scrum backlog and Kanban controls",
       "kind": "draft"
     },
     {
@@ -205,11 +205,11 @@
       "id": "analytics",
       "pillar": "analytics-growth",
       "title": "Product Analytics & Experimentation",
-      "statement": "Define a baseline, metric denominators, event coverage and guardrails.",
+      "statement": "Define KPIs and OKRs, instrument events and design experiments that link product behavior to outcomes.",
       "confirmedByOwner": true,
       "context": "Professional dashboard contribution + draft measurement plan",
       "application": "Hiro contributed operational dashboard signals. The fictional ERP KPI tree separates assignment, review, rework and audit coverage.",
-      "methods": "KPI trees · funnel analysis · experiment design",
+      "methods": "Product analytics · KPI trees · OKRs · experimentation",
       "deliverable": "Dashboard inputs and proposed evaluation",
       "route": "lab/erp-approval.html#measurement",
       "label": "ERP measurement plan",
@@ -346,12 +346,20 @@
       "application": "TinyML evaluates a local-versus-cloud inference route. The Workbench AI brief applies explicit gates to a fictional contract-reference suggestion.",
       "methods": "Edge AI · evaluation design · human-in-the-loop",
       "deliverable": "TinyML case and proposed evaluation rubric",
-      "route": "lab/ai-assist.html",
-      "label": "AI feasibility and evaluation draft",
+      "route": "work/tinyml.html",
+      "label": "TinyML academic implementation",
       "kind": "academic"
     }
   ],
   "lifecycle": [
+    [
+      "Market and customer",
+      "Identify the buyer, user and workflow before choosing where to invest.",
+      "Compare alternatives and investigate the cost of the current process.",
+      "Opportunity brief and customer research plan",
+      "lab/erp-approval.html#business",
+      "ERP buyer and alternatives"
+    ],
     [
       "Strategy",
       "Choose the user, outcome and business constraint.",
@@ -367,14 +375,6 @@
       "Assumption map",
       "work/offline-survey.html#scope",
       "Field constraints"
-    ],
-    [
-      "Research",
-      "Separate reported friction from behavior in a recent request.",
-      "Compare interviews with traces and note selection bias.",
-      "Interview guide and working journey",
-      "lab/erp-approval.html#discovery",
-      "ERP research plan"
     ],
     [
       "Requirements",
@@ -409,15 +409,31 @@
       "Offline journey and feedback"
     ],
     [
-      "Delivery",
-      "Align implementation with testable product behavior.",
-      "Account for data consistency, integration and permission failures.",
-      "Release packet and UAT checklist",
-      "lab/erp-approval.html#delivery",
-      "Readiness gates"
+      "Architecture",
+      "Set service, data and authorization boundaries for the selected workflow.",
+      "Compare cost, integration effort and operational failure modes.",
+      "Architecture decision record and API contract",
+      "work/ledgerflow.html",
+      "LedgerFlow trade-offs"
     ],
     [
-      "Launch",
+      "Development",
+      "Implement the contract and check that the software handles expected and failed paths.",
+      "Balance consistency and reliability with delivery scope.",
+      "Working increment and automated checks",
+      "work/tender-management.html#architecture",
+      "Tender API and tests"
+    ],
+    [
+      "Agile delivery",
+      "Refine and deliver a testable increment in Scrum or manage flow with Kanban.",
+      "Make dependency, readiness and validation decisions visible.",
+      "Sprint goal, delivery backlog and UAT gates",
+      "lab/erp-approval.html#sprint",
+      "Draft sprint planning"
+    ],
+    [
+      "Release",
       "Bring the first cohort into a supportable release.",
       "Agree communication, rollback, training and ownership.",
       "Pilot onboarding plan",
@@ -433,18 +449,10 @@
       "Measurement plan"
     ],
     [
-      "Growth",
-      "Expand only once the initial workflow is useful and reliable.",
-      "Track eligible to active use, support load and cohort differences.",
-      "Adoption checkpoints",
-      "lab/erp-approval.html#launch",
-      "Adoption plan"
-    ],
-    [
       "Improvement",
-      "Use failed cases and feedback to choose the next change.",
-      "Compare fixing a core workflow against widening scope.",
-      "Iteration decision log",
+      "Use adoption, failure patterns and feedback to choose the next iteration.",
+      "Compare fixing a core workflow with onboarding another cohort or expanding scope.",
+      "Iteration decision and adoption checkpoints",
       "lab/erp-approval.html#iteration",
       "Proposed iteration gates"
     ]

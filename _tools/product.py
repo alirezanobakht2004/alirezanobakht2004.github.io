@@ -52,16 +52,21 @@ def pillar_grid(href):
 
 def approach_page():
     stages = CAPABILITIES["lifecycle"]
-    stage_index = ''.join(f'<li><a href="#{e(stage.lower())}">{e(stage)}</a></li>' for stage, *_ in stages)
-    rows = "".join(f'''<li id="{e(stage.lower())}"><div><h2>{e(stage)}</h2><p>{e(objective)}</p></div>
+    phases = (("Understand", stages[:3]), ("Define", stages[3:7]), ("Build and release", stages[7:11]), ("Measure and improve", stages[11:]))
+    stage_index = ''.join(f'<div><h2>{e(name)}</h2><ol>' + ''.join(
+        f'<li><a href="#{stage.lower().replace(" ", "-")}">{e(stage)}</a></li>' for stage, *_ in steps
+    ) + '</ol></div>' for name, steps in phases)
+    aliases = {"Discovery": ("research",), "Agile delivery": ("delivery",), "Release": ("launch",), "Improvement": ("growth",)}
+    rows = "".join(f'''<li id="{stage.lower().replace(" ", "-")}">{''.join(f'<span id="{key}"></span>' for key in aliases.get(stage, ()))}
+    <div><h2>{e(stage)}</h2><p>{e(objective)}</p></div>
     <div><p class="eyebrow">Decision and collaboration</p><p>{e(decision)}</p></div>
     <div><p class="eyebrow">Output</p><p>{e(output)}</p><a href="{e(url)}">{e(label)}</a></div></li>'''
     for stage, objective, decision, output, url, label in stages)
     return site_page(PLAYBOOK, f'Product approach | {PROFILE["name"]}',
         "An applied technical product management playbook from discovery to improvement.", f'''
 <div class="shell interior">{crumb(PLAYBOOK,"Product approach")}
-{intro("From strategy to improvement", "Twelve stages, from deciding what to build through launch, growth and iteration. Each stage has a decision, output and related example.")}
-<nav class="lifecycle-index" aria-label="Lifecycle stages"><ol>{stage_index}</ol></nav>
+{intro("The product development lifecycle", "From understanding the customer and deciding what to build to architecture, hands-on development, release and continuous improvement.")}
+<nav class="lifecycle-phases" aria-label="Lifecycle stages">{stage_index}</nav>
 <ol class="playbook">{rows}</ol>
 <div class="actions"><a class="button primary" href="{FLAGSHIP}">Read the ERP proposal</a>
 <a class="button secondary" href="{COMPETENCIES}">Explore competencies</a></div></div>''')
@@ -75,7 +80,8 @@ def flagship():
         table = matrix(item["headers"], item["rows"], item.get("caption", "Illustrative artifact for the proposed pilot.")) if "rows" in item else ""
         if example := item.get("secondary"):
             table += matrix(example["headers"], example["rows"], example["caption"])
-        sections.append(f'<section id="{e(item["id"])}"><h2>{e(item["title"])}</h2><p>{e(item["copy"])}</p>{table}</section>')
+        workflow = flow(item["flow"], "BPMN-style view of a fictional workflow with its validation gateway and return path.") if "flow" in item else ""
+        sections.append(f'<section id="{e(item["id"])}"><h2>{e(item["title"])}</h2><p>{e(item["copy"])}</p>{workflow}{table}</section>')
     return site_page(route, f'ERP approval pilot | {PROFILE["name"]}', "An independent conceptual ERP approval pilot with requirements, rollout and measurement artifacts.", f'''
 <div class="shell interior">{crumb(route,"ERP proposal",("lab/index.html","Product Workbench"))}
 {intro("Contract changes without approval rework", "A proposed ERP pilot for project engineers and commercial reviewers handling contract changes.", LAB_DRAFT)}
@@ -92,6 +98,8 @@ def flagship_text():
              "Fictional workflow and assumptions. No claims about employer processes or delivered results."]
     for item in PRODUCT["flagship"]:
         lines.extend(("", item["title"], item["copy"]))
+        if "flow" in item:
+            lines.extend(" — ".join(node) for node in item["flow"])
         if "rows" in item:
             lines.extend((item.get("caption", "Illustrative artifact for the proposed pilot."), " | ".join(item["headers"]), *(" | ".join(row) for row in item["rows"])))
         if example := item.get("secondary"):
@@ -133,7 +141,7 @@ def workbench_collections():
         ("Discovery", "Research questions, jobs to be done, journey and assumption checks.", "erp-approval.html#discovery", "Open discovery plan"),
         ("Requirements", "Business boundaries, PRD, stories, acceptance behavior and traceability.", "erp-approval.html#requirements", "Open requirements matrix"),
         ("Planning", "Now / Next / Later roadmap, dependencies and a worked RICE comparison.", "erp-approval.html#roadmap", "Open roadmap and scope"),
-        ("Delivery", "Stakeholders, readiness, risk, UAT, rollout and rollback gates.", "erp-approval.html#delivery", "Open delivery packet"),
+        ("Delivery", "Scrum sprint goal, product backlog, UAT and rollout gates.", "erp-approval.html#sprint", "Open sprint and release planning"),
         ("Analytics", "KPI tree, baseline, events, comparison design and guardrails.", "erp-approval.html#measurement", "Open measurement plan"),
         ("Business and growth", "Option economics, pilot launch, onboarding and adoption checkpoints.", "erp-approval.html#launch", "Open adoption plan"),
         ("Technical product", "Versioning, sandbox access, failure contracts and developer onboarding.", "api-product-brief.html", "Open API brief"),

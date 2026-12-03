@@ -57,8 +57,9 @@ def target(source, href):
 def check_content():
     assert len(PAGES) == len(set(PAGES)), "Duplicate public route"
     profile = DATA["profile"]
-    for key in ("name", "title", "summary", "email", "url", "resume"):
+    for key in ("name", "role", "summary", "email", "url", "resume"):
         assert profile.get(key), f"Missing profile field {key}"
+    assert profile["role"] == "Technical Product Manager | Software Engineer"
     for collection in ("experience", "projects", "labs"):
         entries = DATA[collection]
         identifiers = [item["id"] for item in entries]
@@ -76,8 +77,10 @@ def check_content():
     expected_groups = [{1, 2, 3}, {4, 5, 6}, {7, 8, 9, 20}, {15, 16, 17}, {18}, {10, 11}, {12, 13, 14}, {19}]
     assert [{entry["number"] for entry in domains if entry["pillar"] == pillar["id"]} for pillar in pillars] == expected_groups
     assert all(entry["confirmedByOwner"] and entry["statement"] and entry["route"] for entry in domains)
-    assert [entry[0] for entry in CAPABILITIES["lifecycle"]] == ["Strategy", "Discovery", "Research", "Requirements", "Prioritization", "Roadmap", "Design", "Delivery", "Launch", "Measurement", "Growth", "Improvement"]
-    assert [entry[0] for entry in DATA["resumeCompetencies"]] == [entry["title"] for entry in pillars]
+    stages = ["Market and customer", "Strategy", "Discovery", "Requirements", "Prioritization", "Roadmap", "Design", "Architecture", "Development", "Agile delivery", "Release", "Measurement", "Improvement"]
+    assert [entry[0] for entry in CAPABILITIES["lifecycle"]] == stages
+    assert list(DATA["resumeCompetencies"]) == ["product", "business", "engineering", "additional"]
+    assert [entry[0] for entry in DATA["resumeCompetencies"]["engineering"]] == [item["label"] for item in DATA["skills"][1:3]]
     assert len({entry["id"] for entry in PRODUCT["flagship"]}) == len(PRODUCT["flagship"])
     for section in PRODUCT["flagship"]:
         if "rows" in section:
@@ -117,7 +120,10 @@ def main():
         expected = BASE if route == "index.html" else BASE + route
         assert page.canonicals == [expected], route
         schema = source.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
-        assert json.loads(schema)["@graph"][0]["@type"] == "Person", route
+        person = json.loads(schema)["@graph"][0]
+        assert person["@type"] == "Person" and person["description"] == DATA["profile"]["role"], route
+        assert person["jobTitle"] == DATA["experience"][0]["title"], route
+        assert not re.search(r"pursuing technical product|aspiring product manager|transitioning into management", source, re.I), route
         pages[path] = page
 
     competencies = pages[ROOT / "competencies.html"]

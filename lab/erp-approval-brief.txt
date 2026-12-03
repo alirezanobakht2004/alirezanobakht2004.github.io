@@ -25,6 +25,9 @@ Review and return | Show the last change you sent back. What was missing? | Comp
 
 PRD and traceability
 MVP scope covers one change type, one project team and a read-only contract lookup. Finance posting, multi-company routing and automated pricing are deferred. Store the draft if validation fails. Enforce scoped authorization and record state transitions with actor and timestamp. Use version checks for concurrent edits and minimize sensitive fields in telemetry.
+Start · Submit draft — Project engineer submits a change with a contract reference
+Gateway · Reference valid? — If no, preserve the draft and explain what to correct
+Review · Decide or return — If yes, route to a scoped reviewer; return loops back to the draft
 Illustrative artifact for the proposed pilot.
 Requirement / story | Acceptance behavior | Outcome signal
 R1 · Save and submit a draft | A missing reference preserves the draft and explains the next action | Returns for missing information
@@ -51,6 +54,14 @@ Required-field precheck | 80 × 2 × 0.8 ÷ 2 | 64
 Ownership queue | 60 × 2 × 0.6 ÷ 4 | 18
 Escalations | 40 × 1 × 0.5 ÷ 5 | 4
 
+Product backlog and Scrum planning
+The sprint goal is to get a valid change request into a traceable review queue. Plan R1 and R2 as a vertical path, then demonstrate R3 audit events using that path. Refine the backlog when UAT reveals a missing rule. A Kanban option would cap simultaneous reviews of work so blocked items surface before new scope begins.
+Proposed sprint backlog for a fictional approval flow.
+Backlog item | Acceptance check | Dependency or decision
+As a submitter, I can save a draft | Missing references leave the draft intact and show the next action | Confirm contract lookup rules
+As a reviewer, I can act on an assigned request | Stale writes and out-of-scope reviewers cannot change state | Align role mapping and state transitions
+As an auditor, I can reconstruct a decision | An accepted transition records state, actor and timestamp | Confirm the audit boundary before enabling intake
+
 Stakeholders, delivery and rollout
 Split delivery into request validation, review ownership and measurement. The first sprint goal is a complete draft-to-review path for one change type. Agree the state rules before frontend integration. In UAT, rehearse missing references, race conditions, delegation, outages and audit review. Pilot behind a flag. If audit or authorization checks fail, pause intake to the new flow and reconcile open requests against recorded transitions before routing them back.
 Illustrative artifact for the proposed pilot.
@@ -75,7 +86,7 @@ First value | Reviewer records the first valid decision | Check wait time and au
 Return and retention | Submitter returns with a second eligible request or completes a returned one | Separate actual return opportunities from raw activity
 
 KPI tree and baseline
-Use median and p90 time from submission to terminal decision as the lagging signals. Decompose time into assignment, review and rework. Before rollout, measure the same request type during a comparable period. Compare pilot and baseline cohorts using the same definitions and disclose volume or complexity differences. Do not use missing events as evidence of improvement.
+Use median and p90 time from submission to terminal decision as the lagging signals. Decompose time into assignment, review and rework. Before rollout, measure the same request type during a comparable period. Compare pilot and baseline cohorts using the same definitions and disclose volume or complexity differences. Do not use missing events as evidence of improvement. The pilot OKR is faster traceable decisions. Select a numeric key result only after a reliable baseline. If parallel cohorts are feasible, compare eligible requests under the incumbent and pilot paths using the same definitions and audit stop criteria.
 Illustrative artifact for the proposed pilot.
 Signal | Definition | Events / guardrail
 Cycle time | Submission to terminal decision; exclude drafts | submitted, approved, rejected

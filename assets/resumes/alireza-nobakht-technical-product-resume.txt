@@ -1,62 +1,70 @@
 Alireza Nobakht
-Technical Product Manager | Product Strategy & Delivery
+Technical Product Manager | Software Engineer
 Tehran, Iran alireza.nobakht2004@gmail.com LinkedIn GitHub Portfolio
-Technical Product Manager with 3+ years of hands-on software engineering across enterprise ERP,
-operational platforms and connected field software. Brings product strategy, requirements, delivery and
-measurement capabilities to complex workflows, grounded in C#/.NET, Java/Spring Boot, API design,
-data and systems thinking.
-Core Competencies
-Product Strategy & Discovery. Product vision, opportunity framing, and user and customer research.
-Requirements & Product Planning. Business analysis, acceptance criteria, MVP prioritization and
-roadmapping.
-Product Execution & Leadership. Agile product management, delivery, stakeholder coordination and
-facilitation.
-Analytics, Business & Growth. KPI design, experimentation, commercial evaluation and go-to-market
-planning.
+Technical product manager and software engineer with 3+ years of hands-on development across
+enterprise ERP, operational platforms and field systems. I turn business rules and user needs into testable
+software behavior, then build the APIs and integrations behind it. My work connects product strategy,
+discovery, prioritization, Agile delivery and measurement with software architecture, C#/.NET, Java/Spring
+Boot and relational data.
+Core Product & Business Competencies
+Strategy & discovery. Product strategy and vision, product discovery, customer research and market
+analysis.
+Planning & requirements. Product roadmaps, prioritization and MVP scope. Requirements engineering,
+business analysis, PRDs, user stories and acceptance criteria.
+Agile delivery. Product backlog refinement, Scrum, Kanban, sprint planning and release readiness.
+Analytics & commercial decisions. Product analytics, KPIs, OKRs, experimentation, commercial
+analysis, go-to-market and product growth.
+Leadership & user experience. Stakeholder management, cross-functional facilitation, user journeys
+and usability.
+Core Software Engineering Expertise
+Engineering with .NET. C#, .NET, ASP.NET Core Web API, Entity Framework Core, Dapper, SQL Server,
+REST and OpenAPI.
+Engineering with Java. Java, Spring Boot, Android, Hibernate/JPA, REST APIs, PostgreSQL and
+PostGIS.
 Professional Experience
 Backend Developer & Software Engineer Aug 2026 - Present
 Tadbir Afzar Poshtiban Tec (Top Tec), MVM Group
-Develop ASP.NET Core capabilities for engineering workflows in an enterprise engineering,
-procurement and construction (EPC) ERP.
-Translate engineering workflow needs into backend application behavior within the existing ERP.
-Contribute to selected commercial ERP processes in their contractual, legal and financial context.
-Implement and persist C# application changes using EF Core and SQL Server.
+Develop ASP.NET Core features for engineering workflows in an enterprise engineering, procurement
+and construction (EPC) ERP.
+Contribute to selected commercial ERP workflows where contractual, legal and financial rules shape
+backend behavior.
+Implement C# application and persistence changes with Entity Framework Core and SQL Server in the
+existing ERP.
 Software Developer & Embedded Systems Engineer Sep 2023 - Aug 2026
 Hiromap (Hirongar Pars Company)
-Designed API contracts and dashboard data flows for Hiro across device, manufacturing, inventory
-and repair workflows.
-Implemented role and device ownership checks to enforce permitted actions in backend workflows.
-Structured Java/Android field capture for coordinates, notes and images, with local validation and
-Spring Boot synchronization.
-Implemented progress, retry and resume for device transfers across Android, desktop tools and
-firmware.
-Built Spring Boot and PostgreSQL/PostGIS services for survey upload, spatial queries and map
-visualization.
+Designed Hiro REST APIs for devices, manufacturing, inventory and repairs using ASP.NET Core,
+MediatR, Dapper and SQL Server.
+Enforced role-based and device ownership rules and integrated operational signals with a Next.js
+admin dashboard.
+Built offline-first Java/Android survey capture with GPS, local validation and Spring Boot REST
+synchronization.
+Built geospatial services with Spring Boot, Hibernate and PostgreSQL/PostGIS for spatial queries and
+map views.
+Implemented retry and resume for Android and desktop transfers and built STM32-connected
+diagnostics.
+
 Technical Instructor & Educational Consultant Aug 2022 - Jun 2023
 Ghalamchi Educational Institute
 Designed programming lessons and adapted exercises to learner feedback and progress.
-
-Selected Projects
+Selected Product & Engineering Projects
 Tender & Vendor Management
-Modeled tender and bid lifecycles, vendor permissions, and validation in .NET, with automated tests
-and OpenAPI contracts.
-Multi-Modal Reservations
-Modeled booking for three transport modes and three user roles and optimized the .NET API read path
-with caching and query changes.
+Built an ASP.NET Core procurement API with tender and bid lifecycle rules, role-based permissions,
+OpenAPI documentation, and xUnit unit and integration tests.
+Geospatial Data Platform
+Built Java/Spring Boot REST services for survey ingestion, spatial queries and map layers using
+Hibernate and PostgreSQL/PostGIS.
 LedgerFlow CQRS Backend
-Built a public .NET reference project using CQRS, RabbitMQ and separate read and write models for
-order, wallet and audit workflows.
-Product & Technical Skills
-User Experience & Product Design. User flows, workflow behavior and feedback in error and offline
-states.
-Technical Product & Architecture. Software engineering, architecture, API contracts and platform
-product decisions.
-Infrastructure, Data & Security. Cloud and DevOps considerations, SQL/data modeling, security,
-privacy and compliance.
-AI Product Management. Feasibility, model evaluation, human review and fallback trade-offs.
-Engineering with .NET. C#, ASP.NET Core, EF Core, SQL Server, REST/OpenAPI, Redis, CQRS and
-RabbitMQ.
-Engineering with Java. Java, Android, Spring Boot, REST integration, PostgreSQL and PostGIS.
+Built a Dockerized .NET CQRS reference system with SQL Server writes, MongoDB read projections and
+RabbitMQ integration events.
+Multi-Modal Reservations
+Modeled a booking flow for three transport modes and three roles. Optimized read paths with Redis
+caching and SQL query changes.
+Additional Technical Expertise
+Architecture & delivery. System design, Clean Architecture, DDD, CQRS, distributed workflows, Redis,
+RabbitMQ, Docker, Git and automated testing. Cloud and DevOps practices include CI/CD and release
+readiness.
+Data, security & AI. Relational data modeling, role-based authorization, privacy and compliance
+constraints, AI Product Management and TinyML evaluation.
 Education
 M.Sc. Software Engineering, Amirkabir University of Technology. Oct 2026 - Present. In progress
 B.Sc. Computer Engineering, K.N. Toosi University of Technology. Sep 2026. GPA 18.31/20. Teaching

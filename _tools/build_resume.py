@@ -1,17 +1,56 @@
 """Generate and verify the canonical A4 resume with a Chromium browser."""
 from argparse import ArgumentParser
+from html.parser import HTMLParser
 import os
 from pathlib import Path
+import re
 from shutil import which
 from subprocess import run
 from tempfile import TemporaryDirectory
+from unicodedata import normalize
 
-from build_site import DATA, RESUME, ROOT, resume
+from build_site import RESUME, ROOT, resume
 
-SECTIONS = (
-    "Alireza Nobakht", "Core Competencies", "Professional Experience",
-    "Selected Projects", "Product & Technical Skills", "Education", "Research and Publication",
-)
+
+class ResumeContent(HTMLParser):
+    """Read visible resume content and its link targets in document order."""
+
+    def __init__(self, html):
+        super().__init__()
+        self.in_resume = False
+        self.text = []
+        self.links = set()
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "main":
+            self.in_resume = True
+        if self.in_resume and tag == "a":
+            self.links.add(dict(attrs)["href"])
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_resume = False
+
+    def handle_data(self, data):
+        if self.in_resume:
+            self.text.append(data)
+
+
+def normalized_text(text):
+    # Chromium adds list bullets and wraps text across physical lines and pages.
+    return re.sub(r"[\s•\u00ad]+", "", normalize("NFKC", text))
+
+
+def check_text_parity(actual, expected):
+    actual = normalized_text(actual)
+    expected = normalized_text(expected)
+    if actual == expected:
+        return
+    mismatch = next((index for index, (a, b) in enumerate(zip(actual, expected)) if a != b), min(len(actual), len(expected)))
+    start, stop = max(0, mismatch - 26), mismatch + 65
+    raise ValueError(f"PDF content differs from the canonical HTML near character {mismatch}.\n"
+                     f"Expected {expected[start:stop]!r}\nFound    {actual[start:stop]!r}")
 
 
 def find_chrome():
@@ -27,7 +66,7 @@ def find_chrome():
     return None
 
 
-def verify(path):
+def verify(path, source):
     try:
         from pypdf import PdfReader
     except ImportError as error:
@@ -51,17 +90,11 @@ def verify(path):
             if uri := action.get("/URI"):
                 links.add(str(uri))
     text = "\n\n".join(pages) + "\n"
-    heading_lines = [line.strip() for line in text.splitlines()]
-    positions = [heading_lines.index(section) for section in SECTIONS]
-    if positions != sorted(positions):
-        raise ValueError("Unexpected resume reading order.")
-    if any(stack not in text for stack in ("Java/Spring Boot", "C#/.NET")):
-        raise ValueError("Missing engineering foundation.")
-    normalized = " ".join(text.split())
-    if any(label not in normalized for label, _ in DATA["resumeCompetencies"]):
-        raise ValueError("Missing product competency group.")
-    if len(links) < 7 or any(not link.startswith(("https://", "mailto:")) for link in links):
-        raise ValueError("Missing or invalid external links in the resume.")
+    check_text_parity(text, "".join(source.text))
+    if links != source.links:
+        raise ValueError(f"PDF link parity failed. Missing: {sorted(source.links - links)}. Extra: {sorted(links - source.links)}.")
+    if "Core Software Engineering Expertise" not in pages[0] or "Java, Spring Boot" not in pages[0]:
+        raise ValueError("The core engineering expertise and Java stack must be on page one.")
     return text, len(pages), len(links)
 
 
@@ -72,27 +105,32 @@ def main():
     args = parser.parse_args()
     stem = ROOT / RESUME
     html, pdf, plain = (stem.with_suffix(ext) for ext in (".html", ".pdf", ".txt"))
-    if args.check:
-        text, pages, links = verify(pdf)
-        if plain.read_text(encoding="utf-8") != text:
-            parser.exit(1, "The text export is stale.\n")
-    else:
-        if not args.chrome:
-            parser.error("Provide the browser executable with --chrome.")
-        html.write_text(resume().rstrip() + "\n", encoding="utf-8", newline="\n")
-        with TemporaryDirectory(prefix="portfolio-resume-") as work:
-            output = Path(work) / "resume.pdf"
-            run([
-                args.chrome, "--headless=new", "--no-first-run", "--disable-background-networking",
-                "--no-pdf-header-footer", f"--user-data-dir={Path(work) / 'profile'}",
-                f"--print-to-pdf={output}", html.as_uri(),
-            ], check=True, timeout=40)
-            if not output.is_file():
-                parser.exit(1, "Browser did not produce a PDF.\n")
-            text, pages, links = verify(output)
-            pdf.write_bytes(output.read_bytes())
-            plain.write_text(text, encoding="utf-8", newline="\n")
-    print(f"Verified resume: {pages} A4 page(s), readable section order, {links} external links.")
+    canonical = resume().rstrip() + "\n"
+    source = ResumeContent(canonical)
+    try:
+        if args.check:
+            if html.read_text(encoding="utf-8") != canonical:
+                raise ValueError("HTML resume is stale. Regenerate it from the portfolio source.")
+            text, pages, links = verify(pdf, source)
+            if plain.read_text(encoding="utf-8") != text:
+                raise ValueError("The plain-text resume is stale.")
+        else:
+            if not args.chrome:
+                parser.error("Provide the browser executable with --chrome.")
+            html.write_text(canonical, encoding="utf-8", newline="\n")
+            with TemporaryDirectory(prefix="portfolio-resume-") as work:
+                output = Path(work) / "resume.pdf"
+                run([
+                    args.chrome, "--headless=new", "--no-first-run", "--disable-background-networking",
+                    "--no-pdf-header-footer", f"--user-data-dir={Path(work) / 'profile'}",
+                    f"--print-to-pdf={output}", html.as_uri(),
+                ], check=True, timeout=40)
+                text, pages, links = verify(output, source)
+                pdf.write_bytes(output.read_bytes())
+                plain.write_text(text, encoding="utf-8", newline="\n")
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"Resume validation failed: {error}\n")
+    print(f"Verified source, HTML, PDF and text parity: {pages} A4 page(s), {links} exact link targets.")
 
 
 if __name__ == "__main__":

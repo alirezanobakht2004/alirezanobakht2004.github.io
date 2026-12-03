@@ -71,10 +71,11 @@ def education():
 
 
 def home():
-    from product import pillar_grid
-
     route = ""
     hiro, *other = CASES
+    product_role, engineering_role = PROFILE["role"].split(" | ")
+    dimensions = ''.join(f'<article><h3>{e(title)}</h3><p>{e(copy)}</p><a href="{e(url)}">{e(label)}</a></article>'
+                         for title, copy, url, label in DATA["professionalDimensions"])
     proof = "".join(f'<div><dt>{e(key)}</dt><dd>{e(value)}</dd></div>' for key, value in PROFILE["proof"])
     foundation = "".join(
         f'<article><h3>{e(s["label"])}</h3><p>{e(s["items"])}</p><a href="{e(s["route"])}">{e(s["note"])}</a></article>'
@@ -85,21 +86,21 @@ def home():
 <section class="shell hero" id="home" aria-labelledby="hero-title">
   <div>
     <p class="eyebrow">{e(PROFILE["name"])}</p>
-    <h1 id="hero-title">{e(PROFILE["tagline"])}</h1>
-    <p class="hero-focus">Enterprise software, ERP and API platforms</p>
+    <h1 id="hero-title"><span>{e(product_role)}</span><span class="hero-engineer">&amp; {e(engineering_role)}</span></h1>
+    <p class="hero-focus">{e(PROFILE["support"])}</p>
     <p class="hero-lede">{e(PROFILE["intake"])}</p>
     <div class="actions">
       <a class="button primary" href="{RESUME}.pdf" download>Download resume</a>
-      <a class="button secondary" href="experience.html#product-contributions">Explore product experience</a>
+      <a class="button secondary" href="experience.html">View experience</a>
     </div>
-    <div class="hero-links"><a href="competencies.html">View competencies</a><a href="{e(PROFILE["linkedin"])}">LinkedIn</a></div>
+    <div class="hero-links"><a href="work/index.html">Explore projects</a><a href="{e(PROFILE["github"])}">GitHub</a><a href="{e(PROFILE["linkedin"])}">LinkedIn</a></div>
   </div>
   <figure class="portrait"><img src="{e(PROFILE["photo"])}" width="1200" height="1200" alt="Portrait of {e(PROFILE["name"])}" fetchpriority="high"><figcaption>{e(PROFILE["location"])}</figcaption></figure>
 </section>
 <dl class="shell facts" aria-label="Professional background">{proof}</dl>
 <section class="shell section dimensions-section" aria-labelledby="dimensions-title">
-  <div class="section-head"><h2 id="dimensions-title">Product capability map</h2><a href="competencies.html">20 domains, with evidence</a></div>
-  {pillar_grid('competencies.html#')}
+  <div class="section-head"><h2 id="dimensions-title">Product, business and engineering</h2><a href="competencies.html">All 20 competency domains</a></div>
+  <div class="professional-dimensions">{dimensions}</div>
 </section>
 <section class="shell section" id="projects" aria-labelledby="work-title">
   <div class="section-head"><h2 id="work-title">Selected work</h2><a href="work/index.html">All work</a></div>
@@ -123,12 +124,12 @@ def home():
   <ul>{''.join(f'<li><a href="{e(lab["route"])}">{e(lab["title"])}</a></li>' for lab in DATA["labs"])}</ul>
 </section>
 <section class="shell section" id="skills" aria-labelledby="skills-title">
-  <div class="section-head"><h2 id="skills-title">Engineering foundation for product decisions</h2></div>
+  <div class="section-head"><h2 id="skills-title">Hands-on software engineering</h2><a href="engineering.html">Engineering expertise</a></div>
   <div class="engineering-grid">{foundation}</div>
 </section>
 <section class="shell section academics" id="education" aria-label="Education and research">{education()}</section>
 <section class="shell section contact" id="resume" aria-labelledby="contact-title">
-  <div id="contact"><h2 id="contact-title">Contact</h2><p>Open to technical product roles in enterprise software and API-driven platforms.</p><a href="mailto:{e(PROFILE["email"])}">{e(PROFILE["email"])}</a></div>
+  <div id="contact"><h2 id="contact-title">Contact</h2><p>{e(PROFILE["availability"])}</p><a href="mailto:{e(PROFILE["email"])}">{e(PROFILE["email"])}</a></div>
   {links(route)}
 </section>''')
 
@@ -173,8 +174,9 @@ def experience():
     entries = []
     for role in DATA["experience"]:
         details = "".join(f'<div><h3>{e(k)}</h3><p>{e(v)}</p></div>' for k,v in role["details"])
-        project_link = ('<p><a href="hiro-operations-management-platform.html">Hiro case study</a> · '
-                        '<a href="work/offline-survey.html">Offline Survey case study</a></p>') if role.get("case") else ""
+        project_link = ('<div class="actions"><a href="hiro-operations-management-platform.html">Hiro operations</a>'
+                        '<a href="work/offline-survey.html">Offline Survey</a><a href="work/geospatial.html">Geospatial data</a>'
+                        '<a href="work/connected-systems.html">Connected systems</a></div>') if role.get("case") else ""
         details_markup = f'<div class="skills-grid">{details}</div>' if details else ""
         if role["id"] == "top-tec":
             project_link = f'<nav class="actions related-competencies" aria-label="ERP competencies">{competency_links(("requirements", "business"), route)}</nav>'
@@ -184,16 +186,19 @@ def experience():
     return site_page(route, f'Experience | {PROFILE["name"]}', "Professional experience at Top Tec, Hiromap, and Ghalamchi.", f'''
 <div class="shell interior">{crumb(route, "Experience")}
 {intro("Professional experience", "From software for field and operations teams to ERP workflows that connect engineering and commercial work.")}
-{functional_experience()}{''.join(entries)}{links(route)}</div>''')
+{functional_experience()}{''.join(entries)}
+<div class="actions"><a href="lab/index.html">Product Workbench</a><a href="engineering.html">Engineering expertise</a></div>
+{links(route)}</div>''')
 
 
 def about():
     route = "about.html"
     story = "".join(f'<section class="section"><h2>{e(title)}</h2><p>{e(copy)}</p></section>' for title, copy in DATA["about"])
-    return site_page(route, f'About | {PROFILE["name"]}', "Alireza Nobakht’s career direction, education and research.", f'''
-<div class="shell interior">{crumb(route,"About")}{intro("About Alireza Nobakht", "I define workflow and API behavior across enterprise operations and connected products, with engineering experience in .NET and Java.")}
+    return site_page(route, f'About | {PROFILE["name"]}', f'{PROFILE["role"]} working across enterprise platforms, .NET and Java.', f'''
+<div class="shell interior">{crumb(route,"About")}{intro(PROFILE["role"], "I’m Alireza Nobakht. I work across product strategy, requirements and hands-on software development in .NET and Java.")}
 <div class="story readable">{story}</div>
 <section class="section academics" id="research" aria-label="Education and research">{education()}</section>
+<p class="readable">{e(PROFILE["availability"])}</p>
 {links(route)}</div>''')
 
 

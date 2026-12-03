@@ -1,0 +1,52 @@
+name: Validate and publish portfolio
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check generated site and canonical resume
+        run: |
+          python -m pip install pypdf==6.21.4
+          python -B _tools/build_site.py --check
+          python -B _tools/check_site.py
+          python -B _tools/build_resume.py --check
+      - name: Stage public files
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python -B _tools/package_pages.py "$RUNNER_TEMP/portfolio-pages"
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: ${{ runner.temp }}/portfolio-pages
+
+  deploy:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

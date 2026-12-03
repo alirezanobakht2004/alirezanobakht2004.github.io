@@ -34,7 +34,8 @@ def schema_for(route, title, description):
         "url": BASE,
         "image": urljoin(BASE, PROFILE["photo"]),
         "sameAs": [PROFILE["linkedin"], PROFILE["github"]],
-        "knowsAbout": ["Technical Product Management", "Enterprise Resource Planning", "Product Discovery", "C#/.NET", "Java", "Spring Boot", "REST APIs"],
+        "description": PROFILE["role"],
+        "knowsAbout": ["Technical Product Management", "Software Engineering", "Enterprise Resource Planning", "Product Discovery", "C#/.NET", "Java", "Spring Boot", "REST APIs", "Software Architecture"],
         "worksFor": {"@type": "Organization", "name": DATA["experience"][0]["short"]},
         "jobTitle": DATA["experience"][0]["title"],
     }
@@ -78,7 +79,7 @@ def head(route, title, description, css):
   <meta property="og:image" content="{social}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Manager">
+  <meta property="og:image:alt" content="{e(PROFILE["name"] + ', ' + PROFILE["role"])}">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{graph}</script>
 </head>'''
@@ -97,6 +98,7 @@ def header(route):
     paths = [
         ("Work", "work/index.html", route.startswith("work/") or route.startswith("hiro-")),
         ("Competencies", "competencies.html", route == "competencies.html"),
+        ("Engineering", "engineering.html", route == "engineering.html"),
         ("Experience", "experience.html", route == "experience.html"),
         ("Workbench", "lab/index.html", route.startswith("lab/")),
         ("About", "about.html", route == "about.html"),

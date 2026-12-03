@@ -140,7 +140,21 @@
             "Keep prior history and start a new review cycle"
           ]
         ]
-      }
+      },
+      "flow": [
+        [
+          "Start · Submit draft",
+          "Project engineer submits a change with a contract reference"
+        ],
+        [
+          "Gateway · Reference valid?",
+          "If no, preserve the draft and explain what to correct"
+        ],
+        [
+          "Review · Decide or return",
+          "If yes, route to a scoped reviewer; return loops back to the draft"
+        ]
+      ]
     },
     {
       "id": "roadmap",
@@ -193,6 +207,34 @@
           ]
         ]
       }
+    },
+    {
+      "id": "sprint",
+      "title": "Product backlog and Scrum planning",
+      "copy": "The sprint goal is to get a valid change request into a traceable review queue. Plan R1 and R2 as a vertical path, then demonstrate R3 audit events using that path. Refine the backlog when UAT reveals a missing rule. A Kanban option would cap simultaneous reviews of work so blocked items surface before new scope begins.",
+      "caption": "Proposed sprint backlog for a fictional approval flow.",
+      "headers": [
+        "Backlog item",
+        "Acceptance check",
+        "Dependency or decision"
+      ],
+      "rows": [
+        [
+          "As a submitter, I can save a draft",
+          "Missing references leave the draft intact and show the next action",
+          "Confirm contract lookup rules"
+        ],
+        [
+          "As a reviewer, I can act on an assigned request",
+          "Stale writes and out-of-scope reviewers cannot change state",
+          "Align role mapping and state transitions"
+        ],
+        [
+          "As an auditor, I can reconstruct a decision",
+          "An accepted transition records state, actor and timestamp",
+          "Confirm the audit boundary before enabling intake"
+        ]
+      ]
     },
     {
       "id": "delivery",
@@ -286,7 +328,7 @@
     {
       "id": "measurement",
       "title": "KPI tree and baseline",
-      "copy": "Use median and p90 time from submission to terminal decision as the lagging signals. Decompose time into assignment, review and rework. Before rollout, measure the same request type during a comparable period. Compare pilot and baseline cohorts using the same definitions and disclose volume or complexity differences. Do not use missing events as evidence of improvement.",
+      "copy": "Use median and p90 time from submission to terminal decision as the lagging signals. Decompose time into assignment, review and rework. Before rollout, measure the same request type during a comparable period. Compare pilot and baseline cohorts using the same definitions and disclose volume or complexity differences. Do not use missing events as evidence of improvement. The pilot OKR is faster traceable decisions. Select a numeric key result only after a reliable baseline. If parallel cohorts are feasible, compare eligible requests under the incumbent and pilot paths using the same definitions and audit stop criteria.",
       "headers": [
         "Signal",
         "Definition",
@@ -489,7 +531,7 @@
       "route": "work/geospatial.html",
       "title": "Geospatial Data Platform",
       "classification": "Selected engineering work",
-      "stack": "Java · Spring Boot · PostgreSQL/PostGIS",
+      "stack": "Java · Spring Boot · Hibernate · PostgreSQL/PostGIS",
       "lede": "Make location and survey data queryable and usable on a map.",
       "sections": [
         [
@@ -498,7 +540,7 @@
         ],
         [
           "My contribution",
-          "Built Spring Boot and PostGIS services for survey-data upload, querying and map visualization."
+          "Built Spring Boot REST services for survey ingestion, spatial queries and map visualization. Hibernate handles persistence and PostGIS handles geographic operations. Integrated interactive map layers so surveyors could inspect observations in context."
         ],
         [
           "Technical decision",
@@ -533,7 +575,7 @@
       "route": "work/ledgerflow.html",
       "title": "LedgerFlow CQRS Backend",
       "classification": "Public independent engineering project",
-      "stack": "C#/.NET · CQRS · RabbitMQ",
+      "stack": "C#/.NET · CQRS · RabbitMQ · SQL Server · MongoDB · Docker",
       "lede": "Separate order and wallet writes from the read models used by consumers.",
       "url": "https://github.com/alirezanobakht2004/ledgerflow-cqrs-backend",
       "sections": [
@@ -543,7 +585,7 @@
         ],
         [
           "My contribution",
-          "Built the public reference project with separate command and query models and RabbitMQ integration events."
+          "Built the public Dockerized .NET reference project. SQL Server stores transactional writes, RabbitMQ carries integration events and a background projection worker updates MongoDB read models."
         ],
         [
           "Architecture trade-off",
@@ -624,7 +666,7 @@
       "route": "work/connected-systems.html",
       "title": "Connected System Transfers and Diagnostics",
       "classification": "Selected engineering work",
-      "stack": "Android · Desktop · Firmware · STM32",
+      "stack": "C++/Qt · C# · Android · STM32",
       "lede": "Make interrupted device transfers understandable and recoverable.",
       "sections": [
         [
@@ -633,7 +675,7 @@
         ],
         [
           "My contribution",
-          "Implemented progress, retry and resume behavior across Android, desktop tools and firmware for connected-device transfers."
+          "Built C++/Qt and C# serial diagnostics for streaming and recording GPS/IMU data. Implemented transfer progress, retry and resume across Android, desktop and firmware tools."
         ],
         [
           "Product and engineering trade-off",

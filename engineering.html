@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Expertise | Alireza Nobakht</title>
+  <meta name="description" content="Hands-on .NET, Java and backend engineering across ERP, operations, field software and connected systems.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf8f1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a28">
+  <link rel="canonical" href="https://alirezanobakht2004.github.io/engineering.html">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Engineering Expertise | Alireza Nobakht">
+  <meta property="og:description" content="Hands-on .NET, Java and backend engineering across ERP, operations, field software and connected systems.">
+  <meta property="og:url" content="https://alirezanobakht2004.github.io/engineering.html">
+  <meta property="og:image" content="https://alirezanobakht2004.github.io/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Manager | Software Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alirezanobakht2004.github.io/#person","name":"Alireza Nobakht","url":"https://alirezanobakht2004.github.io/","image":"https://alirezanobakht2004.github.io/assets/images/full_profile.webp","sameAs":["https://www.linkedin.com/in/alireza-nobakht-work","https://github.com/alirezanobakht2004"],"description":"Technical Product Manager | Software Engineer","knowsAbout":["Technical Product Management","Software Engineering","Enterprise Resource Planning","Product Discovery","C#/.NET","Java","Spring Boot","REST APIs","Software Architecture"],"worksFor":{"@type":"Organization","name":"Top Tec · MVM Group"},"jobTitle":"Backend Developer & Software Engineer"},{"@type":"CreativeWork","@id":"https://alirezanobakht2004.github.io/engineering.html#page","name":"Engineering Expertise | Alireza Nobakht","description":"Hands-on .NET, Java and backend engineering across ERP, operations, field software and connected systems.","url":"https://alirezanobakht2004.github.io/engineering.html","author":{"@id":"https://alirezanobakht2004.github.io/#person"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="index.html">Alireza Nobakht</a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="work/index.html">Work</a><a href="competencies.html">Competencies</a><a href="engineering.html" aria-current="page">Engineering</a><a href="experience.html">Experience</a><a href="lab/index.html">Workbench</a><a href="about.html">About</a></nav>
+    <a class="header-resume" href="assets/resumes/alireza-nobakht-technical-product-resume.html">Resume</a>
+  </div>
+</header>
+<main id="main">
+
+<div class="shell interior"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-current="page">Engineering</span></nav>
+<header class="interior-header"><h1>Engineering expertise</h1><p class="hero-lede">I build .NET and Java systems for enterprise and field workflows. I start by defining what a system should do, who can act, and how a user recovers when it fails.</p></header>
+<div class="engineering-grid expertise-stacks"><section id="dotnet"><h2>.NET and C#</h2><p>I build ASP.NET Core Web APIs for enterprise workflows. At Top Tec I use Entity Framework Core and SQL Server for ERP application changes. In Hiro I used Dapper and MediatR to shape SQL-backed operations, with role and device ownership checks at the backend.</p><a href="experience.html#top-tec">EPC ERP at Top Tec</a><a href="hiro-operations-management-platform.html">Hiro operations</a><a href="work/tender-management.html">Tender API and tests</a></section><section id="java"><h2>Java and Spring Boot</h2><p>I build Spring Boot REST services and Java/Android software. In geospatial work, I used Hibernate and PostgreSQL/PostGIS for survey-data ingestion and spatial queries. Offline Survey uses local GPS capture, validation and later synchronization when connectivity returns.</p><a href="work/geospatial.html">Geospatial data services</a><a href="work/offline-survey.html">Offline Survey</a></section></div>
+<section class="section" aria-labelledby="practices-title">
+  <div class="section-head"><h2 id="practices-title">System design and delivery</h2></div>
+  <figure class="artifact flow-art"><ol class="flow"><li><strong>Contract</strong><span>Define roles, validation and failure states</span></li><li><strong>Implementation</strong><span>Use the right data, service and integration boundaries</span></li><li><strong>Quality</strong><span>Test the observable workflow and account for recovery</span></li></ol><figcaption>Engineering decisions from product behavior to verification.</figcaption></figure>
+  <div class="practice-list"><article><h3>Architecture and integration</h3><p>I model business actions and state before defining API boundaries. Hiro uses separate command and query handlers. Tender makes lifecycle rules, permissions and errors visible through a REST/OpenAPI contract.</p><a href="work/tender-management.html#architecture">Tender architecture</a></article><article><h3>Relational and spatial data</h3><p>I use SQL Server for enterprise records and PostgreSQL/PostGIS for spatial queries. For geospatial workflows, database-side spatial semantics give clients a consistent query result.</p><a href="work/geospatial.html">Geospatial data platform</a></article><article><h3>Distributed workflows and messaging</h3><p>LedgerFlow separates SQL Server transactions from MongoDB read projections. RabbitMQ delivers integration events to a projection worker. A consumer still needs to understand eventual consistency and stale reads.</p><a href="work/ledgerflow.html">LedgerFlow reference implementation</a></article><article><h3>Reliability and performance</h3><p>I implemented local capture and retry or resume for unstable connections. In the Reservations project, Redis caching and query changes reduce repeated work on the read path.</p><a href="work/multi-modal-reservations.html#architecture">Reservations trade-offs</a></article><article><h3>Testing and authorization</h3><p>Tender pairs lifecycle and access rules with xUnit tests and OpenAPI. In Hiro, access depends on both the permitted role and device ownership.</p><a href="work/tender-management.html#artifacts">Tender behavior and API checks</a></article><article><h3>Cloud and delivery</h3><p>I use Docker in independent development and work with Git and CI/CD practices. For a cloud-dependent feature I specify release gates, fallback and rollback around the dependency. The Workbench shows this as a proposed rollout.</p><a href="lab/erp-approval.html#delivery">Conceptual rollout and recovery</a></article><article><h3>Embedded software and AI</h3><p>I built C++/Qt and C# diagnostics and worked with STM32-connected tools. My TinyML graduation project compares local and cloud inference under connectivity and device constraints.</p><a href="work/tinyml.html">TinyML research and source</a></article></div>
+</section>
+<section class="section" id="technical-projects" aria-labelledby="technical-projects-title">
+  <div class="section-head"><h2 id="technical-projects-title">Technical projects and source</h2></div>
+  <div class="actions"><a class="button primary" href="work/index.html">Browse technical projects</a>
+  <a class="button secondary" href="https://github.com/alirezanobakht2004">View GitHub profile</a>
+  <a href="experience.html">Professional experience</a></div>
+</section>
+<div class="actions">
+      <a class="button primary" href="assets/resumes/alireza-nobakht-technical-product-resume.pdf" download>Download resume</a>
+      <a class="button secondary" href="assets/resumes/alireza-nobakht-technical-product-resume.html">View resume</a>
+    </div><p class="evidence-contact"><a href="index.html#contact">Contact Alireza</a></p>
+</div>
+</main>
+<footer class="shell footer">
+  <span>Alireza Nobakht</span>
+  <a href="index.html#contact">Contact</a>
+</footer>
+</body>
+</html>
