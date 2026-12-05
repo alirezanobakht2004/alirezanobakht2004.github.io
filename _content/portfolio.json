@@ -2,7 +2,7 @@
   "profile": {
     "name": "Alireza Nobakht",
     "role": "Technical Product Manager & Backend Engineer",
-    "intake": "I turn workflow rules into testable product requirements and build the APIs and integrations behind them. That hands-on experience guides how I scope releases and verify what ships.",
+    "intake": "I design ERP and operational products across management tools and user-facing workflows. I turn business rules into testable requirements and build the APIs and integrations that put them into practice.",
     "summary": "Backend engineer with 3+ years of software engineering experience, focused on Technical Product Management. I use requirements engineering to turn user needs and business rules into testable scope, work in Jira and Scrum, and build backend services that integrate with user-facing interfaces.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
@@ -15,6 +15,32 @@
     "support": "Product requirements, delivery and hands-on engineering",
     "availability": "Seeking Technical Product Manager roles. Also open to backend engineering."
   },
+  "practiceStories": [
+    {
+      "id": "product-design",
+      "title": "Designing management and user workflows together",
+      "context": "On a company ERP, managers needed visibility into devices, inventory, manufacturing and repairs. People using the operational and Android workflows needed to know what they could see and what they could do.",
+      "practice": "I helped define those workflows, put role and ownership rules in the API, and surfaced work that needed attention in the management dashboard. It taught me to design the rule, the action and the feedback together.",
+      "route": "hiro-operations-management-platform.html",
+      "label": "Read the ERP design case"
+    },
+    {
+      "id": "agile-delivery",
+      "title": "Turning a workflow change into sprint work",
+      "context": "In ERP development, a change to an engineering or commercial workflow can affect several process steps. I trace which decisions, rules and stored records have to change.",
+      "practice": "I use that detail in Jira and Scrum to clarify backlog items and make the result easier to validate. That practice taught me to look for a complete user action the team can deliver and check within a sprint.",
+      "route": "approach.html#jira",
+      "label": "See the delivery approach"
+    },
+    {
+      "id": "product-scope",
+      "title": "Choosing what belongs in the first release",
+      "context": "In an independent approval-flow exercise, I scoped a required-field check first. It could address avoidable returns, while escalation depended on review ownership being clear.",
+      "practice": "I mapped the first release to Jira stories, acceptance criteria and readiness checks, then defined how to measure approval time and returned requests. The exercise helped me tie the next roadmap decision to evidence the pilot could collect.",
+      "route": "lab/erp-approval.html#roadmap",
+      "label": "See the proposal and roadmap"
+    }
+  ],
   "about": [
     [
       "From a product problem to a release",
@@ -61,16 +87,16 @@
       "caseLabel": "Hiro",
       "start": "Sep 2023",
       "end": "Aug 2026",
-      "web": "I designed role-aware APIs for operations teams, connected their signals to a Next.js admin dashboard and built Spring Boot services powering interactive React map views. I also built Java/Android capture and recovery for unreliable connections.",
+      "web": "I contributed to the design of the company ERP, management tools and user-facing workflows. My work spanned operational rules and access, the Next.js management dashboard, and Java services and Android tools for field teams.",
       "resume": [
-        "Defined ASP.NET Core contracts for Hiro’s inventory, device, manufacturing and repair workflows. Implemented role and device-ownership checks and surfaced action items and health signals in the Next.js dashboard.",
+        "Contributed to ERP, management and user-facing design for Hiro’s inventory, devices, manufacturing and repairs. Defined role-aware ASP.NET Core contracts and integrated operational signals into the Next.js dashboard.",
         "Built Java/Spring Boot REST services with Hibernate and PostgreSQL/PostGIS and integrated them with interactive React map views, so users could inspect records by location.",
         "Built Java/Android capture with local validation and sync, and implemented progress, retry and resume for cross-platform device transfers."
       ],
       "details": [
         [
-          "Workflow rules and API contracts",
-          "Designed REST APIs and SQL Server data access for device, manufacturing, inventory and repair workflows. Enforced role-based access and device ownership checks at the API boundary."
+          "ERP and operational product design",
+          "Helped shape the ERP and its management and user workflows for devices, manufacturing, inventory and repair. Defined which roles could act and translated the rules into REST contracts and SQL Server data access."
         ],
         [
           "React and Next.js integration",
@@ -188,17 +214,17 @@
     {
       "id": "hiro",
       "route": "hiro-operations-management-platform.html",
-      "title": "Hiro Operations Management Platform",
+      "title": "ERP, Management & User Workflows",
       "category": "Enterprise operations · Hiromap",
       "type": "Professional work",
-      "role": "Software developer, backend and admin integration",
+      "role": "Software developer contributing to product design, backend and interface integration",
       "stack": "C#/.NET · ASP.NET Core · SQL Server · React/Next.js integration",
-      "lede": "One operations platform for devices, manufacturing, inventory, and repairs.",
+      "lede": "Designing a company ERP and connecting how managers oversee operations with how users carry out the work.",
       "proof": "Operations staff could see action items and service health. API actions were checked against role and device ownership.",
-      "problem": "Operations teams needed one place to manage devices, stock, manufacturing records, and repairs. Each area had its own states and access rules, but users needed a coherent way to work across them.",
+      "problem": "The company needed an ERP that reflected how it managed devices, inventory, manufacturing and repairs. Managers needed a view of work in each area. Operational users needed actions and feedback that matched their role, including in Android flows that used some of the same backend domains.",
       "constraints": "The platform needed to respect role-based permissions and device ownership while surfacing operational information through an admin dashboard. Customer-facing Android flows also depended on some of the same backend domains.",
-      "contribution": "I designed and implemented backend contracts, SQL Server data access, authorization rules, and the integration points used by the admin dashboard. I worked on device, manufacturing, store, inventory, and repair workflows.",
-      "decision": "Enforce role and device ownership in the API, where every caller is checked. Use the Next.js dashboard to surface actionable information for operations staff.",
+      "contribution": "I contributed to the ERP and the design of both management and user-facing workflows across devices, manufacturing, stores, inventory and repairs. I defined backend contracts and access rules, implemented SQL Server data access, and connected the Next.js management dashboard to the operational data it needed.",
+      "decision": "Give managers visibility into pending work and service health. Give users actions that fit their role and device ownership. Enforce the shared workflow rules in the API across management and user-facing clients.",
       "solution": "ASP.NET Core and SQL Server support domain workflows and admin APIs. Dapper-backed data access and MediatR command/query handlers structure the application path. Next.js dashboard integration surfaces action items, trends and service health. Backend authorization controls which actions each role can take.",
       "outcome": "The admin dashboard gave operations teams one view of the work that needed attention and the state of each domain.",
       "resume": "Designed backend contracts, role-based permissions, and dashboard integration for an enterprise operations platform.",
@@ -212,11 +238,11 @@
           "API contracts, permissions, and data validation"
         ],
         [
-          "Admin dashboard",
-          "Action items, trends and service health in Next.js"
+          "Management and user interfaces",
+          "Work to review in the dashboard and role-appropriate actions in user flows"
         ]
       ],
-      "users": "Operations staff tracking devices, stock and repairs, with role-specific access.",
+      "users": "Managers and operations staff overseeing devices, inventory and repairs, and users acting in role-specific workflows.",
       "alternative": "An admin UI can hide an action, but a direct API request still needs an authorization decision.",
       "artifact": [
         [
@@ -427,7 +453,7 @@
     },
     {
       "id": "geo",
-      "title": "Geospatial Data Platform",
+      "title": "Field Operations & Geospatial Data Platform",
       "category": "Data platform · Java",
       "type": "Engineering evidence",
       "lede": "Built Spring Boot and PostGIS services for uploading, querying, and visualizing survey data.",

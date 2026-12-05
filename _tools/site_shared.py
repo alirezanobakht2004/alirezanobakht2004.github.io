@@ -70,7 +70,7 @@ def head(route, title, description, css):
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151e1b">
   <link rel="canonical" href="{e(url)}">
-  <link rel="icon" href="{prefix(route)}assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{prefix(route)}assets/icons/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix(route)}css/{css}">
   <meta property="og:type" content="{'profile' if route in ('', 'about.html') else 'website'}">
   <meta property="og:title" content="{title}">

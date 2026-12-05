@@ -510,19 +510,19 @@
     {
       "id": "geo",
       "route": "work/geospatial.html",
-      "title": "Geospatial Data Platform",
+      "title": "Field Operations & Geospatial Data Platform",
       "classification": "Professional work",
       "stack": "Java · Spring Boot · PostgreSQL/PostGIS · React integration",
-      "lede": "Make location records searchable by geography and usable in an interactive React map.",
+      "lede": "A field operations workflow that takes survey records from intake through spatial queries to inspection in a map interface.",
       "interface": "I connected Spring Boot responses to interactive React map layers. A surveyor could query records by location and inspect them in map context. Hibernate persisted the records and PostGIS handled geographic matching, so the same spatial query ran consistently at the data boundary.",
       "sections": [
         [
           "User problem",
-          "Survey data is more useful when a consumer can upload it, query it by geographic context and inspect it on a map."
+          "Field teams needed to submit observations, find the relevant records by location and inspect them in geographic context. Together, those steps formed a workflow from data collection to review."
         ],
         [
           "My contribution",
-          "I built Spring Boot REST services for ingestion and spatial queries and integrated the results with the React map views used to inspect observations."
+          "I worked on the flow from survey intake to spatial review, building Spring Boot services for ingestion and queries and integrating the results with the React map views used to inspect observations."
         ],
         [
           "Technical decision",

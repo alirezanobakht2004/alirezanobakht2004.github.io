@@ -24,9 +24,9 @@ def operating_model():
   <ol class="operating-model">{phases}</ol>
   <p class="model-return">Release and Sprint Review feedback can change the backlog, roadmap or Product Goal.</p>
   <div class="story">
-    <section id="jira"><h3>Jira &amp; Agile Product Operations</h3>
-      <p>I use Jira and Scrum to connect work in delivery to the requirements and acceptance behavior it supports. I review the story alongside its business rules, design reference and API contract so the team can see what changes and how to verify it.</p>
-      <p>In the proposed ERP Sprint 1, DEMO-06 makes reference validation testable. It depends on draft recovery and read-only lookup. The Sprint Goal ends at submission. Assignment, review and the pilot release gates follow in later work.</p>
+    <section id="jira"><h3>How I use Jira and Scrum to shape a sprint</h3>
+      <p>When a workflow change reached development, I learned to trace it through the user action, the governing rule and the records it touched. For a change to a contract workflow, for example, it is useful to ask which state should allow an edit and what the record should preserve afterward. I use Jira and Scrum to clarify that behavior during refinement so the implementation and the acceptance check describe the same change.</p>
+      <p>I applied that way of working to an independent ERP exercise. DEMO-06 defines reference validation and depends on draft recovery and read-only lookup. I scoped the proposed Sprint Goal around a complete submission, leaving reviewer assignment and release readiness for later. It is an example of how I use dependencies and observable user behavior to shape sprint scope.</p>
       <p><a href="lab/erp-approval.html#backlog">Inspect the Jira backlog and field mapping</a> · <a href="lab/design-handoff.html">Follow the Figma–Jira–API handoff</a> · <a href="https://scrumguides.org/scrum-guide.html">Official Scrum Guide</a></p></section>
   </div>
 </section>'''

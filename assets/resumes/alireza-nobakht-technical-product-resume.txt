@@ -16,8 +16,8 @@ Contribute to commercial workflows governed by contractual, legal and financial 
 application and persistence changes with Entity Framework Core and SQL Server.
 Hiromap (Hirongar Pars Company) Sep 2023 - Aug 2026
 Software Developer & Embedded Systems Engineer
-Defined ASP.NET Core contracts for Hiro’s inventory, device, manufacturing and repair workflows.
-Implemented role and device-ownership checks and surfaced action items and health signals in the
+Contributed to ERP, management and user-facing design for Hiro’s inventory, devices, manufacturing
+and repairs. Defined role-aware ASP.NET Core contracts and integrated operational signals into the
 Next.js dashboard.
 Built Java/Spring Boot REST services with Hibernate and PostgreSQL/PostGIS and integrated them
 with interactive React map views, so users could inspect records by location.
@@ -47,7 +47,7 @@ Selected Product & Engineering Projects
 Tender & Vendor Management
 Modeled tender and bid transitions and user permissions in ASP.NET Core, documented the API in
 OpenAPI and verified behavior with xUnit tests.
-Geospatial Data Platform
+Field Operations & Geospatial Data Platform
 Built Java/Spring Boot services for data ingestion, spatial queries and map layers using Hibernate and
 PostgreSQL/PostGIS.
 LedgerFlow CQRS Backend

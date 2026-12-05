@@ -151,7 +151,9 @@ def main():
     homepage = pages[ROOT / "index.html"]
     assert {"experience", "skills", "projects", "product-decisions", "operations", "product-analytics", "product", "education", "resume", "contact"} <= set(homepage.ids)
     assert {f'engineering.html#{stack["id"]}' for stack in DATA["engineeringStacks"]} <= set(homepage.links)
-    assert "hiro-operations-management-platform.html" in homepage.links
+    assert DATA["profile"]["photo"] in homepage.images
+    for story in DATA["practiceStories"]:
+        assert story["id"] in homepage.ids and story["route"] in homepage.links
     work = pages[ROOT / "work/index.html"]
     assert {"decisions", *(f'evidence-{item["id"]}' for item in DATA["selectedDecisions"])} <= set(work.ids)
     downloads = set()

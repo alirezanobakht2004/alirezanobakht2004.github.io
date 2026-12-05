@@ -73,59 +73,61 @@ def education():
 def home():
     from product import PRODUCT
 
-    role = DATA["experience"][0]
-    hiro = next(project for project in CASES if project["id"] == "hiro")
-    geo = next(project for project in PRODUCT["engineering"] if project["id"] == "geo")
-    product_role, _, engineering_role = PROFILE["role"].partition(" & ")
+    erp = next(project for project in CASES if project["id"] == "hiro")
+    field = next(project for project in PRODUCT["engineering"] if project["id"] == "geo")
     stack_links = "".join(
         f'<a href="engineering.html#{e(stack["id"])}">{e(stack["label"])}</a>'
         for stack in DATA["engineeringStacks"]
     )
-    hiro_flow = flow(hiro["diagram"], "Conceptual view of the workflow.")
+    stories = "".join(f'''<article class="practice-story" id="{e(story["id"])}">
+  <h3>{e(story["title"])}</h3>
+  <div><p>{e(story["context"])}</p><p>{e(story["practice"])}</p>
+    <a class="plain-link" href="{e(story["route"])}">{e(story["label"])} <span aria-hidden="true">→</span></a></div>
+</article>''' for story in DATA["practiceStories"])
     return site_page("", f'{PROFILE["name"]} | {PROFILE["role"]}', PROFILE["intake"], f'''
 <section class="shell hero" id="home" aria-labelledby="hero-title">
   <div class="hero-intro">
-    <p class="eyebrow">{e(PROFILE["name"])}</p>
-    <h1 id="hero-title">{e(product_role)} <span>&amp; {e(engineering_role)}</span></h1>
+    <h1 id="hero-title">{e(PROFILE["name"])}</h1>
+    <p class="hero-role">{e(PROFILE["role"])}</p>
     <p class="hero-lede">{e(PROFILE["intake"])}</p>
-    <nav class="stack-links" id="skills" aria-label="Engineering stacks">{stack_links}</nav>
+    <nav class="stack-links" aria-label="Engineering stacks">{stack_links}</nav>
     <div class="actions">
-      <a class="button primary" href="#product-decisions">View selected work</a>
+      <a class="button primary" href="#skills">Read how I work</a>
       <a class="button secondary" href="{RESUME}.pdf" download>Download resume</a>
     </div>
     <p class="hero-availability">{e(PROFILE["availability"])}</p>
   </div>
-  <article class="hero-case" aria-labelledby="hero-case-title">
-    <p class="eyebrow">Hiromap <span>{e(hiro["type"])}</span></p>
-    <h2 id="hero-case-title">Make access rules part of the product</h2>
-    <p>{e(hiro["decision"])}</p>
-    {hiro_flow}
-    <a class="plain-link" href="{e(hiro["route"])}">Read the Hiro case study <span aria-hidden="true">→</span></a>
-  </article>
+  <figure class="hero-portrait">
+    <img src="{e(PROFILE["photo"])}" width="1200" height="1200" fetchpriority="high" alt="Portrait of {e(PROFILE["name"])}">
+  </figure>
+</section>
+<section class="shell section home-practice" id="skills" aria-labelledby="practice-title">
+  <div class="section-head"><h2 id="practice-title">How I work</h2><a class="plain-link" href="competencies.html">Skills and evidence <span aria-hidden="true">→</span></a></div>
+  {stories}
 </section>
 <section class="shell section home-work" id="product-decisions" aria-labelledby="projects">
-  <div class="section-head"><h2 id="projects">Selected work</h2><a href="work/index.html#decisions">All case studies</a></div>
+  <div class="section-head"><h2 id="projects">Selected work</h2><a class="plain-link" href="work/index.html#decisions">All case studies <span aria-hidden="true">→</span></a></div>
   <div class="evidence-grid">
-    <article class="evidence-item" id="experience">
-      <p class="eyebrow">Current role · {e(role["short"])}</p>
-      <h3><a href="experience.html#{e(role["id"])}">Turn engineering rules into software behavior</a></h3>
-      <p>{e(role["web"])}</p><p class="project-detail">{e(role["title"])} · C#/.NET · EF Core · SQL Server</p>
+    <article class="evidence-item">
+      <h3><a href="{e(erp["route"])}">{e(erp["title"])}</a></h3>
+      <p>{e(erp["lede"])} My contribution covered product workflows, API behavior and the management dashboard.</p>
+      <p class="project-detail">{e(erp["stack"])}</p>
     </article>
     <article class="evidence-item">
-      <p class="eyebrow">{e(geo["classification"])} · Hiromap</p>
-      <h3><a href="{e(geo["route"])}">Make location data usable in a React map</a></h3>
-      <p>I built Spring Boot services for spatial queries and integrated the results with interactive React map layers so users could inspect records by location.</p>
-      <p class="project-detail">{e(geo["stack"])}</p>
+      <h3><a href="{e(field["route"])}">{e(field["title"])}</a></h3>
+      <p>{e(field["lede"])} I worked across the data services and the interface people used to review records.</p>
+      <p class="project-detail">{e(field["stack"])}</p>
     </article>
   </div>
+  <a class="plain-link" id="experience" href="experience.html">See professional experience <span aria-hidden="true">→</span></a>
 </section>
 <section class="shell section lab-callout" id="product" aria-labelledby="lab-title">
-  <div><h2 id="lab-title">Product decisions and delivery artifacts</h2>
+  <div><h2 id="lab-title">Product Workbench</h2>
     <p>Independent examples of prioritization, design handoff and delivery planning.</p>
-    <a class="plain-link" href="lab/index.html">Browse Product Workbench</a></div>
-  <ul><li><a href="lab/design-handoff.html"><strong>Design Handoff Hub</strong><span>From Figma to a Jira story, API behavior and a QA scenario</span></a></li>
-      <li id="operations"><a href="lab/erp-approval.html#backlog"><strong>Jira backlog and Scrum delivery</strong><span>Trace requirements, acceptance criteria and dependencies</span></a></li>
-      <li id="product-analytics"><a href="approach.html#product-analytics"><strong>KPIs, OKRs and release decisions</strong><span>Example measures for onboarding, workflows and developer APIs</span></a></li></ul>
+    <a class="plain-link" href="lab/index.html">Browse the workbench <span aria-hidden="true">→</span></a></div>
+  <ul><li><a href="lab/design-handoff.html"><strong>Design Handoff Hub</strong><span>From a Figma state to a Jira story, an API contract and a QA scenario</span></a></li>
+      <li id="operations"><a href="lab/erp-approval.html#backlog"><strong>Approval workflow backlog</strong><span>How a proposed release breaks down into sprint scope and acceptance criteria</span></a></li>
+      <li id="product-analytics"><a href="approach.html#product-analytics"><strong>Measuring whether a release worked</strong><span>Example KPIs for onboarding, workflows and developer APIs</span></a></li></ul>
 </section>
 <section class="shell section contact" id="resume" aria-labelledby="contact-title">
   <div id="contact"><h2 id="contact-title">Contact</h2>
