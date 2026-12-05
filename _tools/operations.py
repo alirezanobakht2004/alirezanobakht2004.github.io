@@ -26,8 +26,8 @@ def operating_model():
   <div class="story">
     <section id="jira"><h3>How I use Jira and Scrum to shape a sprint</h3>
       <p>When a workflow change reached development, I learned to trace it through the user action, the governing rule and the records it touched. For a change to a contract workflow, for example, it is useful to ask which state should allow an edit and what the record should preserve afterward. I use Jira and Scrum to clarify that behavior during refinement so the implementation and the acceptance check describe the same change.</p>
-      <p>I applied that way of working to an independent ERP exercise. DEMO-06 defines reference validation and depends on draft recovery and read-only lookup. I scoped the proposed Sprint Goal around a complete submission, leaving reviewer assignment and release readiness for later. It is an example of how I use dependencies and observable user behavior to shape sprint scope.</p>
-      <p><a href="lab/erp-approval.html#backlog">Inspect the Jira backlog and field mapping</a> · <a href="lab/design-handoff.html">Follow the Figma–Jira–API handoff</a> · <a href="https://scrumguides.org/scrum-guide.html">Official Scrum Guide</a></p></section>
+      <p>In the partner API brief, I used the same approach to scope a release around a partner making their first successful request. The sandbox, status read and documented errors support that goal. In the approval-flow exercise, the proposed sprint instead focuses on submitting a complete request, with draft recovery and reference lookup identified as dependencies.</p>
+      <p><a href="lab/api-product-brief.html">Read the partner API brief</a> · <a href="lab/erp-approval.html#backlog">Inspect the Jira backlog</a> · <a href="lab/design-handoff.html">Follow the Figma–Jira–API handoff</a> · <a href="https://scrumguides.org/scrum-guide.html">Official Scrum Guide</a></p></section>
   </div>
 </section>'''
 

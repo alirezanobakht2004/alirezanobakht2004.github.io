@@ -73,8 +73,16 @@ def education():
 def home():
     from product import PRODUCT
 
-    erp = next(project for project in CASES if project["id"] == "hiro")
-    field = next(project for project in PRODUCT["engineering"] if project["id"] == "geo")
+    projects = {project["id"]: project for project in CASES + PRODUCT["engineering"]}
+    cards = []
+    for item in DATA["homeProjects"]:
+        project = projects[item["id"]]
+        cards.append(f'''<article class="evidence-item">
+      <p class="eyebrow">{e(item["area"])}</p>
+      <h3><a href="{e(project["route"])}">{e(project["title"])}</a></h3>
+      <p>{e(item["summary"])}</p>
+      <p class="project-detail">{e(project["stack"])}</p>
+    </article>''')
     stack_links = "".join(
         f'<a href="engineering.html#{e(stack["id"])}">{e(stack["label"])}</a>'
         for stack in DATA["engineeringStacks"]
@@ -107,18 +115,7 @@ def home():
 </section>
 <section class="shell section home-work" id="product-decisions" aria-labelledby="projects">
   <div class="section-head"><h2 id="projects">Selected work</h2><a class="plain-link" href="work/index.html#decisions">All case studies <span aria-hidden="true">→</span></a></div>
-  <div class="evidence-grid">
-    <article class="evidence-item">
-      <h3><a href="{e(erp["route"])}">{e(erp["title"])}</a></h3>
-      <p>{e(erp["lede"])} My contribution covered product workflows, API behavior and the management dashboard.</p>
-      <p class="project-detail">{e(erp["stack"])}</p>
-    </article>
-    <article class="evidence-item">
-      <h3><a href="{e(field["route"])}">{e(field["title"])}</a></h3>
-      <p>{e(field["lede"])} I worked across the data services and the interface people used to review records.</p>
-      <p class="project-detail">{e(field["stack"])}</p>
-    </article>
-  </div>
+  <div class="evidence-grid">{''.join(cards)}</div>
   <a class="plain-link" id="experience" href="experience.html">See professional experience <span aria-hidden="true">→</span></a>
 </section>
 <section class="shell section lab-callout" id="product" aria-labelledby="lab-title">

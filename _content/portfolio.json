@@ -2,7 +2,7 @@
   "profile": {
     "name": "Alireza Nobakht",
     "role": "Technical Product Manager & Backend Engineer",
-    "intake": "I design ERP and operational products across management tools and user-facing workflows. I turn business rules into testable requirements and build the APIs and integrations that put them into practice.",
+    "intake": "I shape software products from the user workflow to the systems behind it. I turn ambiguous needs into testable requirements, make trade-offs about what to ship, and build the APIs and integrations that support it.",
     "summary": "Backend engineer with 3+ years of software engineering experience, focused on Technical Product Management. I use requirements engineering to turn user needs and business rules into testable scope, work in Jira and Scrum, and build backend services that integrate with user-facing interfaces.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
@@ -27,18 +27,48 @@
     {
       "id": "agile-delivery",
       "title": "Turning a workflow change into sprint work",
-      "context": "In ERP development, a change to an engineering or commercial workflow can affect several process steps. I trace which decisions, rules and stored records have to change.",
-      "practice": "I use that detail in Jira and Scrum to clarify backlog items and make the result easier to validate. That practice taught me to look for a complete user action the team can deliver and check within a sprint.",
+      "context": "When a change crosses a user interface, an API and a data store, I trace the user action through each boundary. That gives me a concrete way to explain what behavior should change and where dependencies can affect delivery.",
+      "practice": "I bring that detail into Jira and Scrum refinement to clarify acceptance criteria and dependencies. Over time I learned to scope a sprint around a complete user action the team can deliver and verify.",
       "route": "approach.html#jira",
       "label": "See the delivery approach"
     },
     {
+      "id": "offline-design",
+      "title": "Keeping a workflow usable without connectivity",
+      "context": "Field users needed to capture and correct observations even when a connection dropped. Server-only validation could leave an error undiscovered until they had already left the site.",
+      "practice": "I built local validation and saved observations on the device for later synchronization. That work taught me to make offline and recovery states part of the user workflow from the start.",
+      "route": "work/offline-survey.html",
+      "label": "Read the offline design case"
+    },
+    {
       "id": "product-scope",
-      "title": "Choosing what belongs in the first release",
-      "context": "In an independent approval-flow exercise, I scoped a required-field check first. It could address avoidable returns, while escalation depended on review ownership being clear.",
-      "practice": "I mapped the first release to Jira stories, acceptance criteria and readiness checks, then defined how to measure approval time and returned requests. The exercise helped me tie the next roadmap decision to evidence the pilot could collect.",
-      "route": "lab/erp-approval.html#roadmap",
-      "label": "See the proposal and roadmap"
+      "title": "Choosing what an API needs in its first release",
+      "context": "In an independent partner API exercise, I scoped a documented order-status endpoint and a sandbox. Polling got partners to a first working integration while keeping delivery and retry behavior simpler.",
+      "practice": "I defined success through the first successful sandbox call and quickstart completion. The exercise helped me make the case for webhooks conditional on evidence that partners needed fresher data or were hitting polling limits.",
+      "route": "lab/api-product-brief.html",
+      "label": "Read the partner API brief"
+    }
+  ],
+  "homeProjects": [
+    {
+      "id": "geo",
+      "area": "Data products · Professional work",
+      "summary": "A field operations workflow from survey intake to spatial queries and map-based review."
+    },
+    {
+      "id": "hiro",
+      "area": "Enterprise products · Professional work",
+      "summary": "A company ERP connecting management visibility with role-aware operational and user workflows."
+    },
+    {
+      "id": "ledger",
+      "area": "Backend architecture · Independent project",
+      "summary": "An event-driven .NET architecture for orders and wallets, separating transactional rules from read models."
+    },
+    {
+      "id": "tiny",
+      "area": "Connected systems · Graduation project",
+      "summary": "A TinyML testbed for deciding when a device should process a gesture locally or rely on the cloud."
     }
   ],
   "about": [
