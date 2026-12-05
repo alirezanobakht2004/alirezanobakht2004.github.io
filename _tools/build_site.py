@@ -40,7 +40,7 @@ def resume():
   <p class="organization">{e(role["title"])}</p><ul>{''.join(f'<li>{item}</li>' for item in descriptions)}</ul>
 </article>''')
     project_routes = {item["id"]: item["route"] for item in PRODUCT["engineering"]}
-    project_routes.update({item["id"]: item["route"] for item in CASE_STUDIES})
+    project_routes.update({item["id"]: item["route"] for item in CASE_STUDIES + DATA["labs"]})
     project_details = PROJECTS | {item["id"]: item for item in DATA["labs"]}
     projects = []
     for key in DATA["resumeProjects"]:
@@ -53,6 +53,7 @@ def resume():
     stack_skills = [
         ("C# and .NET", "ASP.NET Core, Entity Framework Core, SQL Server, MediatR, Dapper and OpenAPI."),
         ("Java and Spring Boot", "REST, Android, Hibernate and PostgreSQL/PostGIS."),
+        ("React and Next.js", "API integration for an operations dashboard and interactive React map views."),
         ("Systems and delivery", engineering_summary),
     ]
     degrees = "".join(
@@ -69,7 +70,7 @@ def resume():
   <a class="skip-link web-only" href="#home">Skip to resume</a>
   <nav class="site-nav web-only" aria-label="Resume navigation">
     <div class="nav-inner">
-      <a href="../../index.html">Portfolio</a><a href="#experience">Experience</a>
+      <a href="/">Portfolio</a><a href="#experience">Experience</a>
       <a href="#projects">Projects</a><a href="#skills">Skills</a>
       <a href="{Path(RESUME).name}.txt">Plain text</a>
       <a class="download" href="{Path(RESUME).name}.pdf" download>Download PDF</a>
@@ -78,12 +79,15 @@ def resume():
   <main id="home" class="resume">
     <header class="resume-header"><h1>{e(PROFILE["name"])}</h1>
       <p class="role">{e(PROFILE["role"])}</p>
-      <p class="specialization">{e(PROFILE["support"])}</p>
       <ul class="contact" aria-label="Contact and profiles">{contact}</ul>
     </header>
     <section class="profile-summary" aria-labelledby="profile-title"><h2 id="profile-title">Professional Summary</h2><p class="summary">{e(PROFILE["summary"])}</p></section>
+    <p class="stack-summary"><strong>Engineering.</strong> C#/.NET, ASP.NET Core, Java, Spring Boot, React and Next.js.</p>
     <section aria-labelledby="experience"><h2 id="experience">Professional Experience</h2>{''.join(roles[:2])}</section>
-    <section class="skills primary-skills" aria-labelledby="competencies"><h2 id="competencies">Product &amp; Business Competencies</h2>{skill_lines(competencies)}</section>
+    <section class="skills primary-skills" aria-labelledby="competencies">
+      <h2 id="competencies">Product &amp; Business Competencies</h2>{skill_lines(competencies)}
+      <p class="skill-line"><strong>Product work sample.</strong> <a href="{e(urljoin(BASE, FLAGSHIP))}">ERP approval pilot</a>, an independent exercise linking a prioritized roadmap to Jira stories, acceptance criteria, rollout and KPIs.</p>
+    </section>
     <section class="skills resume-page-two" aria-labelledby="skills"><h2 id="skills">{e(engineering_label)}</h2>{skill_lines(stack_skills)}</section>
     <section aria-labelledby="projects"><h2 id="projects">Selected Product &amp; Engineering Projects</h2>{''.join(projects)}</section>
     <section aria-labelledby="additional-experience"><h2 id="additional-experience">Additional Experience</h2>{''.join(roles[2:])}</section>
@@ -115,14 +119,14 @@ def social():
     return f'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><title>{e(PROFILE["name"])} social preview</title>
 <style>
-*{{box-sizing:border-box}}body{{margin:0;background:#152236;color:#fbf8f1;font:24px/1.3 "Segoe UI",sans-serif}}
-main{{width:1200px;height:630px;padding:68px;display:grid;grid-template-columns:1fr 345px;gap:50px;align-items:center;border-top:8px solid #ffd0a1}}
-h1{{font-family:Georgia,serif;font-size:65px;line-height:1.02;letter-spacing:-.055em;margin:12px 0 23px}}
-small{{color:#ffd0a1;font-weight:650;letter-spacing:.045em}}p{{color:#d8e0ed;margin:0}}
-.specialization{{margin-top:12px;color:#ffd0a1}}
-img{{display:block;width:345px;height:410px;object-fit:cover;object-position:63% 20%;border-top:2px solid #ffd0a1}}
+*{{box-sizing:border-box}}body{{margin:0;background:#16332e;color:#fcf9f2;font:23px/1.4 "Segoe UI",system-ui,sans-serif}}
+main{{width:1200px;height:630px;padding:62px;display:grid;grid-template-columns:1fr 315px;gap:48px;align-items:center;border-top:8px solid #e8b47c}}
+h1{{font-family:Georgia,serif;font-size:65px;line-height:1.02;letter-spacing:-.05em;margin:12px 0 23px;text-wrap:balance}}
+small{{color:#f4bf86;font-weight:650;letter-spacing:.045em}}p{{color:#d2ded7;margin:0}}
+.specialization{{margin-top:12px;color:#f4bf86}}
+img{{display:block;width:315px;height:397px;object-fit:cover;object-position:63% 20%;border-radius:10px}}
 </style>
-<main><div><small>{e(PROFILE["name"])}</small><h1>{e(PROFILE["role"])}</h1><p>{e(PROFILE["support"])}</p><p class="specialization">Scrum · Jira · C#/.NET · Java/Spring Boot</p></div>
+<main><div><small>{e(PROFILE["name"])}</small><h1>{e(PROFILE["role"])}</h1><p>{e(PROFILE["support"])}</p><p class="specialization">C#/.NET · Java/Spring Boot · React/Next.js</p></div>
 <img src="../{e(PROFILE["photo"])}" alt=""></main></html>
 '''
 

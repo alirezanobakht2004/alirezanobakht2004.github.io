@@ -23,11 +23,11 @@ def competency_page():
                 continue
             alias = '<span id="technical"></span>' if domain["id"] == "architecture" else ""
             rows.append(f'''<article class="competency" id="{e(domain["id"])}">
-  <div>{alias}<h3>{e(domain["title"])}</h3><p>{e(domain["statement"])}</p></div>
-  <details><summary>Application and methods<span class="visually-hidden"> for {e(domain["title"])}</span></summary>
-    <p>{e(domain["application"])}</p><p class="methods">{e(domain["methods"])}</p>
-    <p><strong>Output:</strong> {e(domain["deliverable"])}</p>
-    <a href="{e(domain["route"])}">{e(domain["label"])}</a>
+  <div>{alias}<p class="eyebrow">{e(domain["evidenceType"])}</p><h3>{e(domain["title"])}</h3>
+    <p>{e(domain["application"])}</p><a href="{e(domain["route"])}">{e(domain["label"])}</a></div>
+  <details><summary>Methods and deliverable<span class="visually-hidden"> for {e(domain["title"])}</span></summary>
+    <p>{e(domain["statement"])}</p><p class="methods">{e(domain["methods"])}</p>
+    <p><strong>Output.</strong> {e(domain["deliverable"])}</p>
   </details></article>''')
         key = e(pillar["id"])
         groups.append(f'''<section class="pillar-section" id="{key}" aria-labelledby="pillar-{key}">
@@ -71,7 +71,13 @@ def approach_page():
     return site_page(PLAYBOOK, f'Product approach | {PROFILE["name"]}',
         "An applied technical product management playbook from discovery to improvement.", f'''
 <div class="shell interior">{crumb(PLAYBOOK,"Product approach")}
-{intro("The product development lifecycle", "From understanding the customer and deciding what to build to architecture, hands-on development, release and continuous improvement.")}
+{intro("Product decisions in practice", "How I connect requirements and engineering decisions to delivery, release and measurement.")}
+<nav class="quick-links" aria-label="Product work examples">
+  <a href="hiro-operations-management-platform.html#decision">Hiro access decision</a>
+  <a href="lab/design-handoff.html">Design handoff exercise</a>
+  <a href="lab/erp-approval.html#backlog">Jira backlog and sprint scope</a>
+  <a href="lab/erp-approval.html#measurement">Pilot KPI plan</a>
+</nav>
 {operating_model()}
 {strategy_and_measurement()}
 <nav class="lifecycle-phases" aria-label="Lifecycle stages">{stage_index}</nav>
@@ -137,7 +143,7 @@ def flagship():
   <a href="#delivery">Delivery</a><a href="#measurement">KPIs and OKR</a><a href="#technical">API specification</a>
 </nav>
 {flow([("Draft","Preserve changes and validate the contract reference"),("Review","Assign an eligible reviewer and record their decision"),("Learn","Compare review time, rework and audit coverage")],"Proposed workflow for the fictional pilot.")}
-<div class="interior-grid"><nav class="toc" aria-label="Case contents"><h2>On this page</h2><ol>{toc}</ol></nav>
+<div class="interior-grid pilot-layout"><nav class="toc" aria-label="Case contents"><h2>On this page</h2><ol>{toc}</ol></nav>
 <div class="story">{''.join(sections)}</div></div>
 <div class="actions"><a class="button primary" href="erp-approval-brief.txt" download>Download pilot brief</a>
 <a class="button secondary" href="enterprise-prioritization.html">See prioritization exercise</a></div></div>''')
@@ -166,13 +172,17 @@ def competency_links(keys, route):
 def engineering_page(item):
     route = item["route"]
     copy = "".join(f'<section><h2>{e(title)}</h2><p>{e(body)}</p></section>' for title, body in item["sections"])
+    interface = (
+        f'<section id="interface"><h2>React interface integration</h2><p>{e(item["interface"])}</p></section>'
+        if "interface" in item else ""
+    )
     public = f'<a class="button secondary" href="{e(item["url"])}">View source repository</a>' if "url" in item else ""
     return site_page(route, f'{item["title"]} | {PROFILE["name"]}', item["lede"], f'''
 <div class="shell interior">{crumb(route,"Engineering evidence",("work/index.html","Work"))}
 {intro(item["title"],item["lede"],item["classification"])}
 <p class="note"><strong>Engineering foundation.</strong> {e(item["stack"])}</p>
 {flow(item["flow"], "Conceptual view of the implemented system.")}
-<div class="story readable">{copy}</div>
+<div class="story readable">{interface}{copy}</div>
 <nav class="actions related-competencies" aria-label="Related competencies">{competency_links(item["competencies"], route)}</nav>
 <div class="actions">{public}<a href="index.html">All work</a></div></div>''')
 

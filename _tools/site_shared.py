@@ -35,7 +35,7 @@ def schema_for(route, title, description):
         "image": urljoin(BASE, PROFILE["photo"]),
         "sameAs": [PROFILE["linkedin"], PROFILE["github"]],
         "description": f'{PROFILE["role"]} | {PROFILE["support"]}',
-        "knowsAbout": ["Technical Product Management", "Product Strategy", "Product Discovery", "Agile Delivery", "Scrum", "Jira", "Requirements Engineering", "Product Analytics", "C#/.NET", "Java", "Software Architecture"],
+        "knowsAbout": ["Technical Product Management", "Product Strategy", "Product Discovery", "Agile Delivery", "Scrum", "Jira", "Requirements Engineering", "Product Analytics", "C#/.NET", "Java", "Spring Boot", "React", "Next.js", "Software Architecture"],
         "worksFor": {"@type": "Organization", "name": DATA["experience"][0]["short"]},
         "jobTitle": DATA["experience"][0]["title"],
     }
@@ -67,8 +67,8 @@ def head(route, title, description, css):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf8f1">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a28">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151e1b">
   <link rel="canonical" href="{e(url)}">
   <link rel="icon" href="{prefix(route)}assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix(route)}css/{css}">
@@ -110,17 +110,17 @@ def header(route):
     return f'''<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="{p}index.html">{e(PROFILE["name"])}</a>
+    <a class="brand" href="/">{e(PROFILE["name"])}</a>
     <nav class="main-nav" aria-label="Main navigation">{links}</nav>
     <a class="header-resume" href="{p}{RESUME}.html">Resume</a>
   </div>
 </header>'''
 
 
-def footer(route):
+def footer():
     return f'''<footer class="shell footer">
   <span>{e(PROFILE["name"])}</span>
-  <a href="{prefix(route)}index.html#contact">Contact</a>
+  <a href="/#contact">Contact</a>
 </footer>'''
 
 
@@ -131,7 +131,7 @@ def site_page(route, title, description, body):
 <main id="main">
 {body}
 </main>
-{footer(route)}
+{footer()}
 </body>
 </html>
 '''

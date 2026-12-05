@@ -1,9 +1,9 @@
 {
   "profile": {
     "name": "Alireza Nobakht",
-    "role": "Technical Product Manager",
-    "intake": "I turn user needs and business constraints into clear requirements, buildable releases and measurable outcomes. I develop software in .NET and Java and use that experience to make better scope and architecture decisions.",
-    "summary": "Technical Product Manager with 3+ years of hands-on software engineering in .NET and Java. I use discovery, requirements engineering and prioritization to turn user needs and business constraints into a roadmap. I bring practical Agile, Scrum and Jira experience to backlog refinement, planning and delivery. I work with stakeholders to clarify trade-offs, define KPIs and OKRs for releases, and use product analytics to guide what to improve next.",
+    "role": "Technical Product Manager & Backend Engineer",
+    "intake": "I turn workflow rules into testable product requirements and build the APIs and integrations behind them. That hands-on experience guides how I scope releases and verify what ships.",
+    "summary": "Backend engineer with 3+ years of software engineering experience, focused on Technical Product Management. I use requirements engineering to turn user needs and business rules into testable scope, work in Jira and Scrum, and build backend services that integrate with user-facing interfaces.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
     "url": "https://alirezanobakht2004.github.io/",
@@ -12,49 +12,21 @@
     "photo": "assets/images/full_profile.webp",
     "resume": "assets/resumes/alireza-nobakht-technical-product-resume",
     "social": "assets/images/social-preview.png",
-    "proof": [
-      [
-        "Product direction",
-        "Discovery, roadmap and prioritization"
-      ],
-      [
-        "Agile delivery",
-        "Scrum, Jira and backlog refinement"
-      ],
-      [
-        "Active engineering",
-        "C#/.NET and Java/Spring Boot"
-      ]
-    ],
-    "support": "Product Strategy · Agile Delivery · Software Engineering",
-    "availability": "Open to technical product management roles across software products, industries and business models."
+    "support": "Product requirements, delivery and hands-on engineering",
+    "availability": "Seeking Technical Product Manager roles. Also open to backend engineering."
   },
   "about": [
     [
       "From a product problem to a release",
-      "I start by asking whose workflow needs to change, what outcome would justify the investment and what would make the release unsafe. I use discovery, requirements and a roadmap to connect that decision to work a team can deliver and measure."
+      "Working on operational software broadened my focus from implementing an endpoint to defining the behavior behind it: who can act, what should happen next and what the user sees if something fails. In technical product work, I apply that same reasoning to scope, sequencing and release criteria."
     ],
     [
       "Product and engineering in practice",
-      "At Top Tec I translate engineering and selected commercial requirements into software behavior. At Hiromap I built APIs, access controls and dashboard integrations for operations teams, alongside Java services and connected applications. I use practical Scrum and Jira experience to connect product goals, testable work and delivery."
+      "At Top Tec I translate engineering and commercial process rules into application behavior. At Hiromap I connected .NET workflow APIs to a Next.js operations dashboard and integrated Java/Spring Boot services with React map views. I use Jira and Scrum to track and refine the work as it moves into delivery."
     ],
     [
       "Software engineering and research",
-      "I build and evaluate software in .NET and Java, from APIs and data models to integrations and recovery behavior. My graduate studies in software engineering and TinyML research deepen how I evaluate architectures under real constraints."
-    ]
-  ],
-  "value": [
-    [
-      "Set a direction",
-      "Define who benefits, what should change and how to tell whether it worked."
-    ],
-    [
-      "Make scope executable",
-      "Turn business rules and user needs into acceptance criteria, dependencies and an ordered backlog."
-    ],
-    [
-      "Deliver and learn",
-      "Test the system across UX and API boundaries, then use release evidence to refine the roadmap."
+      "I build APIs and data models in .NET and Java and integrate them with React and Next.js interfaces. My TinyML research explored a different product constraint: when a device should make a decision locally and when it can depend on the cloud."
     ]
   ],
   "experience": [
@@ -64,16 +36,15 @@
       "short": "Top Tec · MVM Group",
       "start": "Aug 2026",
       "end": "Present",
-      "web": "I translate requirements for engineering and selected commercial workflows into application behavior. The work calls for understanding which process steps, business rules and records a change affects before implementing it in C# and ASP.NET Core.",
+      "web": "I translate changes to engineering and commercial workflows into application behavior. I trace the affected process steps and rules, then implement the corresponding C# API and persistence changes.",
       "resume": [
-        "Translate engineering process requirements into C# and ASP.NET Core features for an EPC ERP.",
-        "Work through contractual, legal and financial rules that shape selected commercial workflows and the records they depend on.",
-        "Implement application and persistence changes with Entity Framework Core and SQL Server within existing process and data boundaries."
+        "Translate engineering workflow requirements into C# and ASP.NET Core features for an EPC ERP, tracing each change to the process steps and records it affects.",
+        "Contribute to commercial workflows governed by contractual, legal and financial rules, implementing application and persistence changes with Entity Framework Core and SQL Server."
       ],
       "details": [
         [
           "Requirements and workflows",
-          "Work through what needs to change in engineering workflows and how that change fits into the wider process. Translate the required behavior into application changes."
+          "Trace changes in engineering workflows to the process steps and records they affect. Use those boundaries to define the behavior that needs to change in the ASP.NET Core application."
         ],
         [
           "Business rules and data",
@@ -90,11 +61,10 @@
       "caseLabel": "Hiro",
       "start": "Sep 2023",
       "end": "Aug 2026",
-      "web": "I designed API contracts and access rules for operational workflows, integrated them into an admin dashboard and built Java services and connected applications that could handle unreliable connectivity.",
+      "web": "I designed role-aware APIs for operations teams, connected their signals to a Next.js admin dashboard and built Spring Boot services powering interactive React map views. I also built Java/Android capture and recovery for unreliable connections.",
       "resume": [
-        "Defined API contracts for Hiro’s inventory, device, manufacturing and repair workflows using ASP.NET Core, MediatR, Dapper and SQL Server.",
-        "Implemented role and device-ownership rules and integrated action items and service-health data into the Next.js admin dashboard.",
-        "Built Spring Boot REST services backed by Hibernate and PostgreSQL/PostGIS, wiring data into interactive React map views.",
+        "Defined ASP.NET Core contracts for Hiro’s inventory, device, manufacturing and repair workflows. Implemented role and device-ownership checks and surfaced action items and health signals in the Next.js dashboard.",
+        "Built Java/Spring Boot REST services with Hibernate and PostgreSQL/PostGIS and integrated them with interactive React map views, so users could inspect records by location.",
         "Built Java/Android capture with local validation and sync, and implemented progress, retry and resume for cross-platform device transfers."
       ],
       "details": [
@@ -103,8 +73,8 @@
           "Designed REST APIs and SQL Server data access for device, manufacturing, inventory and repair workflows. Enforced role-based access and device ownership checks at the API boundary."
         ],
         [
-          "Frontend and backend integration",
-          "Integrated action items, trend data and service-health signals into the Next.js admin dashboard so operations teams could see work that needed attention."
+          "React and Next.js integration",
+          "Integrated action items, trends and service-health signals into the Next.js admin dashboard. Connected location data from Java services to interactive React map layers."
         ],
         [
           "Java services and integration",
@@ -145,42 +115,62 @@
       "detail": "GPA 18.31/20. Teaching assistant for core programming courses."
     }
   ],
-  "skills": [
+  "engineeringStacks": [
     {
-      "label": "Product and requirements",
-      "items": "Workflow mapping, role and state modeling, acceptance criteria and dependency analysis.",
-      "note": "Hiro and Offline Survey show how these decisions translate into product behavior.",
-      "route": "hiro-operations-management-platform.html"
+      "id": "dotnet",
+      "label": "C#/.NET",
+      "title": "C# and .NET",
+      "details": "I build ASP.NET Core Web APIs and business applications. At Top Tec I use EF Core and SQL Server to implement process rules and persistence changes. In Hiro I used Dapper and MediatR to support role-aware SQL-backed workflows.",
+      "evidence": [
+        [
+          "Workflow requirements at Top Tec",
+          "experience.html#top-tec"
+        ],
+        [
+          "Hiro API and authorization",
+          "hiro-operations-management-platform.html#architecture"
+        ],
+        [
+          "Tender API behavior and tests",
+          "work/tender-management.html#artifacts"
+        ]
+      ]
     },
     {
-      "label": "Engineering with .NET",
-      "items": "C#, .NET, ASP.NET Core Web API, Entity Framework Core, Dapper, SQL Server, REST and OpenAPI.",
-      "note": "See enterprise .NET and API projects",
-      "route": "engineering.html#dotnet"
+      "id": "java",
+      "label": "Java/Spring Boot",
+      "title": "Java and Spring Boot",
+      "details": "I build Spring Boot REST services with Hibernate and PostgreSQL/PostGIS and Java/Android software for field data. My work covers spatial ingestion and queries, resilient capture, local validation and synchronization.",
+      "evidence": [
+        [
+          "Geospatial data services",
+          "work/geospatial.html"
+        ],
+        [
+          "Offline validation and sync",
+          "work/offline-survey.html#architecture"
+        ]
+      ]
     },
     {
-      "label": "Engineering with Java",
-      "items": "Java, Spring Boot, Android, Hibernate/JPA, REST APIs, PostgreSQL and PostGIS.",
-      "note": "See Java services and field software",
-      "route": "engineering.html#java"
-    },
-    {
-      "label": "Business and systems",
-      "items": "ERP, domain workflows, lifecycle rules, permissions and data integrity.",
-      "note": "Evidenced by engineering and commercial processes at Top Tec and operations workflows at Hiromap.",
-      "route": "experience.html"
-    },
-    {
-      "label": "Collaboration and delivery",
-      "items": "Technical documentation, contract clarity, validation and automated tests.",
-      "note": "Procurement rules and errors were documented in OpenAPI and exercised in tests.",
-      "route": "work/tender-management.html"
-    },
-    {
-      "label": "Product judgment",
-      "items": "MVP scoping, trade-offs, prioritization and measurement design.",
-      "note": "Independent Workbench exercises make assumptions and decision gates explicit.",
-      "route": "lab/index.html"
+      "id": "react",
+      "label": "React/Next.js",
+      "title": "React and Next.js",
+      "details": "I integrate APIs with React interfaces. In Hiro I connected operational signals to the Next.js dashboard. In Geospatial Data Platform I integrated Spring Boot responses with interactive React map layers so users could view records in spatial context.",
+      "evidence": [
+        [
+          "Next.js operations dashboard",
+          "hiro-operations-management-platform.html#architecture"
+        ],
+        [
+          "React map integration",
+          "work/geospatial.html#interface"
+        ],
+        [
+          "Integration work at Hiromap",
+          "experience.html#hiromap"
+        ]
+      ]
     }
   ],
   "publications": [
@@ -202,13 +192,13 @@
       "category": "Enterprise operations · Hiromap",
       "type": "Professional work",
       "role": "Software developer, backend and admin integration",
-      "stack": "C#/.NET · SQL Server · Next.js integration",
+      "stack": "C#/.NET · ASP.NET Core · SQL Server · React/Next.js integration",
       "lede": "One operations platform for devices, manufacturing, inventory, and repairs.",
       "proof": "Operations staff could see action items and service health. API actions were checked against role and device ownership.",
       "problem": "Operations teams needed one place to manage devices, stock, manufacturing records, and repairs. Each area had its own states and access rules, but users needed a coherent way to work across them.",
       "constraints": "The platform needed to respect role-based permissions and device ownership while surfacing operational information through an admin dashboard. Customer-facing Android flows also depended on some of the same backend domains.",
       "contribution": "I designed and implemented backend contracts, SQL Server data access, authorization rules, and the integration points used by the admin dashboard. I worked on device, manufacturing, store, inventory, and repair workflows.",
-      "decision": "Keep action permissions and device ownership checks in the backend, and align the dashboard with the same operational rules.",
+      "decision": "Enforce role and device ownership in the API, where every caller is checked. Use the Next.js dashboard to surface actionable information for operations staff.",
       "solution": "ASP.NET Core and SQL Server support domain workflows and admin APIs. Dapper-backed data access and MediatR command/query handlers structure the application path. Next.js dashboard integration surfaces action items, trends and service health. Backend authorization controls which actions each role can take.",
       "outcome": "The admin dashboard gave operations teams one view of the work that needed attention and the state of each domain.",
       "resume": "Designed backend contracts, role-based permissions, and dashboard integration for an enterprise operations platform.",
@@ -223,7 +213,7 @@
         ],
         [
           "Admin dashboard",
-          "Action items, KPIs, and service health"
+          "Action items, trends and service health in Next.js"
         ]
       ],
       "users": "Operations staff tracking devices, stock and repairs, with role-specific access.",
@@ -707,26 +697,6 @@
     [
       "Engineering & Technical Product Management",
       "System design, APIs, data modeling and event-driven systems. Docker and CI/CD practices, cloud release planning, testing, access control and AI evaluation."
-    ]
-  ],
-  "professionalDimensions": [
-    [
-      "Product management",
-      "Use discovery and customer research to frame opportunities, define an MVP and prioritize the roadmap around outcomes and dependencies.",
-      "competencies.html#strategy-discovery",
-      "Strategy and discovery"
-    ],
-    [
-      "Business and stakeholders",
-      "Clarify decision rights and business rules, compare costs and risk, and define KPIs and OKRs before expanding a release.",
-      "competencies.html#business",
-      "Business and stakeholder skills"
-    ],
-    [
-      "Software engineering",
-      "Build with C#/.NET and Java/Spring Boot. Evaluate API contracts, architecture, data, reliability and what teams can actually ship.",
-      "engineering.html#stacks",
-      "Engineering expertise"
     ]
   ],
   "selectedDecisions": [

@@ -12,7 +12,7 @@ def intro(title, copy, label=""):
 def crumb(route, section, parent=None):
     p = prefix(route)
     trail = f'<a href="{p}{parent[0]}">{e(parent[1])}</a>' if parent else ""
-    return f'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="{p}index.html">Home</a>{trail}<span aria-current="page">{e(section)}</span></nav>'
+    return f'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a>{trail}<span aria-current="page">{e(section)}</span></nav>'
 
 
 def flow(rows, caption):
@@ -37,19 +37,19 @@ def links(route):
     </div>'''
 
 
-def case_list(projects, route=""):
+def case_list(projects, route):
     path = prefix(route)
-    def detail(project):
-        if not route:
-            return ""
-        return f'<p class="project-detail">{e(project["role"])} · {e(project["stack"])}</p>'
-
-    return "".join(f'''<article class="case-row">
-      <p class="eyebrow">{e(p["type"])} <span>{e(p["category"])}</span></p>
-      <div><h3><a href="{path}{e(p["route"])}">{e(p["title"])} <span aria-hidden="true">↗</span></a></h3>
-      <p>{e(p["lede"])}</p>{detail(p)}</div>
-      <p class="case-proof">{e(p["proof"])}</p>
-    </article>''' for p in projects)
+    decisions = {item["id"]: item for item in DATA["selectedDecisions"]}
+    rows = []
+    for project in projects:
+        item = decisions[project["id"]]
+        rows.append(f'''<article class="case-row" id="evidence-{e(project["id"])}">
+      <p class="eyebrow">{e(project["type"])} <span>{e(project["category"])}</span></p>
+      <div><h3><a href="{path}{e(project["route"])}">{e(project["title"])}</a></h3>
+      <p>{e(item["summary"])}</p><p class="project-detail">{e(project["stack"])}</p></div>
+      <p class="case-proof"><a href="{path}{e(project["route"])}#decision">{e(item["title"])}</a></p>
+    </article>''')
+    return "".join(rows)
 
 
 def education():
@@ -70,95 +70,70 @@ def education():
     </div>'''
 
 
-def selected_decisions(route):
-    p = prefix(route)
-    projects = {item["id"]: item for item in CASES}
-    return "".join(f'''<article class="evidence-item" id="evidence-{e(item["id"])}">
-  <p class="eyebrow">{e(item["lens"])} <span>{e(projects[item["id"]]["type"])}</span></p>
-  <h3>{e(item["title"])}</h3><p>{e(item["summary"])}</p>
-  <a href="{p}{e(projects[item["id"]]["route"])}#decision">Read the {e(projects[item["id"]]["title"])} decision</a>
-</article>''' for item in DATA["selectedDecisions"])
-
-
 def home():
-    from operations import agile_preview
     from product import PRODUCT
 
-    route = ""
-    value = "".join(f'<li><strong>{e(title)}</strong><span>{e(copy)}</span></li>' for title, copy in DATA["value"])
-    dimensions = "".join(
-        f'<article><h3>{e(title)}</h3><p>{e(copy)}</p><a href="{e(url)}">{e(label)}</a></article>'
-        for title, copy, url, label in DATA["professionalDimensions"]
+    role = DATA["experience"][0]
+    hiro = next(project for project in CASES if project["id"] == "hiro")
+    geo = next(project for project in PRODUCT["engineering"] if project["id"] == "geo")
+    product_role, _, engineering_role = PROFILE["role"].partition(" & ")
+    stack_links = "".join(
+        f'<a href="engineering.html#{e(stack["id"])}">{e(stack["label"])}</a>'
+        for stack in DATA["engineeringStacks"]
     )
-    proof = "".join(f'<div><dt>{e(key)}</dt><dd>{e(value)}</dd></div>' for key, value in PROFILE["proof"])
-    foundation = "".join(
-        f'<article><h3>{e(s["label"])}</h3><p>{e(s["items"])}</p><a href="{e(s["route"])}">{e(s["note"])}</a></article>'
-        for s in DATA["skills"][1:3]
-    )
-    experience_preview = "".join(f'''<div class="experience-lead">
-  <div><p class="eyebrow">{e(dates(role))}</p><h3><a href="experience.html#{e(role["id"])}">{e(role["short"])}</a></h3>
-  <p>{e(role["title"])}</p></div><p>{e(role["web"])}</p></div>''' for role in DATA["experience"][:2])
-    engineering = {item["id"]: item for item in PRODUCT["engineering"]}
-    handoff = next(item for item in DATA["labs"] if item["id"] == "design-handoff")
-    projects = "".join(f'''<article><h3><a href="{e(item["route"])}">{e(item["title"])}</a></h3><p>{e(item["lede"])}</p></article>'''
-                       for item in (handoff, engineering["ledger"], engineering["geo"]))
-    return site_page(route, f'{PROFILE["name"]} | {PROFILE["role"]}', PROFILE["intake"], f'''
+    hiro_flow = flow(hiro["diagram"], "Conceptual view of the workflow.")
+    return site_page("", f'{PROFILE["name"]} | {PROFILE["role"]}', PROFILE["intake"], f'''
 <section class="shell hero" id="home" aria-labelledby="hero-title">
-  <div>
+  <div class="hero-intro">
     <p class="eyebrow">{e(PROFILE["name"])}</p>
-    <h1 id="hero-title">{e(PROFILE["role"])}</h1>
-    <p class="hero-focus">{e(PROFILE["support"])}</p>
+    <h1 id="hero-title">{e(product_role)} <span>&amp; {e(engineering_role)}</span></h1>
     <p class="hero-lede">{e(PROFILE["intake"])}</p>
-    <div class="actions"><a class="button primary" href="{RESUME}.pdf" download>Download resume</a></div>
-    <div class="hero-links"><a href="approach.html#jira">Jira and Scrum</a><a href="engineering.html#stacks">.NET and Java</a><a href="#product-decisions">Selected decisions</a><a href="#contact">Contact</a></div>
+    <nav class="stack-links" id="skills" aria-label="Engineering stacks">{stack_links}</nav>
+    <div class="actions">
+      <a class="button primary" href="#product-decisions">View selected work</a>
+      <a class="button secondary" href="{RESUME}.pdf" download>Download resume</a>
+    </div>
+    <p class="hero-availability">{e(PROFILE["availability"])}</p>
   </div>
-  <div class="hero-practice">
-    <h2>From discovery to delivery</h2>
-    <ul>{value}</ul>
+  <article class="hero-case" aria-labelledby="hero-case-title">
+    <p class="eyebrow">Hiromap <span>{e(hiro["type"])}</span></p>
+    <h2 id="hero-case-title">Make access rules part of the product</h2>
+    <p>{e(hiro["decision"])}</p>
+    {hiro_flow}
+    <a class="plain-link" href="{e(hiro["route"])}">Read the Hiro case study <span aria-hidden="true">→</span></a>
+  </article>
+</section>
+<section class="shell section home-work" id="product-decisions" aria-labelledby="projects">
+  <div class="section-head"><h2 id="projects">Selected work</h2><a href="work/index.html#decisions">All case studies</a></div>
+  <div class="evidence-grid">
+    <article class="evidence-item" id="experience">
+      <p class="eyebrow">Current role · {e(role["short"])}</p>
+      <h3><a href="experience.html#{e(role["id"])}">Turn engineering rules into software behavior</a></h3>
+      <p>{e(role["web"])}</p><p class="project-detail">{e(role["title"])} · C#/.NET · EF Core · SQL Server</p>
+    </article>
+    <article class="evidence-item">
+      <p class="eyebrow">{e(geo["classification"])} · Hiromap</p>
+      <h3><a href="{e(geo["route"])}">Make location data usable in a React map</a></h3>
+      <p>I built Spring Boot services for spatial queries and integrated the results with interactive React map layers so users could inspect records by location.</p>
+      <p class="project-detail">{e(geo["stack"])}</p>
+    </article>
   </div>
-</section>
-<dl class="shell facts" aria-label="Professional background">{proof}</dl>
-<section class="shell section" aria-labelledby="dimensions-title">
-  <div class="section-head"><h2 id="dimensions-title">Core expertise</h2><a href="competencies.html">All 20 competency domains</a></div>
-  <div class="professional-dimensions">{dimensions}</div>
-</section>
-{agile_preview()}
-<section class="shell section" id="experience" aria-labelledby="experience-title">
-  <div class="section-head"><h2 id="experience-title">Professional experience</h2><a href="experience.html">Full experience</a></div>
-  {experience_preview}
-</section>
-<section class="shell section" id="product-decisions" aria-labelledby="decisions-title">
-  <div class="section-head"><h2 id="decisions-title">Selected product decisions</h2><a href="work/index.html#decisions">Browse all cases</a></div>
-  <div class="evidence-grid">{selected_decisions(route)}</div>
-</section>
-<section class="shell section" id="product-analytics" aria-labelledby="analytics-title">
-  <div class="section-head"><h2 id="analytics-title">Product strategy and analytics</h2><a href="approach.html#product-analytics">Compare measurement approaches</a></div>
-  <div class="professional-dimensions">
-    <article><h3>Choose an outcome</h3><p>Define what should change for the user. Prioritize the smallest release that can test whether the change matters.</p><a href="approach.html#priorities-framework-title">Prioritization and scope</a></article>
-    <article><h3>Define success</h3><p>Set a baseline and a KPI, agree on an OKR, and choose guardrails for quality, reliability and customer experience.</p><a href="approach.html#product-analytics">KPIs, OKRs and guardrails</a></article>
-    <article><h3>Decide what changes next</h3><p>Compare activation, adoption or workflow outcomes across comparable groups before expanding the release.</p><a href="approach.html#improvement">Feedback and roadmap changes</a></article>
-  </div>
-</section>
-<section class="shell section" id="skills" aria-labelledby="skills-title">
-  <div class="section-head"><h2 id="skills-title">Hands-on software engineering</h2><a href="engineering.html#stacks">Engineering expertise</a></div>
-  <div class="engineering-grid">{foundation}</div>
-</section>
-<section class="shell section" id="projects" aria-labelledby="work-title">
-  <div class="section-head"><h2 id="work-title">Selected projects</h2><a href="work/index.html">All work</a></div>
-  <div class="professional-dimensions">{projects}</div>
 </section>
 <section class="shell section lab-callout" id="product" aria-labelledby="lab-title">
-  <div><h2 id="lab-title">Product Workbench</h2>
-    <p>Independent examples of requirements, design handoff, delivery and measurement.</p>
-    <div class="actions"><a href="lab/index.html">Browse product artifacts</a></div></div>
-  <ul><li><a href="lab/design-handoff.html">Design Handoff Hub concept</a></li>
-      <li><a href="lab/erp-approval.html#backlog">Sample Jira-ready backlog</a></li></ul>
+  <div><h2 id="lab-title">Product decisions and delivery artifacts</h2>
+    <p>Independent examples of prioritization, design handoff and delivery planning.</p>
+    <a class="plain-link" href="lab/index.html">Browse Product Workbench</a></div>
+  <ul><li><a href="lab/design-handoff.html"><strong>Design Handoff Hub</strong><span>From Figma to a Jira story, API behavior and a QA scenario</span></a></li>
+      <li id="operations"><a href="lab/erp-approval.html#backlog"><strong>Jira backlog and Scrum delivery</strong><span>Trace requirements, acceptance criteria and dependencies</span></a></li>
+      <li id="product-analytics"><a href="approach.html#product-analytics"><strong>KPIs, OKRs and release decisions</strong><span>Example measures for onboarding, workflows and developer APIs</span></a></li></ul>
 </section>
-<section class="shell section academics" id="education" aria-label="Education and research">{education()}</section>
 <section class="shell section contact" id="resume" aria-labelledby="contact-title">
-  <div id="contact"><h2 id="contact-title">Contact</h2><p>{e(PROFILE["availability"])}</p><a href="mailto:{e(PROFILE["email"])}">{e(PROFILE["email"])}</a>
-  <div class="actions"><a href="{e(PROFILE["github"])}">GitHub</a><a href="{e(PROFILE["linkedin"])}">LinkedIn</a></div></div>
-  {links(route)}
+  <div id="contact"><h2 id="contact-title">Contact</h2>
+    <a href="mailto:{e(PROFILE["email"])}">{e(PROFILE["email"])}</a>
+    <div class="actions"><a href="{e(PROFILE["github"])}">GitHub</a><a href="{e(PROFILE["linkedin"])}">LinkedIn</a>
+      <a id="education" href="about.html#research">Education and research</a></div>
+  </div>
+  {links("")}
 </section>''')
 
 
@@ -181,10 +156,9 @@ def work():
 <div class="shell interior">{crumb(route, "Work")}
 {intro("Selected work", "Examples of defining product behavior, scoping features and building reliable software. The cases identify the constraints, my contribution and the delivered behavior.")}
 <section class="section" id="decisions" aria-labelledby="work-decisions-title">
-  <div class="section-head"><h2 id="work-decisions-title">Selected product decisions</h2></div>
-  <div class="evidence-grid">{selected_decisions(route)}</div>
+  <div class="section-head"><h2 id="work-decisions-title">Case studies</h2><a href="../experience.html#top-tec">Current work at Top Tec</a></div>
+  {case_list(sorted(CASES, key=lambda project: project["type"] != "Professional work"), route)}
 </section>
-<section class="section"><h2>Full case studies</h2>{case_list(CASES, route)}</section>
 <section class="section"><h2>Engineering and research</h2><ul class="records">{''.join(supporting)}</ul>
 <a href="tinyml.html">Read the TinyML case study</a> · <a href="../about.html#research">View academic work</a></section>
 <section class="section"><h2>Independent and illustrative decisions</h2>
@@ -199,7 +173,7 @@ def experience():
     for role in DATA["experience"]:
         details = "".join(f'<div><h3>{e(k)}</h3><p>{e(v)}</p></div>' for k,v in role["details"])
         project_link = ('<div class="actions"><a href="hiro-operations-management-platform.html">Hiro operations</a>'
-                        '<a href="work/offline-survey.html">Offline Survey</a><a href="work/geospatial.html">Geospatial data</a>'
+                        '<a href="work/geospatial.html">Java and React maps</a><a href="work/offline-survey.html">Offline Survey</a>'
                         '<a href="work/connected-systems.html">Connected systems</a></div>') if role.get("case") else ""
         details_markup = f'<div class="skills-grid">{details}</div>' if details else ""
         if role["id"] == "top-tec":
@@ -219,8 +193,8 @@ def experience():
 def about():
     route = "about.html"
     story = "".join(f'<section class="section"><h2>{e(title)}</h2><p>{e(copy)}</p></section>' for title, copy in DATA["about"])
-    return site_page(route, f'About | {PROFILE["name"]}', PROFILE["intake"], f'''
-<div class="shell interior">{crumb(route,"About")}{intro(PROFILE["role"], "I’m Alireza Nobakht. I work across product strategy, requirements and hands-on software development in .NET and Java.")}
+    return site_page(route, f'About | {PROFILE["name"]}', "Alireza Nobakht’s path from backend development to technical product work, education and research.", f'''
+<div class="shell interior">{crumb(route,"About")}{intro("About Alireza Nobakht", "My backend work grew to include the decisions behind the software, from workflow requirements to acceptance and release.")}
 <div class="about-story"><div class="story readable">{story}</div>
 <figure class="portrait about-portrait"><img src="{e(PROFILE["photo"])}" width="1200" height="1200" alt="Portrait of {e(PROFILE["name"])}"><figcaption>{e(PROFILE["location"])}</figcaption></figure></div>
 <section class="section academics" id="research" aria-label="Education and research">{education()}</section>
@@ -257,19 +231,16 @@ def case_page(project):
         art = diagram + art
     if example := project.get("acceptance"):
         art += f'<p class="note"><strong>Illustrative acceptance criterion.</strong> {e(example)}</p>'
-    selected = {item["id"] for item in DATA["selectedDecisions"]}
     result_label = "Delivered" if project["type"] == "Professional work" else "Built"
     copy = {
         "scope": f'<p>{e(project["problem"])}</p><p><strong>Users.</strong> {e(project["users"])}</p>',
         "requirements": f'<p>{e(project["constraints"])}</p>',
-        "decision": f'<p>{e(project["decision"])}</p><p><strong>Retrospective comparison.</strong> {e(project["alternative"])}</p>'
-                    + (f'<p><strong>{result_label}.</strong> {e(project["proof"])}</p><p><strong>My contribution.</strong> {e(project["contribution"])}</p>'
-                       if project["id"] in selected else ""),
+        "decision": f'<p>{e(project["decision"])}</p><p><strong>Retrospective comparison.</strong> {e(project["alternative"])}</p>',
         "contribution": f'<p>{e(project["contribution"])}</p>',
         "artifacts": art,
         "architecture": f'<p>{e(project["solution"])}</p>',
         "outcome": f'<p>{e(project["outcome"])}</p>',
-        "reflection": f'<p>{e(project["implications"])}</p><p>{e(project["reflection"])}</p>',
+        "reflection": f'<p>{e(project["reflection"])}</p>',
         "measurement": f'<p>{e(project["measure"])}</p>',
     }
     detail = "".join(f'<section id="{key}"><h2>{names[key]}</h2>{copy[key]}</section>' for key,_ in headings)
@@ -282,8 +253,12 @@ def case_page(project):
   <div><dt>My role</dt><dd>{e(project["role"])}</dd></div>
   <div><dt>Engineering</dt><dd>{e(project["stack"])}</dd></div>
 </dl>
-<div class="{'case-opening' if featured_diagram else 'case-outcome'}">
-<aside class="note"><strong>What the work delivered</strong><p>{e(project["proof"])}</p></aside>{featured_diagram}</div>
+<dl class="case-brief">
+  <div><dt>Decision</dt><dd>{e(project["decision"])}</dd></div>
+  <div><dt>My contribution</dt><dd>{e(project["contribution"])}</dd></div>
+  <div><dt>{result_label}</dt><dd>{e(project["proof"])}</dd></div>
+</dl>
+{featured_diagram}
 <div class="interior-grid">
   <nav class="toc" aria-label="Case study contents"><h2>On this page</h2><ol>{toc}</ol></nav>
   <div class="story">{detail}</div>

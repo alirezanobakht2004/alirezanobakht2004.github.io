@@ -55,10 +55,10 @@ Ownership queue | 60 × 2 × 0.6 ÷ 4 | 18
 Escalations | 40 × 1 × 0.5 ÷ 5 | 4
 
 Product backlog and Scrum planning
-Proposed Sprint Goal: an eligible submitter can save and send a complete change without losing work when a reference is invalid or unavailable. Assignment and reviewer decisions are later work. At Sprint Planning, the Developers select what to take on after discussing priorities with the Product Owner. A Done increment meets tested workflow rules, accessibility, scoped access and audit requirements. UAT and release are separate readiness decisions.
+Proposed Sprint Goal: an eligible submitter can save a draft, look up the required contract reference and submit a complete change. Failed lookups or invalid references leave the draft editable. Reviewer assignment and decisions come later. At Sprint Planning the team reviews scope and capacity. Pilot UAT and release are separate readiness decisions.
 
 Stakeholders, delivery and rollout
-Split delivery into request validation, review ownership and measurement. The first sprint goal is a complete draft-to-review path for one change type. Agree the state rules before frontend integration. In UAT, rehearse missing references, race conditions, delegation, outages and audit review. Pilot behind a flag. If audit or authorization checks fail, pause intake to the new flow and reconcile open requests against recorded transitions before routing them back.
+Sprint 1 takes one change type from draft to submission, covering save, reference lookup and validation in DEMO-04 through DEMO-06. Reviewer assignment, decision and audit work follow. Before releasing the pilot, test the full review flow in UAT, including missing references, race conditions, delegation, outages and audit review. Pilot behind a flag. If audit or authorization checks fail, pause intake and reconcile open requests against recorded transitions before routing them back.
 Illustrative artifact for the proposed pilot.
 Decision or risk | Accountable role | Control
 Scope and acceptance | Product owner in the exercise | Decision log and change review

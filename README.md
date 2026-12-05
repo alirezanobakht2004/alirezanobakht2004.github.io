@@ -1,11 +1,11 @@
-# Alireza Nobakht · Technical Product Manager
+# Alireza Nobakht · Technical Product Manager & Backend Engineer
 
-Technical product management, Agile delivery and hands-on .NET and Java engineering for technically complex products.
+Product requirements and delivery alongside hands-on C#/.NET, Java/Spring Boot and React/Next.js integration. The site leads to one resume for technical product and backend engineering roles.
 
 - [Home](index.html) · [Work](work/index.html) · [Competencies](competencies.html) · [Engineering](engineering.html) · [Experience](experience.html)
 - [Product playbook](approach.html) · [Product Workbench](lab/index.html) · [About](about.html)
 - [Resume HTML](assets/resumes/alireza-nobakht-technical-product-resume.html) · [PDF](assets/resumes/alireza-nobakht-technical-product-resume.pdf) · [plain text](assets/resumes/alireza-nobakht-technical-product-resume.txt)
-- [V9 implementation report](docs/portfolio-v9-report.md) · [V8 implementation report and browser results](docs/portfolio-v8-report.md) · [V7 implementation report](docs/portfolio-v7-report.md)
+- Previous implementation reports [V9](docs/portfolio-v9-report.md) · [V8](docs/portfolio-v8-report.md) · [V7](docs/portfolio-v7-report.md)
 
 ## Update content and generate
 

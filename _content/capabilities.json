@@ -59,8 +59,9 @@
       "application": "Compare a focused ERP approval pilot with a broader workflow rollout. Prefer the option that tests the highest-risk assumption at lower commitment.",
       "methods": "Product vision · Lean opportunity framing · market comparison and product–market fit",
       "deliverable": "Product strategy brief",
-      "route": "approach.html#roadmap",
-      "label": "Link goals to a roadmap"
+      "route": "lab/erp-approval.html#strategy",
+      "label": "Compare the approval pilot with broader rollout",
+      "evidenceType": "Proposed exercise"
     },
     {
       "number": 2,
@@ -72,7 +73,8 @@
       "methods": "Assumption mapping · discovery interviews · Lean problem validation",
       "deliverable": "Workflow constraints and assumption register",
       "route": "lab/design-handoff.html",
-      "label": "Discovery plan for a handoff problem"
+      "label": "Discovery plan for a handoff problem",
+      "evidenceType": "Proposed exercise"
     },
     {
       "number": 3,
@@ -84,7 +86,8 @@
       "methods": "Contextual inquiry · JTBD · customer journey mapping",
       "deliverable": "Interview guide and assumption map",
       "route": "lab/design-handoff.html",
-      "label": "Interview and workflow review plan"
+      "label": "Interview and workflow review plan",
+      "evidenceType": "Proposed exercise"
     },
     {
       "number": 4,
@@ -96,7 +99,8 @@
       "methods": "PRD, BRD and SRS · functional and non-functional requirements · BPMN and UML/state modeling · gap analysis, traceability and acceptance criteria",
       "deliverable": "API and access contracts",
       "route": "hiro-operations-management-platform.html#requirements",
-      "label": "Hiro requirements and constraints"
+      "label": "Hiro requirements and constraints",
+      "evidenceType": "Professional work"
     },
     {
       "number": 5,
@@ -108,7 +112,8 @@
       "methods": "RICE and ICE for comparing opportunities · MoSCoW and impact–effort for scope · Kano for customer expectations · WSJF and Cost of Delay for sequencing",
       "deliverable": "Prioritization matrix",
       "route": "lab/enterprise-prioritization.html",
-      "label": "Enterprise prioritization draft"
+      "label": "Enterprise prioritization draft",
+      "evidenceType": "Proposed exercise"
     },
     {
       "number": 6,
@@ -120,7 +125,8 @@
       "methods": "Outcome roadmapping · Now / Next / Later",
       "deliverable": "Outcome roadmap",
       "route": "lab/erp-approval.html#roadmap",
-      "label": "ERP roadmap and RICE example"
+      "label": "ERP roadmap and RICE example",
+      "evidenceType": "Proposed exercise"
     },
     {
       "number": 7,
@@ -132,7 +138,8 @@
       "methods": "Jira issues and boards · Scrum refinement and planning · Kanban WIP",
       "deliverable": "Sprint and readiness packet",
       "route": "approach.html#jira",
-      "label": "Applied Jira and Scrum operating model"
+      "label": "Applied Jira and Scrum operating model",
+      "evidenceType": "Working practice and illustrative backlog"
     },
     {
       "number": 8,
@@ -144,7 +151,8 @@
       "methods": "Contract testing · UAT · rollout",
       "deliverable": "Validated rules and release gates",
       "route": "work/tender-management.html#architecture",
-      "label": "Tender implementation evidence"
+      "label": "Tender implementation evidence",
+      "evidenceType": "Independent implementation"
     },
     {
       "number": 9,
@@ -156,7 +164,8 @@
       "methods": "Decision rights · RACI for handoffs · dependency communication",
       "deliverable": "Decision ownership and escalation plan",
       "route": "hiro-operations-management-platform.html#architecture",
-      "label": "Hiro backend and admin integration"
+      "label": "Hiro backend and admin integration",
+      "evidenceType": "Professional work"
     },
     {
       "number": 20,
@@ -168,7 +177,8 @@
       "methods": "Technical communication · feedback synthesis · mentoring",
       "deliverable": "Feedback-informed instructional work",
       "route": "experience.html#ghalamchi",
-      "label": "Teaching and communication experience"
+      "label": "Teaching and communication experience",
+      "evidenceType": "Professional work"
     },
     {
       "number": 15,
@@ -179,8 +189,9 @@
       "application": "Hiro contributed operational dashboard signals. The fictional ERP KPI tree separates assignment, review, rework and audit coverage.",
       "methods": "KPI trees · OKRs · funnels and cohorts · A/B tests when assignment is feasible",
       "deliverable": "Dashboard inputs and proposed evaluation",
-      "route": "approach.html#product-analytics",
-      "label": "Measurement examples across products"
+      "route": "lab/erp-approval.html#measurement",
+      "label": "Proposed KPI tree and pilot baseline",
+      "evidenceType": "Proposed exercise"
     },
     {
       "number": 16,
@@ -192,7 +203,8 @@
       "methods": "EPC ERP · cost-benefit analysis · comparative options",
       "deliverable": "Commercial scope and value model",
       "route": "experience.html#top-tec",
-      "label": "Top Tec ERP context"
+      "label": "Top Tec ERP context",
+      "evidenceType": "Professional work"
     },
     {
       "number": 17,
@@ -204,7 +216,8 @@
       "methods": "Launch planning · onboarding · adoption funnel",
       "deliverable": "Pilot communication and adoption plan",
       "route": "lab/erp-approval.html#launch",
-      "label": "ERP launch and adoption draft"
+      "label": "ERP launch and adoption draft",
+      "evidenceType": "Proposed exercise"
     },
     {
       "number": 18,
@@ -215,8 +228,9 @@
       "application": "Offline Survey separates capture, validation and synchronization; local feedback lets surveyors address data issues before leaving the site.",
       "methods": "User journeys · interaction states · accessible feedback · design-to-engineering handoff",
       "deliverable": "Offline user journey",
-      "route": "lab/design-handoff.html",
-      "label": "Design Handoff Hub concept"
+      "route": "work/offline-survey.html#artifacts",
+      "label": "Offline feedback and synchronization",
+      "evidenceType": "Professional work"
     },
     {
       "number": 10,
@@ -228,7 +242,8 @@
       "methods": "System design · CQRS · event-driven integration",
       "deliverable": "Read/write architecture",
       "route": "work/ledgerflow.html",
-      "label": "LedgerFlow architecture case"
+      "label": "LedgerFlow architecture case",
+      "evidenceType": "Independent implementation"
     },
     {
       "number": 11,
@@ -240,7 +255,8 @@
       "methods": "REST/OpenAPI · API lifecycle · developer onboarding",
       "deliverable": "API contract and onboarding brief",
       "route": "lab/api-product-brief.html",
-      "label": "Partner API product brief"
+      "label": "Partner API product brief",
+      "evidenceType": "Proposed exercise"
     },
     {
       "number": 12,
@@ -252,7 +268,8 @@
       "methods": "Deployment strategy · observability planning · feature flags",
       "deliverable": "Release and recovery gates",
       "route": "lab/erp-approval.html#delivery",
-      "label": "Pilot readiness and rollback"
+      "label": "Pilot readiness and rollback",
+      "evidenceType": "Proposed exercise"
     },
     {
       "number": 13,
@@ -264,7 +281,8 @@
       "methods": "SQL · spatial data · validation",
       "deliverable": "Upload-to-query flow",
       "route": "work/geospatial.html",
-      "label": "Geospatial case"
+      "label": "Geospatial case",
+      "evidenceType": "Professional work"
     },
     {
       "number": 14,
@@ -276,7 +294,8 @@
       "methods": "RBAC · authorization rules · data minimization",
       "deliverable": "Role-aware workflow contract",
       "route": "hiro-operations-management-platform.html#architecture",
-      "label": "Hiro permission design"
+      "label": "Hiro permission design",
+      "evidenceType": "Professional work"
     },
     {
       "number": 19,
@@ -288,7 +307,8 @@
       "methods": "Edge AI · evaluation design · human-in-the-loop",
       "deliverable": "TinyML case and proposed evaluation rubric",
       "route": "work/tinyml.html",
-      "label": "TinyML academic implementation"
+      "label": "TinyML academic implementation",
+      "evidenceType": "Academic research"
     }
   ],
   "lifecycle": [

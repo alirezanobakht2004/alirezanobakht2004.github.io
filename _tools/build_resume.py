@@ -112,7 +112,9 @@ def verify(path, source):
     if links != source.links:
         raise ValueError(f"PDF link parity failed. Missing: {sorted(source.links - links)}. Extra: {sorted(links - source.links)}.")
     required = ("Jira", "Scrum", "Product Backlog", "Roadmapping", "Stakeholder Management",
-                "Requirements Engineering", "Prioritization", "KPIs", "OKRs", "UX handoff", "Java", ".NET", "ASP.NET Core")
+                "Requirements Engineering", "Prioritization", "KPIs", "OKRs", "UX handoff",
+                "Technical Product Manager", "Backend Engineer", "C#/.NET", "ASP.NET Core",
+                "Java", "Spring Boot", "React", "Next.js")
     first_page = normalized_text(pages[0]).casefold()
     missing = [term for term in required if normalized_text(term).casefold() not in first_page]
     if missing:

@@ -60,7 +60,9 @@ def check_content():
     profile = DATA["profile"]
     for key in ("name", "role", "summary", "email", "url", "resume"):
         assert profile.get(key), f"Missing profile field {key}"
-    assert profile["role"] == "Technical Product Manager"
+    assert profile["role"] == "Technical Product Manager & Backend Engineer"
+    assert [stack["id"] for stack in DATA["engineeringStacks"]] == ["dotnet", "java", "react"]
+    assert all(stack["evidence"] for stack in DATA["engineeringStacks"])
     for collection in ("experience", "projects", "labs"):
         entries = DATA[collection]
         identifiers = [item["id"] for item in entries]
@@ -77,7 +79,7 @@ def check_content():
     assert {entry["pillar"] for entry in domains} == {entry["id"] for entry in pillars}
     expected_groups = [{1, 2, 3}, {4, 5, 6}, {7, 8, 9, 20}, {15, 16, 17}, {18}, {10, 11}, {12, 13, 14}, {19}]
     assert [{entry["number"] for entry in domains if entry["pillar"] == pillar["id"]} for pillar in pillars] == expected_groups
-    assert all(entry["statement"] and entry["route"] and entry["methods"] for entry in domains)
+    assert all(entry["statement"] and entry["route"] and entry["methods"] and entry["evidenceType"] for entry in domains)
     stages = ["Market and customer", "Strategy", "Discovery", "Requirements", "Prioritization", "Roadmap", "Design", "Architecture", "Development", "Agile delivery", "Release", "Measurement", "Improvement"]
     assert [entry[0] for entry in CAPABILITIES["lifecycle"]] == stages
     assert [label for label, _ in DATA["resumeCompetencies"]] == [
@@ -138,13 +140,20 @@ def main():
         person = json.loads(schema)["@graph"][0]
         profile = DATA["profile"]
         assert person["@type"] == "Person" and person["description"] == f'{profile["role"]} | {profile["support"]}', route
-        assert {"Product Strategy", "Jira", "Scrum", "C#/.NET", "Java"} <= set(person["knowsAbout"]), route
+        expected_topics = {"Product Strategy", "Jira", "Scrum", "C#/.NET", "Java", "Spring Boot", "React", "Next.js"}
+        assert expected_topics <= set(person["knowsAbout"]), route
         assert person["jobTitle"] == DATA["experience"][0]["title"], route
         assert not re.search(r"pursuing technical product|aspiring product manager|transitioning into management", source, re.I), route
         pages[path] = page
 
     competencies = pages[ROOT / "competencies.html"]
     assert {entry["id"] for entry in CAPABILITIES["domains"] + CAPABILITIES["pillars"]} <= set(competencies.ids)
+    homepage = pages[ROOT / "index.html"]
+    assert {"experience", "skills", "projects", "product-decisions", "operations", "product-analytics", "product", "education", "resume", "contact"} <= set(homepage.ids)
+    assert {f'engineering.html#{stack["id"]}' for stack in DATA["engineeringStacks"]} <= set(homepage.links)
+    assert "hiro-operations-management-platform.html" in homepage.links
+    work = pages[ROOT / "work/index.html"]
+    assert {"decisions", *(f'evidence-{item["id"]}' for item in DATA["selectedDecisions"])} <= set(work.ids)
     downloads = set()
     for path, page in pages.items():
         for href in page.links + page.images:

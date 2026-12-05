@@ -1,17 +1,8 @@
 """Engineering expertise and implementation evidence."""
 from editorial import crumb, flow, intro, links
-from site_shared import PROFILE, e, site_page
+from site_shared import DATA, PROFILE, e, site_page
 
 ENGINEERING = "engineering.html"
-
-STACKS = (
-    ("dotnet", ".NET and C#",
-     "I build ASP.NET Core Web APIs and business applications. At Top Tec I use Entity Framework Core and SQL Server for application and persistence changes. In Hiro I used Dapper and MediatR to shape SQL-backed operations, with role and device ownership checks at the backend.",
-     (("EPC ERP at Top Tec", "experience.html#top-tec"), ("Hiro operations", "hiro-operations-management-platform.html"), ("Tender API and tests", "work/tender-management.html"))),
-    ("java", "Java and Spring Boot",
-     "I build Spring Boot REST services and Java/Android applications. My work covers Hibernate and PostgreSQL/PostGIS for data ingestion and spatial queries, integration with interactive clients, and resilient capture, validation and synchronization.",
-     (("Geospatial data services", "work/geospatial.html"), ("Offline Survey", "work/offline-survey.html"))),
-)
 
 PRACTICES = (
     ("Architecture and integration", "I model business actions and state before defining API boundaries. Hiro uses separate command and query handlers. Tender makes lifecycle rules, permissions and errors visible through a REST/OpenAPI contract.",
@@ -33,20 +24,22 @@ PRACTICES = (
 
 def expertise_page():
     stacks = ''.join(
-        f'<section id="{key}"><h2>{e(name)}</h2><p>{e(copy)}</p>'
-        + ''.join(f'<a href="{e(url)}">{e(label)}</a>' for label, url in evidence) + '</section>'
-        for key, name, copy, evidence in STACKS
+        f'<section id="{e(stack["id"])}"><h2>{e(stack["title"])}</h2><p>{e(stack["details"])}</p>'
+        + ''.join(f'<a href="{e(url)}">{e(label)}</a>' for label, url in stack["evidence"]) + '</section>'
+        for stack in DATA["engineeringStacks"]
     )
+    stack_links = "".join(f'<a href="#{e(stack["id"])}">{e(stack["label"])}</a>'
+                          for stack in DATA["engineeringStacks"])
     practices = ''.join(
         f'<article><h3>{e(title)}</h3><p>{e(copy)}</p><a href="{e(route)}">{e(label)}</a></article>'
         for title, copy, route, label in PRACTICES
     )
     return site_page(ENGINEERING, f'Engineering Expertise | {PROFILE["name"]}',
-        "Hands-on C#/.NET and Java engineering across APIs, data systems, integrations, architecture and reliability.", f'''
+        "C#/.NET and Java/Spring Boot backend engineering, React/Next.js integration, and system design evidence.", f'''
 <div class="shell interior">{crumb(ENGINEERING, "Engineering")}
-{intro("Engineering expertise", "I build .NET and Java software, design APIs and model system behavior. I start with what users need to do, who can act and how the system should recover when something fails.")}
+{intro("Engineering expertise", "I build services in .NET and Java and connect them to React and Next.js interfaces. These projects show how I translate user actions into contracts, data and failure behavior.")}
 <nav id="stacks" class="quick-links" aria-label="Jump to a stack">
-  <a href="#dotnet">.NET and C#</a><a href="#java">Java and Spring Boot</a>
+  {stack_links}
 </nav>
 <div class="engineering-grid expertise-stacks">{stacks}</div>
 <section class="section" aria-labelledby="practices-title">
@@ -62,5 +55,5 @@ def expertise_page():
   <a class="button secondary" href="{e(PROFILE["github"])}">View GitHub profile</a>
   <a href="experience.html">Professional experience</a></div>
 </section>
-{links(ENGINEERING)}<p class="evidence-contact"><a href="index.html#contact">Contact Alireza</a></p>
+{links(ENGINEERING)}<p class="evidence-contact"><a href="/#contact">Contact Alireza</a></p>
 </div>''')

@@ -2,25 +2,11 @@
 import csv
 from io import StringIO
 
-from editorial import flow, matrix
+from editorial import matrix
 from site_shared import e
 
 BACKLOG_CSV = "lab/erp-approval-backlog.csv"
 GOAL = "Make one type of contract change quicker to review while preserving draft recovery, access controls and a traceable decision."
-
-
-def agile_preview():
-    return f'''
-<section class="shell section operations-preview" id="operations" aria-labelledby="operations-title">
-  <div class="section-head"><h2 id="operations-title">Agile Delivery &amp; Product Operations</h2>
-    <a href="approach.html#operations">See the operating model</a></div>
-  <p class="readable">I use Scrum and Jira to connect product goals with backlog priorities, testable requirements and release decisions.</p>
-  {flow([("Plan around an outcome", "Order the roadmap and Product Backlog by value, dependencies and risk."),
-    ("Make work executable", "Refine Jira epics and stories with acceptance criteria and a clear Sprint Goal."),
-    ("Close the feedback loop", "Review the Increment, check release readiness and use KPIs and OKRs to adapt priorities.")],
-    "From product planning to measurable release outcomes.")}
-  <a href="lab/erp-approval.html#backlog">Open the sample Jira backlog</a>
-</section>'''
 
 
 def operating_model():
@@ -38,15 +24,10 @@ def operating_model():
   <ol class="operating-model">{phases}</ol>
   <p class="model-return">Release and Sprint Review feedback can change the backlog, roadmap or Product Goal.</p>
   <div class="story">
-    <section><h3>Scrum, from goal to Increment</h3>
-      <p>The Product Owner is accountable for maximizing value and managing an ordered Product Backlog. The Scrum Master helps the team establish Scrum and improve effectiveness. The Developers create and adapt their Sprint Backlog and meet the Definition of Done.</p>
-      <p>Sprint Planning is collaborative. The Scrum Team defines a Sprint Goal. The Developers size the work and select what to take on after discussing value and trade-offs with the Product Owner. Backlog refinement is ongoing. At Sprint Review, the team and stakeholders inspect the outcome and adapt what comes next. At the Daily Scrum, Developers inspect progress toward the Sprint Goal and adapt their plan. At the Sprint Retrospective, the Scrum Team decides how to improve quality and effectiveness.</p>
-      <p>Use a Definition of Ready only if the team finds it useful. Story points are optional. If used, velocity is a planning signal for the team. For continuous work, use Kanban WIP limits, cycle time and blocked-work age to expose constraints. Use Lean experiments to test the smallest change that could remove a bottleneck. Keep UAT and rollout gates explicit, and release a Done Increment when appropriate.</p>
-      <p><a href="https://scrumguides.org/scrum-guide.html">Official Scrum Guide</a></p></section>
     <section id="jira"><h3>Jira &amp; Agile Product Operations</h3>
-      <p>I use Jira and Scrum to connect product goals to work a team can prioritize and deliver. Put the user outcome and acceptance criteria on the story, connect related epics, tasks and bugs, and link dependencies and release scope. Keep the ticket and its API or design references in sync so the team can trace what changed.</p>
-      <p>On a Scrum board, look at sprint scope and blocked issues before adjusting the plan. For Kanban, review aging work and WIP before starting more. Use JQL filters for a release or blocked-work view. Read a sprint report or burndown alongside scope changes and keep delivery signals separate from product outcomes.</p>
-      <p><a href="lab/erp-approval.html#backlog">Review a Jira-ready backlog with field mapping</a> · <a href="lab/design-handoff.html">See a design-to-Jira traceability example</a></p></section>
+      <p>I use Jira and Scrum to connect work in delivery to the requirements and acceptance behavior it supports. I review the story alongside its business rules, design reference and API contract so the team can see what changes and how to verify it.</p>
+      <p>In the proposed ERP Sprint 1, DEMO-06 makes reference validation testable. It depends on draft recovery and read-only lookup. The Sprint Goal ends at submission. Assignment, review and the pilot release gates follow in later work.</p>
+      <p><a href="lab/erp-approval.html#backlog">Inspect the Jira backlog and field mapping</a> · <a href="lab/design-handoff.html">Follow the Figma–Jira–API handoff</a> · <a href="https://scrumguides.org/scrum-guide.html">Official Scrum Guide</a></p></section>
   </div>
 </section>'''
 
