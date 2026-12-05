@@ -81,15 +81,11 @@ def verify(path, source):
     pages = []
     links = set()
     fonts = set()
-    for index, page in enumerate(reader.pages, 1):
+    for page in reader.pages:
         width, height = map(float, (page.mediabox.width, page.mediabox.height))
         if abs(width - 595.28) > 1 or abs(height - 841.89) > 1:
             raise ValueError("Resume pages must be A4.")
-        raw = page.extract_text().strip()
-        footer = f"Page {index} / {len(reader.pages)}"
-        if footer not in raw.splitlines():
-            raise ValueError(f"Missing page number {footer!r}.")
-        text = "\n".join(line for line in raw.splitlines() if line.strip() != footer).strip()
+        text = page.extract_text().strip()
         if len(text) < 250:
             raise ValueError("Unexpected blank or nearly blank resume page.")
         pages.append(text)

@@ -28,7 +28,7 @@ def resume():
       <li><a href="{e(PROFILE["github"])}">GitHub</a></li>
       <li><a href="{e(BASE)}">Portfolio</a></li>'''
     roles = []
-    for role in DATA["experience"]:
+    for position, role in enumerate(DATA["experience"]):
         descriptions = [e(item) for item in role["resume"]]
         if case_id := role.get("case"):
             project = PROJECTS[case_id]
@@ -36,11 +36,16 @@ def resume():
             label = e(role["caseLabel"])
             for index, description in enumerate(descriptions):
                 if label in description:
-                    descriptions[index] = description.replace(label, f'<a href="{case_url}">{label}</a>', 1)
+                    descriptions[index] = description.replace(label, f'<a class="evidence-link" href="{case_url}">{label}</a>', 1)
                     break
+        if position < 2:
+            bullets = "".join(f"<li>{item}</li>" for item in descriptions)
+            body = f'<p class="organization">{e(role["title"])}</p><ul>{bullets}</ul>'
+        else:
+            body = f'<p><span class="organization">{e(role["title"])}.</span> {" ".join(descriptions)}</p>'
         roles.append(f'''<article class="entry role-entry">
   <div class="entry-heading"><h3>{e(role["company"])}</h3><span class="date">{e(dates(role))}</span></div>
-  <p class="organization">{e(role["title"])}</p><ul>{''.join(f'<li>{item}</li>' for item in descriptions)}</ul>
+  {body}
 </article>''')
     project_routes = {item["id"]: item["route"] for item in PRODUCT["engineering"]}
     project_routes.update({item["id"]: item["route"] for item in CASE_STUDIES + DATA["labs"]})
@@ -48,24 +53,21 @@ def resume():
     projects = []
     for key in DATA["resumeProjects"]:
         item = project_details[key]
-        title = e(item["title"])
+        title = e(item.get("resumeTitle", item["title"]))
         if case_route := project_routes.get(key):
             title = f'<a href="{e(urljoin(BASE, case_route))}">{title}</a>'
-        projects.append(f'<article class="entry project"><h3>{title}</h3><p>{e(item["resume"])}</p></article>')
-    *competencies, (engineering_label, engineering_summary) = DATA["resumeCompetencies"]
-    stack_skills = [
-        ("C# and .NET", "ASP.NET Core, Entity Framework Core, SQL Server, MediatR, Dapper and OpenAPI."),
-        ("Java and Spring Boot", "REST, Android, Hibernate and PostgreSQL/PostGIS."),
-        ("React and Next.js", "API integration for an operations dashboard and interactive React map views."),
-        ("Systems and delivery", engineering_summary),
-    ]
+        kind = item.get("resumeType", item["type"])
+        projects.append(f'''<article class="entry project">
+  <h3>{title} <span class="project-type">· {e(kind)}</span></h3><p>{e(item["resume"])}</p>
+</article>''')
     degrees = "".join(
-        f'<p><strong>{e(item["degree"])}</strong>, {e(item["institution"])}. {e(item["date"])}. {e(item["detail"])}</p>'
+        f'<p><strong>{e(item["degree"])}</strong>, {e(item["institution"])} · {e(item["date"])}'
+        + (f' · {e(item["resumeDetail"])}' if "resumeDetail" in item else "") + "</p>"
         for item in DATA["education"]
     )
     research = DATA["research"]
-    publications = "".join(
-        f'<p>{e(item["authors"])}. <a href="{e(item["url"])}">{e(item["title"])}</a> {e(item["venue"])}, {e(item["date"][:4])}.</p>'
+    publications = " · ".join(
+        f'<a href="{e(item["url"])}">{e(item.get("resumeTitle", item["title"]))} ({e(item["date"][:4])})</a>'
         for item in DATA["publications"]
     )
     return f'''{head(route, f'{PROFILE["name"]} | {PROFILE["role"]} Resume', PROFILE["summary"], "resume.css")}
@@ -84,19 +86,13 @@ def resume():
       <p class="role">{e(PROFILE["role"])}</p>
       <ul class="contact" aria-label="Contact and profiles">{contact}</ul>
     </header>
-    <section class="profile-summary" aria-labelledby="profile-title"><h2 id="profile-title">Professional Summary</h2><p class="summary">{e(PROFILE["summary"])}</p></section>
-    <p class="stack-summary"><strong>Engineering.</strong> C#/.NET, ASP.NET Core, Java, Spring Boot, React and Next.js.</p>
-    <section aria-labelledby="experience"><h2 id="experience">Professional Experience</h2>{''.join(roles[:2])}</section>
-    <section class="skills primary-skills" aria-labelledby="competencies">
-      <h2 id="competencies">Product &amp; Delivery</h2>{skill_lines(competencies)}
-      <p class="skill-line"><strong>Independent product simulation.</strong> <a href="{e(urljoin(BASE, "lab/api-product-brief.html"))}">Partner API launch</a> covers discovery questions, prioritization, stakeholder alignment, pilot rollout and KPIs using a fictional scenario.</p>
+    <section class="profile-summary" aria-labelledby="profile-title"><h2 id="profile-title">Profile</h2><p>{e(PROFILE["summary"])}</p></section>
+    <section aria-labelledby="experience"><h2 id="experience">Professional Experience</h2>{''.join(roles)}</section>
+    <section aria-labelledby="projects"><h2 id="projects">Independent Product Work</h2>{''.join(projects)}</section>
+    <section class="skills" aria-labelledby="skills"><h2 id="skills">Skills</h2>{skill_lines(DATA["resumeCompetencies"])}</section>
+    <section class="education" aria-labelledby="education"><h2 id="education">Education &amp; Research</h2>{degrees}
+      <p><strong>Research.</strong> <a href="{e(research["url"])}">TinyML edge-cloud inference</a> · {publications}</p>
     </section>
-    <section class="skills resume-page-two" aria-labelledby="skills"><h2 id="skills">{e(engineering_label)}</h2>{skill_lines(stack_skills)}</section>
-    <section aria-labelledby="projects"><h2 id="projects">Selected Product &amp; Engineering Projects</h2>{''.join(projects)}</section>
-    <section aria-labelledby="additional-experience"><h2 id="additional-experience">Additional Experience</h2>{''.join(roles[2:])}</section>
-    <section class="education" aria-labelledby="education"><h2 id="education">Education</h2>{degrees}</section>
-    <section class="education" aria-labelledby="research"><h2 id="research">Research and Publication</h2>
-      <p><strong><a href="{e(research["url"])}">{e(research["title"])}</a></strong>. {e(research["resume"])}</p>{publications}</section>
   </main>
 </body>
 </html>
