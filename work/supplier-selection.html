@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supplier Selection and Award Workflows | Alireza Nobakht</title>
+  <meta name="description" content="Support a shared supplier award when requests can be handled together and separate decisions when they cannot.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5ef">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151e1b">
+  <link rel="canonical" href="https://alirezanobakht2004.github.io/work/supplier-selection.html">
+  <link rel="icon" href="../assets/icons/favicon-32.png?v=3" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/icons/favicon.svg?v=3" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="../css/portfolio.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Supplier Selection and Award Workflows | Alireza Nobakht">
+  <meta property="og:description" content="Support a shared supplier award when requests can be handled together and separate decisions when they cannot.">
+  <meta property="og:url" content="https://alirezanobakht2004.github.io/work/supplier-selection.html">
+  <meta property="og:image" content="https://alirezanobakht2004.github.io/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Manager &amp; Backend Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alirezanobakht2004.github.io/#person","name":"Alireza Nobakht","url":"https://alirezanobakht2004.github.io/","image":"https://alirezanobakht2004.github.io/assets/images/full_profile.webp","sameAs":["https://www.linkedin.com/in/alireza-nobakht-work","https://github.com/alirezanobakht2004"],"description":"Technical Product Manager & Backend Engineer | Product requirements, delivery and hands-on engineering","knowsAbout":["Technical Product Management","Product Strategy","Product Discovery","Agile Delivery","Scrum","Jira","Requirements Engineering","Product Analytics","C#/.NET","Java","Spring Boot","React","Next.js","Software Architecture"],"worksFor":{"@type":"Organization","name":"Top Tec · MVM Group"},"jobTitle":"Backend Developer & Software Engineer"},{"@type":"CreativeWork","@id":"https://alirezanobakht2004.github.io/work/supplier-selection.html#page","name":"Supplier Selection and Award Workflows | Alireza Nobakht","description":"Support a shared supplier award when requests can be handled together and separate decisions when they cannot.","url":"https://alirezanobakht2004.github.io/work/supplier-selection.html","author":{"@id":"https://alirezanobakht2004.github.io/#person"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/">Alireza Nobakht</a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../work/index.html" aria-current="page">Work</a><a href="../competencies.html">Competencies</a><a href="../engineering.html">Engineering</a><a href="../experience.html">Experience</a><a href="../lab/index.html">Workbench</a><a href="../about.html">About</a></nav>
+    <a class="header-resume" href="../assets/resumes/alireza-nobakht-technical-product-resume.html">Resume</a>
+  </div>
+</header>
+<main id="main">
+
+<div class="shell interior"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><a href="../work/index.html">Work</a><span aria-current="page">Case study</span></nav>
+<header class="interior-header"><p class="eyebrow">Commercial decision workflows · Top Tec</p><h1>Supplier Selection and Award Workflows</h1><p class="hero-lede">Support a shared supplier award when requests can be handled together and separate decisions when they cannot.</p></header>
+<dl class="case-meta">
+  <div><dt>Context</dt><dd>Professional work</dd></div>
+  <div><dt>My role</dt><dd>Backend developer implementing commercial workflow and validation rules</dd></div>
+  <div><dt>Engineering</dt><dd>C#/.NET · Candidate queries · Workflow validation</dd></div>
+</dl>
+<dl class="case-brief">
+  <div><dt>Decision</dt><dd>Offer two decision paths: apply one award across requests, or record a supplier choice per request.</dd></div>
+  <div><dt>My contribution</dt><dd>I implemented the selection workflow in C#/.NET, including candidate queries, filters and validation for shared and request-specific decisions.</dd></div>
+  <div><dt>Delivered</dt><dd>The implemented workflow supports shared and request-specific decisions, with validation and candidate filters.</dd></div>
+</dl>
+
+<div class="interior-grid">
+  <nav class="toc" aria-label="Case study contents"><h2>On this page</h2><ol><li><a href="#scope">Problem and users</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#decision">Decision and trade-offs</a></li><li><a href="#contribution">My contribution</a></li><li><a href="#artifacts">Product artifacts</a></li><li><a href="#architecture">Implementation</a></li><li><a href="#outcome">Outcome and evidence</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#measurement">What I’d measure next</a></li></ol></nav>
+  <div class="story"><section id="scope"><h2>Problem and users</h2><p>A commercial selection workflow needed to cover grouped requests as well as requests that needed different suppliers. Candidate review had to stay tied to the relevant product and commercial offer.</p><p><strong>Users.</strong> Commercial reviewers selecting suppliers for one or more requests.</p></section><section id="requirements"><h2>Requirements</h2><p>Reviewers needed to filter eligible candidates by product, supplier and prior offer. The workflow also needed validation that accounted for whether the reviewer was making a shared award or a request-specific selection.</p></section><section id="decision"><h2>Decision and trade-offs</h2><p>Offer two decision paths: apply one award across requests, or record a supplier choice per request.</p><p><strong>Retrospective comparison.</strong> A shared-award-only workflow would be simpler but would leave no direct way to represent requests needing different suppliers. A request-only flow would force reviewers to repeat the choice when one award covers the group.</p></section><section id="contribution"><h2>My contribution</h2><p>I implemented the selection workflow in C#/.NET, including candidate queries, filters and validation for shared and request-specific decisions.</p></section><section id="artifacts"><h2>Product artifacts</h2><figure class="artifact"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Area</th><th role="columnheader" scope="col">User need</th><th role="columnheader" scope="col">Behavior</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Candidate review</th><td role="cell"><span class="matrix-label" aria-hidden="true">User need</span>Find the offers relevant to the decision</td><td role="cell"><span class="matrix-label" aria-hidden="true">Behavior</span>Filter candidates by product, supplier or prior offer</td></tr><tr role="row"><th role="rowheader" scope="row">Shared award</th><td role="cell"><span class="matrix-label" aria-hidden="true">User need</span>Use one selection when the requests can be handled together</td><td role="cell"><span class="matrix-label" aria-hidden="true">Behavior</span>Apply one award across the requests</td></tr><tr role="row"><th role="rowheader" scope="row">Request-specific award</th><td role="cell"><span class="matrix-label" aria-hidden="true">User need</span>Use different suppliers where requests differ</td><td role="cell"><span class="matrix-label" aria-hidden="true">Behavior</span>Record decisions per request</td></tr><tr role="row"><th role="rowheader" scope="row">Validation</th><td role="cell"><span class="matrix-label" aria-hidden="true">User need</span>Know when a choice cannot be applied</td><td role="cell"><span class="matrix-label" aria-hidden="true">Behavior</span>Check the submitted selection against the chosen award mode</td></tr></tbody></table><figcaption>Retrospective product artifact. The examples summarize workflow behavior at a conceptual level.</figcaption></figure><p class="note"><strong>Illustrative acceptance criterion.</strong> A reviewer can make one shared award or select different eligible candidates for separate requests, subject to the validation rules for that path.</p></section><section id="architecture"><h2>Implementation</h2><p>Candidate queries and filters narrow the set of offers under consideration. The selection workflow applies the shared or request-specific choice and validates the submission before it is accepted.</p></section><section id="outcome"><h2>Outcome and evidence</h2><p>The code was merged with both decision paths implemented. The result documented here is the supported workflow behavior.</p></section><section id="reflection"><h2>Reflection</h2><p>The decision model needs to represent the reviewer’s intent. The workflow is easier to understand when the two paths are explicit and the same mode is reflected in selection and validation.</p></section><section id="measurement"><h2>What I’d measure next</h2><p>After rollout, compare time to review a group of requests and the share of submissions that need correction. Segment by award mode and check which validation rules account for the most corrections.</p></section></div>
+</div><nav class="adjacent" aria-label="Related entries"><a href="../hiro-operations-management-platform.html"><span>Next</span>ERP, Management &amp; User Workflows</a></nav>
+<nav class="actions related-competencies" aria-label="Related competencies"><a href="../competencies.html#requirements">Requirements Engineering &amp; Business Analysis</a><a href="../competencies.html#prioritization">Product Prioritization</a><a href="../competencies.html#delivery">Product Delivery &amp; Execution</a><a href="../competencies.html#business">Business &amp; Commercial Acumen</a></nav>
+<div class="actions"><a href="../work/index.html">All work</a></div></div>
+</main>
+<footer class="shell footer">
+  <span>Alireza Nobakht</span>
+  <a href="/#contact">Contact</a>
+</footer>
+</body>
+</html>

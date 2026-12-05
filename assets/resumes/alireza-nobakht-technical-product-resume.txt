@@ -2,40 +2,34 @@ Alireza Nobakht
 Technical Product Manager & Backend Engineer
 Tehran, Iran alireza.nobakht2004@gmail.com LinkedIn GitHub Portfolio
 Professional Summary
-Backend engineer with 3+ years of software engineering experience, focused on Technical
-Product Management. I use requirements engineering to turn user needs and business rules into
-testable scope, work in Jira and Scrum, and build backend services that integrate with user-facing
-interfaces.
+Backend engineer with 3+ years of experience shaping and delivering software for operations and
+field users. I turn business rules into testable product requirements, work through trade-offs
+across user flows and APIs, and build the .NET and Java services that make those decisions
+work.
 Engineering. C#/.NET, ASP.NET Core, Java, Spring Boot, React and Next.js.
 Professional Experience
 Tadbir Afzar Poshtiban Tec (Top Tec), MVM Group Aug 2026 - Present
 Backend Developer & Software Engineer
+Implemented a C#/.NET supplier selection workflow supporting one shared award or a separate
+choice per request, with eligibility filters and validation for both decision paths.
 Translate engineering workflow requirements into C# and ASP.NET Core features for an EPC ERP,
 tracing each change to the process steps and records it affects.
-Contribute to commercial workflows governed by contractual, legal and financial rules, implementing
-application and persistence changes with Entity Framework Core and SQL Server.
+Implement application and persistence changes in EF Core and SQL Server for workflows governed
+by contractual and financial rules.
 Hiromap (Hirongar Pars Company) Sep 2023 - Aug 2026
 Software Developer & Embedded Systems Engineer
-Contributed to ERP, management and user-facing design for Hiro’s inventory, devices, manufacturing
-and repairs. Defined role-aware ASP.NET Core contracts and integrated operational signals into the
-Next.js dashboard.
-Built Java/Spring Boot REST services with Hibernate and PostgreSQL/PostGIS and integrated them
-with interactive React map views, so users could inspect records by location.
-Built Java/Android capture with local validation and sync, and implemented progress, retry and resume
-for cross-platform device transfers.
-Product & Business Competencies
-Product Strategy & Discovery. Vision, discovery, customer research, MVP scope, roadmapping and
-prioritization.
-Agile & Product Operations. Scrum, Kanban, Jira, Product Backlog refinement, Sprint Planning and
-release readiness.
-Requirements & Product Design. PRDs and BRDs, workflow modeling, business rules, user stories,
-acceptance criteria and UX handoff.
-Analytics & Business. KPIs, OKRs, product analytics, experimentation, business value, go-to-market
-and adoption.
-Stakeholder Management & Leadership. Cross-functional alignment, trade-offs, risk and dependency
-management.
-Product work sample. ERP approval pilot, an independent exercise linking a prioritized roadmap to
-Jira stories, acceptance criteria, rollout and KPIs.
+Designed and implemented offline validation and sync for a Java/Android field workflow, allowing
+users to correct invalid observations on site and synchronize them when connectivity returned.
+Contributed to Hiro’s ERP, management and user-facing workflows across inventory, devices,
+manufacturing and repairs. Defined role-aware ASP.NET Core contracts and surfaced work needing
+attention in the Next.js dashboard.
+Built Java/Spring Boot services with Hibernate and PostgreSQL/PostGIS and integrated them with
+interactive React map views so users could inspect records by location.
+Product & Delivery
+Requirements engineering. Workflow modeling, user stories, acceptance criteria and UX handoff.
+Agile delivery. Jira, Scrum, Product Backlog refinement, dependency mapping and release readiness.
+Independent product simulation. Partner API launch covers discovery questions, prioritization,
+stakeholder alignment, pilot rollout and KPIs using a fictional scenario.
 
 Engineering & Technical Product Management
 C# and .NET. ASP.NET Core, Entity Framework Core, SQL Server, MediatR, Dapper and OpenAPI.

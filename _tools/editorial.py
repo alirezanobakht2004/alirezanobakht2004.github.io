@@ -173,10 +173,11 @@ def experience():
         details = "".join(f'<div><h3>{e(k)}</h3><p>{e(v)}</p></div>' for k,v in role["details"])
         project_link = ('<div class="actions"><a href="hiro-operations-management-platform.html">Hiro operations</a>'
                         '<a href="work/geospatial.html">Java and React maps</a><a href="work/offline-survey.html">Offline Survey</a>'
-                        '<a href="work/connected-systems.html">Connected systems</a></div>') if role.get("case") else ""
+                        '<a href="work/connected-systems.html">Connected systems</a></div>') if role["id"] == "hiromap" else ""
         details_markup = f'<div class="skills-grid">{details}</div>' if details else ""
         if role["id"] == "top-tec":
-            project_link = f'<nav class="actions related-competencies" aria-label="Requirements and business competencies">{competency_links(("requirements", "business"), route)}</nav>'
+            project_link = f'''<div class="actions"><a href="work/supplier-selection.html">Supplier selection case study</a></div>
+<nav class="actions related-competencies" aria-label="Requirements and business competencies">{competency_links(("requirements", "business"), route)}</nav>'''
         entries.append(f'''<article class="section role-section" id="{e(role["id"])}">
   <p class="eyebrow">{e(dates(role))}</p><h2>{e(role["short"])}</h2><p class="role-name">{e(role["title"])}</p>
   <p>{e(role["web"])}</p>{details_markup}{project_link}</article>''')

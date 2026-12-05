@@ -83,12 +83,11 @@ def check_content():
     stages = ["Market and customer", "Strategy", "Discovery", "Requirements", "Prioritization", "Roadmap", "Design", "Architecture", "Development", "Agile delivery", "Release", "Measurement", "Improvement"]
     assert [entry[0] for entry in CAPABILITIES["lifecycle"]] == stages
     assert [label for label, _ in DATA["resumeCompetencies"]] == [
-        "Product Strategy & Discovery", "Agile & Product Operations", "Requirements & Product Design",
-        "Analytics & Business", "Stakeholder Management & Leadership", "Engineering & Technical Product Management",
+        "Requirements engineering", "Agile delivery", "Engineering & Technical Product Management",
     ]
     decisions = DATA["selectedDecisions"]
-    assert len({item["id"] for item in decisions}) == len({item["lens"] for item in decisions}) == len(decisions) == 4
-    assert {item["id"] for item in decisions} <= {item["id"] for item in DATA["projects"] if "route" in item}
+    assert len({item["id"] for item in decisions}) == len({item["lens"] for item in decisions}) == len(decisions)
+    assert {item["id"] for item in decisions} == {item["id"] for item in DATA["projects"] if "route" in item}
     assert len({entry["id"] for entry in PRODUCT["flagship"]}) == len(PRODUCT["flagship"])
     for section in PRODUCT["flagship"]:
         if "rows" in section:

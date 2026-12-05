@@ -199,11 +199,11 @@
       "pillar": "analytics-growth",
       "title": "Business & Commercial Acumen",
       "statement": "Evaluate workflow value in terms of time, costs, adoption and control requirements.",
-      "application": "Top Tec work crosses engineering and selected commercial workflows. The ERP business case distinguishes operating benefits from build and adoption costs.",
+      "application": "The Top Tec supplier selection case shows how commercial requests translate into shared or request-specific award decisions, with eligibility rules and inputs for each path.",
       "methods": "EPC ERP · cost-benefit analysis · comparative options",
-      "deliverable": "Commercial scope and value model",
-      "route": "experience.html#top-tec",
-      "label": "Top Tec ERP context",
+      "deliverable": "Supplier selection workflow",
+      "route": "work/supplier-selection.html",
+      "label": "Top Tec supplier selection case",
       "evidenceType": "Professional work"
     },
     {

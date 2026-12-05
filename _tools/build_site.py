@@ -34,7 +34,10 @@ def resume():
             project = PROJECTS[case_id]
             case_url = e(urljoin(BASE, project["route"]))
             label = e(role["caseLabel"])
-            descriptions[0] = descriptions[0].replace(label, f'<a href="{case_url}">{label}</a>', 1)
+            for index, description in enumerate(descriptions):
+                if label in description:
+                    descriptions[index] = description.replace(label, f'<a href="{case_url}">{label}</a>', 1)
+                    break
         roles.append(f'''<article class="entry role-entry">
   <div class="entry-heading"><h3>{e(role["company"])}</h3><span class="date">{e(dates(role))}</span></div>
   <p class="organization">{e(role["title"])}</p><ul>{''.join(f'<li>{item}</li>' for item in descriptions)}</ul>
@@ -85,8 +88,8 @@ def resume():
     <p class="stack-summary"><strong>Engineering.</strong> C#/.NET, ASP.NET Core, Java, Spring Boot, React and Next.js.</p>
     <section aria-labelledby="experience"><h2 id="experience">Professional Experience</h2>{''.join(roles[:2])}</section>
     <section class="skills primary-skills" aria-labelledby="competencies">
-      <h2 id="competencies">Product &amp; Business Competencies</h2>{skill_lines(competencies)}
-      <p class="skill-line"><strong>Product work sample.</strong> <a href="{e(urljoin(BASE, FLAGSHIP))}">ERP approval pilot</a>, an independent exercise linking a prioritized roadmap to Jira stories, acceptance criteria, rollout and KPIs.</p>
+      <h2 id="competencies">Product &amp; Delivery</h2>{skill_lines(competencies)}
+      <p class="skill-line"><strong>Independent product simulation.</strong> <a href="{e(urljoin(BASE, "lab/api-product-brief.html"))}">Partner API launch</a> covers discovery questions, prioritization, stakeholder alignment, pilot rollout and KPIs using a fictional scenario.</p>
     </section>
     <section class="skills resume-page-two" aria-labelledby="skills"><h2 id="skills">{e(engineering_label)}</h2>{skill_lines(stack_skills)}</section>
     <section aria-labelledby="projects"><h2 id="projects">Selected Product &amp; Engineering Projects</h2>{''.join(projects)}</section>

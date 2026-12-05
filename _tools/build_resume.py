@@ -111,8 +111,9 @@ def verify(path, source):
     check_text_parity(text, "".join(source.text))
     if links != source.links:
         raise ValueError(f"PDF link parity failed. Missing: {sorted(source.links - links)}. Extra: {sorted(links - source.links)}.")
-    required = ("Jira", "Scrum", "Product Backlog", "Roadmapping", "Stakeholder Management",
-                "Requirements Engineering", "Prioritization", "KPIs", "OKRs", "UX handoff",
+    required = ("Jira", "Scrum", "Product Backlog", "stakeholder alignment",
+                "Requirements engineering", "prioritization", "KPIs", "UX handoff",
+                "supplier selection", "correct invalid observations on site", "Independent product simulation",
                 "Technical Product Manager", "Backend Engineer", "C#/.NET", "ASP.NET Core",
                 "Java", "Spring Boot", "React", "Next.js")
     first_page = normalized_text(pages[0]).casefold()

@@ -3,7 +3,7 @@
     "name": "Alireza Nobakht",
     "role": "Technical Product Manager & Backend Engineer",
     "intake": "I shape software products from the user workflow to the systems behind it. I turn ambiguous needs into testable requirements, make trade-offs about what to ship, and build the APIs and integrations that support it.",
-    "summary": "Backend engineer with 3+ years of software engineering experience, focused on Technical Product Management. I use requirements engineering to turn user needs and business rules into testable scope, work in Jira and Scrum, and build backend services that integrate with user-facing interfaces.",
+    "summary": "Backend engineer with 3+ years of experience shaping and delivering software for operations and field users. I turn business rules into testable product requirements, work through trade-offs across user flows and APIs, and build the .NET and Java services that make those decisions work.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
     "url": "https://alirezanobakht2004.github.io/",
@@ -43,7 +43,7 @@
     {
       "id": "product-scope",
       "title": "Choosing what an API needs in its first release",
-      "context": "In an independent partner API exercise, I scoped a documented order-status endpoint and a sandbox. Polling got partners to a first working integration while keeping delivery and retry behavior simpler.",
+      "context": "In a fictional partner API scenario, I scoped a documented order-status endpoint and a sandbox. Polling gave the proposed pilot a simpler integration and retry model.",
       "practice": "I defined success through the first successful sandbox call and quickstart completion. The exercise helped me make the case for webhooks conditional on evidence that partners needed fresher data or were hitting polling limits.",
       "route": "lab/api-product-brief.html",
       "label": "Read the partner API brief"
@@ -56,9 +56,9 @@
       "summary": "A field operations workflow from survey intake to spatial queries and map-based review."
     },
     {
-      "id": "hiro",
-      "area": "Enterprise products · Professional work",
-      "summary": "A company ERP connecting management visibility with role-aware operational and user workflows."
+      "id": "supplier-selection",
+      "area": "Commercial workflows · Professional work",
+      "summary": "Supplier selection with two decision paths: a shared award across requests or separate choices where the requests differ."
     },
     {
       "id": "ledger",
@@ -92,10 +92,13 @@
       "short": "Top Tec · MVM Group",
       "start": "Aug 2026",
       "end": "Present",
+      "case": "supplier-selection",
+      "caseLabel": "supplier selection",
       "web": "I translate changes to engineering and commercial workflows into application behavior. I trace the affected process steps and rules, then implement the corresponding C# API and persistence changes.",
       "resume": [
+        "Implemented a C#/.NET supplier selection workflow supporting one shared award or a separate choice per request, with eligibility filters and validation for both decision paths.",
         "Translate engineering workflow requirements into C# and ASP.NET Core features for an EPC ERP, tracing each change to the process steps and records it affects.",
-        "Contribute to commercial workflows governed by contractual, legal and financial rules, implementing application and persistence changes with Entity Framework Core and SQL Server."
+        "Implement application and persistence changes in EF Core and SQL Server for workflows governed by contractual and financial rules."
       ],
       "details": [
         [
@@ -103,8 +106,8 @@
           "Trace changes in engineering workflows to the process steps and records they affect. Use those boundaries to define the behavior that needs to change in the ASP.NET Core application."
         ],
         [
-          "Business rules and data",
-          "Contribute to selected commercial workflows where contractual, legal and financial rules affect the required behavior. Implement changes to the application and its records using Entity Framework Core and SQL Server."
+          "Supplier selection rules",
+          "Implemented shared and request-specific supplier selection, with eligibility filters and validation reflecting the commercial workflow."
         ]
       ],
       "id": "top-tec"
@@ -119,9 +122,9 @@
       "end": "Aug 2026",
       "web": "I contributed to the design of the company ERP, management tools and user-facing workflows. My work spanned operational rules and access, the Next.js management dashboard, and Java services and Android tools for field teams.",
       "resume": [
-        "Contributed to ERP, management and user-facing design for Hiro’s inventory, devices, manufacturing and repairs. Defined role-aware ASP.NET Core contracts and integrated operational signals into the Next.js dashboard.",
-        "Built Java/Spring Boot REST services with Hibernate and PostgreSQL/PostGIS and integrated them with interactive React map views, so users could inspect records by location.",
-        "Built Java/Android capture with local validation and sync, and implemented progress, retry and resume for cross-platform device transfers."
+        "Designed and implemented offline validation and sync for a Java/Android field workflow, allowing users to correct invalid observations on site and synchronize them when connectivity returned.",
+        "Contributed to Hiro’s ERP, management and user-facing workflows across inventory, devices, manufacturing and repairs. Defined role-aware ASP.NET Core contracts and surfaced work needing attention in the Next.js dashboard.",
+        "Built Java/Spring Boot services with Hibernate and PostgreSQL/PostGIS and integrated them with interactive React map views so users could inspect records by location."
       ],
       "details": [
         [
@@ -241,6 +244,35 @@
   ],
   "certifications": [],
   "projects": [
+    {
+      "id": "supplier-selection",
+      "route": "work/supplier-selection.html",
+      "title": "Supplier Selection and Award Workflows",
+      "category": "Commercial decision workflows · Top Tec",
+      "type": "Professional work",
+      "role": "Backend developer implementing commercial workflow and validation rules",
+      "stack": "C#/.NET · Candidate queries · Workflow validation",
+      "lede": "Support a shared supplier award when requests can be handled together and separate decisions when they cannot.",
+      "problem": "A commercial selection workflow needed to cover grouped requests as well as requests that needed different suppliers. Candidate review had to stay tied to the relevant product and commercial offer.",
+      "users": "Commercial reviewers selecting suppliers for one or more requests.",
+      "constraints": "Reviewers needed to filter eligible candidates by product, supplier and prior offer. The workflow also needed validation that accounted for whether the reviewer was making a shared award or a request-specific selection.",
+      "decision": "Offer two decision paths: apply one award across requests, or record a supplier choice per request.",
+      "alternative": "A shared-award-only workflow would be simpler but would leave no direct way to represent requests needing different suppliers. A request-only flow would force reviewers to repeat the choice when one award covers the group.",
+      "contribution": "I implemented the selection workflow in C#/.NET, including candidate queries, filters and validation for shared and request-specific decisions.",
+      "artifact": [
+        ["Candidate review", "Find the offers relevant to the decision", "Filter candidates by product, supplier or prior offer"],
+        ["Shared award", "Use one selection when the requests can be handled together", "Apply one award across the requests"],
+        ["Request-specific award", "Use different suppliers where requests differ", "Record decisions per request"],
+        ["Validation", "Know when a choice cannot be applied", "Check the submitted selection against the chosen award mode"]
+      ],
+      "acceptance": "A reviewer can make one shared award or select different eligible candidates for separate requests, subject to the validation rules for that path.",
+      "solution": "Candidate queries and filters narrow the set of offers under consideration. The selection workflow applies the shared or request-specific choice and validates the submission before it is accepted.",
+      "proof": "The implemented workflow supports shared and request-specific decisions, with validation and candidate filters.",
+      "outcome": "The code was merged with both decision paths implemented. The result documented here is the supported workflow behavior.",
+      "reflection": "The decision model needs to represent the reviewer’s intent. The workflow is easier to understand when the two paths are explicit and the same mode is reflected in selection and validation.",
+      "measure": "After rollout, compare time to review a group of requests and the share of submissions that need correction. Segment by award mode and check which validation rules account for the most corrections.",
+      "links": ["requirements", "prioritization", "delivery", "business"]
+    },
     {
       "id": "hiro",
       "route": "hiro-operations-management-platform.html",
@@ -669,7 +701,7 @@
       "route": "lab/api-product-brief.html",
       "title": "Design a partner-friendly status API",
       "type": "Independent product exercise",
-      "lede": "A sample brief for partner developers integrating with a fictional order-status platform.",
+      "lede": "An independent launch simulation for a fictional order-status API, from partner discovery and scope decisions to a measurable pilot.",
       "decision": "Start with a documented read endpoint and a sandbox. Add push delivery only when integration evidence justifies it.",
       "sections": [
         [
@@ -677,20 +709,28 @@
           "Partner engineers need to look up order state without reverse-engineering internal codes. Integration owners need predictable contracts, scoped access and clear errors."
         ],
         [
+          "Discovery and stakeholder alignment",
+          "In the fictional scenario, a partner engineer needs a first successful integration, support needs diagnosable errors, and security needs account-level access controls. The discovery plan asks partners to walk through their current setup and shows where access and status interpretation break down. Use a shared decision record to agree on customer-facing status values with operations, scoped access with security, and the smallest contract engineering can support."
+        ],
+        [
           "Minimum useful release",
           "Provide a scoped sandbox and a versioned status read such as GET /v1/orders/{orderId}/status. Return order ID, a normalized status and its last update time. Provide stable responses for invalid credentials, inaccessible orders, rate limits and temporary failures, with retry guidance where appropriate."
         ],
         [
           "Acceptance criteria",
-          "A new partner can complete the sandbox request from the quickstart. A consumer restricted to one account cannot read another account’s order. Adding an optional field leaves existing clients working. Temporary failures include a retry policy."
+          "A new partner can complete the sandbox request from the quickstart and understand the returned status. An account can retrieve only its own orders. Adding an optional field leaves existing clients working. Temporary failures include retry guidance. QA checks the quickstart, access boundaries and failure responses before pilot enrollment."
         ],
         [
           "Compatibility and reliability",
           "Separate additive changes from breaking ones. Communicate migration windows before changing required fields. Start with polling and published rate limits. Evaluate webhooks when polling volumes or freshness needs justify delivery and retry support."
         ],
         [
-          "Success measures",
-          "Measure time to first successful sandbox call, share of partners completing the quickstart, support requests per integration and successful request rate. Review error categories before investing in more endpoints."
+          "Release and adoption plan",
+          "Start with a sandbox cohort. Give partner engineers a quickstart and have support tag each onboarding issue by step. Engineering owns reliability checks, security signs off on scoped access, and product decides whether to broaden access using the pilot readout. Keep webhook delivery outside the first release until the pilot exposes a freshness or traffic constraint."
+        ],
+        [
+          "Synthetic pilot readout",
+          "The example gate is four of five participants completing a first authenticated status request without assistance. In a simulated result, three of five succeed and two stop while configuring access. Hold the wider rollout, improve the quickstart and access feedback, and rerun onboarding. Track time to first success, support requests by step and request failures to determine whether the change addressed the problem. These figures are illustrative and belong to the simulation."
         ]
       ],
       "decisionRecord": {
@@ -731,24 +771,12 @@
   ],
   "resumeCompetencies": [
     [
-      "Product Strategy & Discovery",
-      "Vision, discovery, customer research, MVP scope, roadmapping and prioritization."
+      "Requirements engineering",
+      "Workflow modeling, user stories, acceptance criteria and UX handoff."
     ],
     [
-      "Agile & Product Operations",
-      "Scrum, Kanban, Jira, Product Backlog refinement, Sprint Planning and release readiness."
-    ],
-    [
-      "Requirements & Product Design",
-      "PRDs and BRDs, workflow modeling, business rules, user stories, acceptance criteria and UX handoff."
-    ],
-    [
-      "Analytics & Business",
-      "KPIs, OKRs, product analytics, experimentation, business value, go-to-market and adoption."
-    ],
-    [
-      "Stakeholder Management & Leadership",
-      "Cross-functional alignment, trade-offs, risk and dependency management."
+      "Agile delivery",
+      "Jira, Scrum, Product Backlog refinement, dependency mapping and release readiness."
     ],
     [
       "Engineering & Technical Product Management",
@@ -756,6 +784,12 @@
     ]
   ],
   "selectedDecisions": [
+    {
+      "id": "supplier-selection",
+      "title": "Support shared and request-specific awards",
+      "lens": "Commercial decision workflows",
+      "summary": "I implemented supplier selection in two modes, with candidate filters and validation for each decision path."
+    },
     {
       "id": "hiro",
       "title": "Make access rules part of the API contract",
