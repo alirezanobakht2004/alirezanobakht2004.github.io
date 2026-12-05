@@ -6,10 +6,10 @@ ENGINEERING = "engineering.html"
 
 STACKS = (
     ("dotnet", ".NET and C#",
-     "I build ASP.NET Core Web APIs for enterprise workflows. At Top Tec I use Entity Framework Core and SQL Server for ERP application changes. In Hiro I used Dapper and MediatR to shape SQL-backed operations, with role and device ownership checks at the backend.",
+     "I build ASP.NET Core Web APIs and business applications. At Top Tec I use Entity Framework Core and SQL Server for application and persistence changes. In Hiro I used Dapper and MediatR to shape SQL-backed operations, with role and device ownership checks at the backend.",
      (("EPC ERP at Top Tec", "experience.html#top-tec"), ("Hiro operations", "hiro-operations-management-platform.html"), ("Tender API and tests", "work/tender-management.html"))),
     ("java", "Java and Spring Boot",
-     "I build Spring Boot REST services and Java/Android software. In geospatial work, I used Hibernate and PostgreSQL/PostGIS for survey-data ingestion and spatial queries. Offline Survey uses local GPS capture, validation and later synchronization when connectivity returns.",
+     "I build Spring Boot REST services and Java/Android applications. My work covers Hibernate and PostgreSQL/PostGIS for data ingestion and spatial queries, integration with interactive clients, and resilient capture, validation and synchronization.",
      (("Geospatial data services", "work/geospatial.html"), ("Offline Survey", "work/offline-survey.html"))),
 )
 
@@ -42,9 +42,12 @@ def expertise_page():
         for title, copy, route, label in PRACTICES
     )
     return site_page(ENGINEERING, f'Engineering Expertise | {PROFILE["name"]}',
-        "Hands-on .NET, Java and backend engineering across ERP, operations, field software and connected systems.", f'''
+        "Hands-on C#/.NET and Java engineering across APIs, data systems, integrations, architecture and reliability.", f'''
 <div class="shell interior">{crumb(ENGINEERING, "Engineering")}
-{intro("Engineering expertise", "I build .NET and Java systems for enterprise and field workflows. I start by defining what a system should do, who can act, and how a user recovers when it fails.")}
+{intro("Engineering expertise", "I build .NET and Java software, design APIs and model system behavior. I start with what users need to do, who can act and how the system should recover when something fails.")}
+<nav id="stacks" class="quick-links" aria-label="Jump to a stack">
+  <a href="#dotnet">.NET and C#</a><a href="#java">Java and Spring Boot</a>
+</nav>
 <div class="engineering-grid expertise-stacks">{stacks}</div>
 <section class="section" aria-labelledby="practices-title">
   <div class="section-head"><h2 id="practices-title">System design and delivery</h2></div>

@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
 from build_site import BASE, DATA, PAGES, RESUME, ROOT
+from operations import BACKLOG_CSV
 from product import CAPABILITIES, PRODUCT
 
 
@@ -59,7 +60,7 @@ def check_content():
     profile = DATA["profile"]
     for key in ("name", "role", "summary", "email", "url", "resume"):
         assert profile.get(key), f"Missing profile field {key}"
-    assert profile["role"] == "Technical Product Manager | Software Engineer"
+    assert profile["role"] == "Technical Product Manager"
     for collection in ("experience", "projects", "labs"):
         entries = DATA[collection]
         identifiers = [item["id"] for item in entries]
@@ -76,17 +77,31 @@ def check_content():
     assert {entry["pillar"] for entry in domains} == {entry["id"] for entry in pillars}
     expected_groups = [{1, 2, 3}, {4, 5, 6}, {7, 8, 9, 20}, {15, 16, 17}, {18}, {10, 11}, {12, 13, 14}, {19}]
     assert [{entry["number"] for entry in domains if entry["pillar"] == pillar["id"]} for pillar in pillars] == expected_groups
-    assert all(entry["confirmedByOwner"] and entry["statement"] and entry["route"] for entry in domains)
+    assert all(entry["statement"] and entry["route"] and entry["methods"] for entry in domains)
     stages = ["Market and customer", "Strategy", "Discovery", "Requirements", "Prioritization", "Roadmap", "Design", "Architecture", "Development", "Agile delivery", "Release", "Measurement", "Improvement"]
     assert [entry[0] for entry in CAPABILITIES["lifecycle"]] == stages
-    assert list(DATA["resumeCompetencies"]) == ["product", "business", "engineering", "additional"]
-    assert [entry[0] for entry in DATA["resumeCompetencies"]["engineering"]] == [item["label"] for item in DATA["skills"][1:3]]
+    assert [label for label, _ in DATA["resumeCompetencies"]] == [
+        "Product Strategy & Discovery", "Agile & Product Operations", "Requirements & Product Design",
+        "Analytics & Business", "Stakeholder Management & Leadership", "Engineering & Technical Product Management",
+    ]
+    decisions = DATA["selectedDecisions"]
+    assert len({item["id"] for item in decisions}) == len({item["lens"] for item in decisions}) == len(decisions) == 4
+    assert {item["id"] for item in decisions} <= {item["id"] for item in DATA["projects"] if "route" in item}
     assert len({entry["id"] for entry in PRODUCT["flagship"]}) == len(PRODUCT["flagship"])
     for section in PRODUCT["flagship"]:
         if "rows" in section:
             assert all(len(row) == len(section["headers"]) for row in section["rows"]), section["id"]
         if example := section.get("secondary"):
             assert example["caption"] and all(len(row) == len(example["headers"]) for row in example["rows"]), section["id"]
+    backlog = PRODUCT["backlog"]
+    assert 12 <= len(backlog) <= 18
+    assert [row["id"] for row in backlog] == list(range(1, len(backlog) + 1))
+    by_id = {row["id"]: row for row in backlog}
+    for row in backlog:
+        assert row["acceptance"] and row["release"] and row["scope"]
+        assert all(dep in by_id and dep != row["id"] for dep in row["dependencies"]), row["id"]
+        if row["parent"]:
+            assert row["parent"] < row["id"] and by_id[row["parent"]]["type"] == "Epic", row["id"]
     previous_start = None
     for entry in DATA["experience"]:
         start = datetime.strptime(entry["start"], "%b %Y")
@@ -121,7 +136,9 @@ def main():
         assert page.canonicals == [expected], route
         schema = source.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
         person = json.loads(schema)["@graph"][0]
-        assert person["@type"] == "Person" and person["description"] == DATA["profile"]["role"], route
+        profile = DATA["profile"]
+        assert person["@type"] == "Person" and person["description"] == f'{profile["role"]} | {profile["support"]}', route
+        assert {"Product Strategy", "Jira", "Scrum", "C#/.NET", "Java"} <= set(person["knowsAbout"]), route
         assert person["jobTitle"] == DATA["experience"][0]["title"], route
         assert not re.search(r"pursuing technical product|aspiring product manager|transitioning into management", source, re.I), route
         pages[path] = page
@@ -138,7 +155,7 @@ def main():
                     assert fragment in pages[dest].ids, (path, href)
         for href in page.downloads:
             downloads.add(target(path, href)[0])
-    assert downloads == {ROOT / (RESUME + ".pdf"), ROOT / "lab/erp-approval-brief.txt"}
+    assert downloads == {ROOT / (RESUME + ".pdf"), ROOT / "lab/erp-approval-brief.txt", ROOT / BACKLOG_CSV}
     assert (ROOT / (RESUME + ".txt")).is_file()
     assert (ROOT / "assets/images/social-preview.png").is_file()
     for name in ("dotnet-backend", "java-spring-boot-backend"):

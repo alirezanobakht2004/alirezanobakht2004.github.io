@@ -34,8 +34,8 @@ def schema_for(route, title, description):
         "url": BASE,
         "image": urljoin(BASE, PROFILE["photo"]),
         "sameAs": [PROFILE["linkedin"], PROFILE["github"]],
-        "description": PROFILE["role"],
-        "knowsAbout": ["Technical Product Management", "Software Engineering", "Enterprise Resource Planning", "Product Discovery", "C#/.NET", "Java", "Spring Boot", "REST APIs", "Software Architecture"],
+        "description": f'{PROFILE["role"]} | {PROFILE["support"]}',
+        "knowsAbout": ["Technical Product Management", "Product Strategy", "Product Discovery", "Agile Delivery", "Scrum", "Jira", "Requirements Engineering", "Product Analytics", "C#/.NET", "Java", "Software Architecture"],
         "worksFor": {"@type": "Organization", "name": DATA["experience"][0]["short"]},
         "jobTitle": DATA["experience"][0]["title"],
     }

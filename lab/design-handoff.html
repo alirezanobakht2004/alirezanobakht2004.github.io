@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Handoff Hub | Product Workbench</title>
+  <meta name="description" content="A concept for linking approved Figma states, Jira acceptance criteria and versioned API contracts so teams can review a change before it reaches implementation.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf8f1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111a28">
+  <link rel="canonical" href="https://alirezanobakht2004.github.io/lab/design-handoff.html">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/portfolio.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design Handoff Hub | Product Workbench">
+  <meta property="og:description" content="A concept for linking approved Figma states, Jira acceptance criteria and versioned API contracts so teams can review a change before it reaches implementation.">
+  <meta property="og:url" content="https://alirezanobakht2004.github.io/lab/design-handoff.html">
+  <meta property="og:image" content="https://alirezanobakht2004.github.io/assets/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Manager">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alirezanobakht2004.github.io/#person","name":"Alireza Nobakht","url":"https://alirezanobakht2004.github.io/","image":"https://alirezanobakht2004.github.io/assets/images/full_profile.webp","sameAs":["https://www.linkedin.com/in/alireza-nobakht-work","https://github.com/alirezanobakht2004"],"description":"Technical Product Manager | Product Strategy · Agile Delivery · Software Engineering","knowsAbout":["Technical Product Management","Product Strategy","Product Discovery","Agile Delivery","Scrum","Jira","Requirements Engineering","Product Analytics","C#/.NET","Java","Software Architecture"],"worksFor":{"@type":"Organization","name":"Top Tec · MVM Group"},"jobTitle":"Backend Developer & Software Engineer"},{"@type":"CreativeWork","@id":"https://alirezanobakht2004.github.io/lab/design-handoff.html#page","name":"Design Handoff Hub | Product Workbench","description":"A concept for linking approved Figma states, Jira acceptance criteria and versioned API contracts so teams can review a change before it reaches implementation.","url":"https://alirezanobakht2004.github.io/lab/design-handoff.html","author":{"@id":"https://alirezanobakht2004.github.io/#person"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html">Alireza Nobakht</a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../work/index.html">Work</a><a href="../competencies.html">Competencies</a><a href="../engineering.html">Engineering</a><a href="../experience.html">Experience</a><a href="../lab/index.html" aria-current="page">Workbench</a><a href="../about.html">About</a></nav>
+    <a class="header-resume" href="../assets/resumes/alireza-nobakht-technical-product-resume.html">Resume</a>
+  </div>
+</header>
+<main id="main">
+
+<div class="shell interior"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><a href="../lab/index.html">Product Workbench</a><span aria-current="page">Exercise</span></nav>
+<header class="interior-header"><p class="eyebrow">Independent product exercise</p><h1>Design Handoff Hub</h1><p class="hero-lede">A concept for linking approved Figma states, Jira acceptance criteria and versioned API contracts so teams can review a change before it reaches implementation.</p></header>
+<aside class="note"><strong>Decision</strong><p>Start with a linked handoff checklist and visible ownership. Consider automation only if a pilot shows that manual traceability regularly breaks.</p></aside>
+<figure class="artifact flow-art"><ol class="flow"><li><strong>Design state</strong><span>Link the approved Figma frame and version</span></li><li><strong>Requirement</strong><span>Record the expected behavior and acceptance criteria in Jira</span></li><li><strong>Contract and verification</strong><span>Link the API operation and exercise success, error and retry states</span></li></ol><figcaption>Proposed workflow for a fictional product.</figcaption></figure><div class="story readable"><section><h2>Problem to validate</h2><p>A Figma screen, a Jira story and an API specification can describe the same feature differently. Interview a designer, a product lead, a frontend developer, a backend developer and a QA reviewer about recent handoffs. Trace one rejected or reopened change before deciding whether a new tool is justified.</p></section><section><h2>Scope and feasibility</h2><p>Start with links and stable references, a named owner and a review state on one team’s existing workflow. Compare that with a connector that can read approved metadata. Defer synchronization and automation until the team knows where links go stale, which permissions are available and how a revision is detected.</p></section><section><h2>Traceability example</h2><p>For a submit action, link the Figma frame and version to a Jira story and the OpenAPI operation. While the response is pending, keep the draft and prevent double submission. On invalid input, show inline feedback. On access denied, explain the restriction without exposing restricted content. On a transient error, preserve the draft and offer a safe retry.</p></section><section><h2>Acceptance and ownership</h2><p>Product owns the agreed behavior, design owns the states, engineering owns the contract and QA verifies the states and records gaps. Review a sample that links each visible state to a response and an acceptance criterion. Flag stale versions for review and preserve access boundaries on the linked source systems.</p></section><section><h2>Pilot measures</h2><p>Compare comparable changes before and during the pilot. Track the share of handoffs accepted with traceable states, clarification cycles and review time. If review overhead rises without fewer unresolved mismatches, simplify the workflow before considering connectors.</p></section></div><nav class="adjacent" aria-label="Related entries"><a href="../lab/erp-approval.html"><span>Previous</span>Contract changes without approval rework</a><a href="../lab/enterprise-prioritization.html"><span>Next</span>Prioritize a constrained enterprise release</a></nav></div>
+</main>
+<footer class="shell footer">
+  <span>Alireza Nobakht</span>
+  <a href="../index.html#contact">Contact</a>
+</footer>
+</body>
+</html>

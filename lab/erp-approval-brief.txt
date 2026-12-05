@@ -1,5 +1,5 @@
 Contract changes without approval rework
-Independent conceptual draft · for review
+Independent product exercise
 Fictional workflow and assumptions. No claims about employer processes or delivered results.
 
 Strategy and trade-offs
@@ -24,7 +24,7 @@ Submit and wait | How did you find out who had the request? Show the last instan
 Review and return | Show the last change you sent back. What was missing? | Compare explanations with event records before changing return reasons or terminology.
 
 PRD and traceability
-MVP scope covers one change type, one project team and a read-only contract lookup. Finance posting, multi-company routing and automated pricing are deferred. Store the draft if validation fails. Enforce scoped authorization and record state transitions with actor and timestamp. Use version checks for concurrent edits and minimize sensitive fields in telemetry.
+MVP scope covers one change type, one project team and a read-only contract lookup. Finance posting, multi-company routing and automated pricing are deferred. Store the draft if validation fails. Enforce scoped authorization and record state transitions with actor and timestamp. Use version checks for concurrent edits and minimize sensitive fields in telemetry. For handoff, link the proposed flow to a Jira story and describe each Draft, Invalid, Submitted and Waiting state. Check the UI copy, API response and QA scenario against the same acceptance rule.
 Start · Submit draft — Project engineer submits a change with a contract reference
 Gateway · Reference valid? — If no, preserve the draft and explain what to correct
 Review · Decide or return — If yes, route to a scoped reviewer; return loops back to the draft
@@ -55,12 +55,7 @@ Ownership queue | 60 × 2 × 0.6 ÷ 4 | 18
 Escalations | 40 × 1 × 0.5 ÷ 5 | 4
 
 Product backlog and Scrum planning
-The sprint goal is to get a valid change request into a traceable review queue. Plan R1 and R2 as a vertical path, then demonstrate R3 audit events using that path. Refine the backlog when UAT reveals a missing rule. A Kanban option would cap simultaneous reviews of work so blocked items surface before new scope begins.
-Proposed sprint backlog for a fictional approval flow.
-Backlog item | Acceptance check | Dependency or decision
-As a submitter, I can save a draft | Missing references leave the draft intact and show the next action | Confirm contract lookup rules
-As a reviewer, I can act on an assigned request | Stale writes and out-of-scope reviewers cannot change state | Align role mapping and state transitions
-As an auditor, I can reconstruct a decision | An accepted transition records state, actor and timestamp | Confirm the audit boundary before enabling intake
+Proposed Sprint Goal: an eligible submitter can save and send a complete change without losing work when a reference is invalid or unavailable. Assignment and reviewer decisions are later work. At Sprint Planning, the Developers select what to take on after discussing priorities with the Product Owner. A Done increment meets tested workflow rules, accessibility, scoped access and audit requirements. UAT and release are separate readiness decisions.
 
 Stakeholders, delivery and rollout
 Split delivery into request validation, review ownership and measurement. The first sprint goal is a complete draft-to-review path for one change type. Agree the state rules before frontend integration. In UAT, rehearse missing references, race conditions, delegation, outages and audit review. Pilot behind a flag. If audit or authorization checks fail, pause intake to the new flow and reconcile open requests against recorded transitions before routing them back.
@@ -86,19 +81,20 @@ First value | Reviewer records the first valid decision | Check wait time and au
 Return and retention | Submitter returns with a second eligible request or completes a returned one | Separate actual return opportunities from raw activity
 
 KPI tree and baseline
-Use median and p90 time from submission to terminal decision as the lagging signals. Decompose time into assignment, review and rework. Before rollout, measure the same request type during a comparable period. Compare pilot and baseline cohorts using the same definitions and disclose volume or complexity differences. Do not use missing events as evidence of improvement. The pilot OKR is faster traceable decisions. Select a numeric key result only after a reliable baseline. If parallel cohorts are feasible, compare eligible requests under the incumbent and pilot paths using the same definitions and audit stop criteria.
+Pilot objective: shorten traceable approval decisions. Use median and p90 time from submission to terminal decision, with the same request type and comparable intake periods. Set a numeric KR after establishing a baseline. Compare returns, assignment wait and audit coverage before expanding. If audit integrity or access checks fail, pause the rollout.
 Illustrative artifact for the proposed pilot.
 Signal | Definition | Events / guardrail
 Cycle time | Submission to terminal decision; exclude drafts | submitted, approved, rejected
 Rework | Share of submitted requests returned at least once | returned(reason_category)
 Assignment dwell | Submission to first eligible reviewer assignment | assigned
 Control guardrails | Complete audit trails and zero unreviewed permission failures | state_changed, access_denied
-Dashboard concept and comparison rules. Targets follow discovery and a reliable baseline.
-Dashboard view | Readout | Decision or safeguard
-Outcome / OKR | Median and p90 submission-to-decision time; decompose waiting and rework | Use comparable cases and publish volume and missing-event coverage.
-Workflow funnel | Eligible → submitted → assigned → decided, segmented by request type | Investigate the first meaningful drop before adding features.
-Pilot comparison | Run one cohort against a comparable baseline with the same outcome definitions | Document mix, novelty and seasonal effects before attributing a change to the pilot.
-Stop criteria | Audit coverage, unauthorized actions and unresolved requests | Stop rollout if audit events or access rules fail; reconcile records before resuming.
+Proposed KPI tree and operating thresholds. Set numeric targets after establishing a baseline.
+Branch | Definition and source | Cadence and decision
+Product outcome | Median and p90 elapsed hours from submitted to approved or rejected. Source: transition events. | Weekly. Favor the pilot if comparable cases move faster and audit coverage holds.
+Business outcome | Avoided returns × median handling minutes per return, compared with onboarding and support cost. | At pilot review. Expand only if avoided work plausibly exceeds the cost of onboarding.
+Adoption | First valid submissions ÷ eligible submitters. Source: pilot eligibility list and submitted events. | Weekly. Investigate first-use blockers before wider rollout.
+Delivery flow | Median time from work started to Done, plus age of blocked work. Source: Jira history in the exercise. | During review. Escalate dependencies before taking on more work.
+Reliability guardrail | Audited transitions ÷ accepted transitions, checked against stored requests. Also review authorization failures. | Daily during pilot. Pause on unauthorized decisions or missing audit events.
 
 Business value and adoption
 Compare existing email and spreadsheets, configurable ERP changes and a standalone workflow tool on traceability, data duplication and onboarding cost. Estimate monthly time saved as eligible requests × avoided returns per request × minutes per return. Compare with implementation, training and support costs. Start with one review group, a short onboarding guide and a named escalation contact. Expand only after readiness and adoption are observable.
@@ -114,7 +110,7 @@ Cost of ownership | Implementation, training, support and dependency costs | Use
 Adoption owners | Operations trains and supports users; commercial leads sponsor expansion | Expand when review quality and operating workload are sustainable.
 
 API and system context
-The request service reads contract references, checks role scope and commits state plus its audit event together. Use retry-safe submission identifiers, explicit conflict responses and a versioned API contract. Prefer a read-only dependency for the first release. Avoid copying contract values into events. If the dependency is unavailable, retain drafts and surface a retryable error.
+The request service reads contract references, checks role scope and commits state plus its audit event together. Use retry-safe submission identifiers, explicit conflict responses and a versioned API contract. Prefer a read-only dependency for the first release. Avoid copying contract values into events. If the dependency is unavailable, retain drafts and surface a retryable error. Proposed contract: POST /changes/{id}/submit uses a scoped identity, expected draft version and idempotency key. An invalid reference returns 422, a stale version 409, and an unavailable lookup 503 while retaining the draft. Authorized decisions persist the audit event with the state change.
 Illustrative artifact for the proposed pilot.
 Boundary | Contract | Failure handling
 Request client | Submit reference and draft version | Explain validation or conflict without dropping the draft

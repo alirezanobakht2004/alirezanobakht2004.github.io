@@ -1,70 +1,65 @@
 Alireza Nobakht
-Technical Product Manager | Software Engineer
+Technical Product Manager
+Product Strategy · Agile Delivery · Software Engineering
 Tehran, Iran alireza.nobakht2004@gmail.com LinkedIn GitHub Portfolio
-Technical product manager and software engineer with 3+ years of hands-on development across
-enterprise ERP, operational platforms and field systems. I turn business rules and user needs into testable
-software behavior, then build the APIs and integrations behind it. My work connects product strategy,
-discovery, prioritization, Agile delivery and measurement with software architecture, C#/.NET, Java/Spring
-Boot and relational data.
-Core Product & Business Competencies
-Strategy & discovery. Product strategy and vision, product discovery, customer research and market
-analysis.
-Planning & requirements. Product roadmaps, prioritization and MVP scope. Requirements engineering,
-business analysis, PRDs, user stories and acceptance criteria.
-Agile delivery. Product backlog refinement, Scrum, Kanban, sprint planning and release readiness.
-Analytics & commercial decisions. Product analytics, KPIs, OKRs, experimentation, commercial
-analysis, go-to-market and product growth.
-Leadership & user experience. Stakeholder management, cross-functional facilitation, user journeys
-and usability.
-Core Software Engineering Expertise
-Engineering with .NET. C#, .NET, ASP.NET Core Web API, Entity Framework Core, Dapper, SQL Server,
-REST and OpenAPI.
-Engineering with Java. Java, Spring Boot, Android, Hibernate/JPA, REST APIs, PostgreSQL and
-PostGIS.
+Professional Summary
+Technical Product Manager with 3+ years of hands-on software engineering in .NET and Java. I
+use discovery, requirements engineering and prioritization to turn user needs and business
+constraints into a roadmap. I bring practical Agile, Scrum and Jira experience to backlog
+refinement, planning and delivery. I work with stakeholders to clarify trade-offs, define KPIs and
+OKRs for releases, and use product analytics to guide what to improve next.
 Professional Experience
-Backend Developer & Software Engineer Aug 2026 - Present
-Tadbir Afzar Poshtiban Tec (Top Tec), MVM Group
-Develop ASP.NET Core features for engineering workflows in an enterprise engineering, procurement
-and construction (EPC) ERP.
-Contribute to selected commercial ERP workflows where contractual, legal and financial rules shape
-backend behavior.
-Implement C# application and persistence changes with Entity Framework Core and SQL Server in the
-existing ERP.
-Software Developer & Embedded Systems Engineer Sep 2023 - Aug 2026
-Hiromap (Hirongar Pars Company)
-Designed Hiro REST APIs for devices, manufacturing, inventory and repairs using ASP.NET Core,
-MediatR, Dapper and SQL Server.
-Enforced role-based and device ownership rules and integrated operational signals with a Next.js
-admin dashboard.
-Built offline-first Java/Android survey capture with GPS, local validation and Spring Boot REST
-synchronization.
-Built geospatial services with Spring Boot, Hibernate and PostgreSQL/PostGIS for spatial queries and
-map views.
-Implemented retry and resume for Android and desktop transfers and built STM32-connected
-diagnostics.
+Tadbir Afzar Poshtiban Tec (Top Tec), MVM Group Aug 2026 - Present
+Backend Developer & Software Engineer
+Translate engineering process requirements into C# and ASP.NET Core features for an EPC ERP.
+Work through contractual, legal and financial rules that shape selected commercial workflows and the
+records they depend on.
+Implement application and persistence changes with Entity Framework Core and SQL Server within
+existing process and data boundaries.
+Hiromap (Hirongar Pars Company) Sep 2023 - Aug 2026
+Software Developer & Embedded Systems Engineer
+Defined API contracts for Hiro’s inventory, device, manufacturing and repair workflows using ASP.NET
+Core, MediatR, Dapper and SQL Server.
+Implemented role and device-ownership rules and integrated action items and service-health data into
+the Next.js admin dashboard.
+Built Spring Boot REST services backed by Hibernate and PostgreSQL/PostGIS, wiring data into
+interactive React map views.
+Built Java/Android capture with local validation and sync, and implemented progress, retry and resume
+for cross-platform device transfers.
+Product & Business Competencies
+Product Strategy & Discovery. Vision, discovery, customer research, MVP scope, roadmapping and
+prioritization.
+Agile & Product Operations. Scrum, Kanban, Jira, Product Backlog refinement, Sprint Planning and
+release readiness.
+Requirements & Product Design. PRDs and BRDs, workflow modeling, business rules, user stories,
+acceptance criteria and UX handoff.
+Analytics & Business. KPIs, OKRs, product analytics, experimentation, business value, go-to-market
+and adoption.
+Stakeholder Management & Leadership. Cross-functional alignment, trade-offs, risk and dependency
+management.
 
-Technical Instructor & Educational Consultant Aug 2022 - Jun 2023
-Ghalamchi Educational Institute
-Designed programming lessons and adapted exercises to learner feedback and progress.
+Engineering & Technical Product Management
+C# and .NET. ASP.NET Core, Entity Framework Core, SQL Server, MediatR, Dapper and OpenAPI.
+Java and Spring Boot. REST, Android, Hibernate and PostgreSQL/PostGIS.
+Systems and delivery. System design, APIs, data modeling and event-driven systems. Docker and CI/CD
+practices, cloud release planning, testing, access control and AI evaluation.
 Selected Product & Engineering Projects
 Tender & Vendor Management
-Built an ASP.NET Core procurement API with tender and bid lifecycle rules, role-based permissions,
-OpenAPI documentation, and xUnit unit and integration tests.
+Modeled tender and bid transitions and user permissions in ASP.NET Core, documented the API in
+OpenAPI and verified behavior with xUnit tests.
 Geospatial Data Platform
-Built Java/Spring Boot REST services for survey ingestion, spatial queries and map layers using
-Hibernate and PostgreSQL/PostGIS.
+Built Java/Spring Boot services for data ingestion, spatial queries and map layers using Hibernate and
+PostgreSQL/PostGIS.
 LedgerFlow CQRS Backend
-Built a Dockerized .NET CQRS reference system with SQL Server writes, MongoDB read projections and
+Built a Dockerized .NET CQRS reference system with transactional writes, MongoDB read projections and
 RabbitMQ integration events.
-Multi-Modal Reservations
-Modeled a booking flow for three transport modes and three roles. Optimized read paths with Redis
-caching and SQL query changes.
-Additional Technical Expertise
-Architecture & delivery. System design, Clean Architecture, DDD, CQRS, distributed workflows, Redis,
-RabbitMQ, Docker, Git and automated testing. Cloud and DevOps practices include CI/CD and release
-readiness.
-Data, security & AI. Relational data modeling, role-based authorization, privacy and compliance
-constraints, AI Product Management and TinyML evaluation.
+Design Handoff Hub
+Designed an independent concept linking Figma states, Jira acceptance criteria and API contracts, with a
+scoped pilot for frontend, backend and QA handoff.
+Additional Experience
+Ghalamchi Educational Institute Aug 2022 - Jun 2023
+Technical Instructor & Educational Consultant
+Designed programming lessons and adapted exercises to learner feedback and progress.
 Education
 M.Sc. Software Engineering, Amirkabir University of Technology. Oct 2026 - Present. In progress
 B.Sc. Computer Engineering, K.N. Toosi University of Technology. Sep 2026. GPA 18.31/20. Teaching
@@ -73,5 +68,5 @@ Research and Publication
 Adaptive Edge–Cloud Intelligent System Based on TinyML. Designed a TinyML gesture-recognition
 testbed with a learned local-versus-cloud policy and versioned feature transfer.
 Alireza Nobakht and Kaebeh Yaeghoobi. AI and Jobs in Future of Iran: Blessing or Danger? 2026
-International Biennial Conference on Advances in Artificial Intelligence and Data Science (IBAAIDS),
-IEEE, 2026.
+International Biennial Conference on Advances in Artificial Intelligence and Data Science (IBAAIDS), IEEE,
+2026.

@@ -83,7 +83,7 @@
     {
       "id": "requirements",
       "title": "PRD and traceability",
-      "copy": "MVP scope covers one change type, one project team and a read-only contract lookup. Finance posting, multi-company routing and automated pricing are deferred. Store the draft if validation fails. Enforce scoped authorization and record state transitions with actor and timestamp. Use version checks for concurrent edits and minimize sensitive fields in telemetry.",
+      "copy": "MVP scope covers one change type, one project team and a read-only contract lookup. Finance posting, multi-company routing and automated pricing are deferred. Store the draft if validation fails. Enforce scoped authorization and record state transitions with actor and timestamp. Use version checks for concurrent edits and minimize sensitive fields in telemetry. For handoff, link the proposed flow to a Jira story and describe each Draft, Invalid, Submitted and Waiting state. Check the UI copy, API response and QA scenario against the same acceptance rule.",
       "headers": [
         "Requirement / story",
         "Acceptance behavior",
@@ -211,30 +211,8 @@
     {
       "id": "sprint",
       "title": "Product backlog and Scrum planning",
-      "copy": "The sprint goal is to get a valid change request into a traceable review queue. Plan R1 and R2 as a vertical path, then demonstrate R3 audit events using that path. Refine the backlog when UAT reveals a missing rule. A Kanban option would cap simultaneous reviews of work so blocked items surface before new scope begins.",
-      "caption": "Proposed sprint backlog for a fictional approval flow.",
-      "headers": [
-        "Backlog item",
-        "Acceptance check",
-        "Dependency or decision"
-      ],
-      "rows": [
-        [
-          "As a submitter, I can save a draft",
-          "Missing references leave the draft intact and show the next action",
-          "Confirm contract lookup rules"
-        ],
-        [
-          "As a reviewer, I can act on an assigned request",
-          "Stale writes and out-of-scope reviewers cannot change state",
-          "Align role mapping and state transitions"
-        ],
-        [
-          "As an auditor, I can reconstruct a decision",
-          "An accepted transition records state, actor and timestamp",
-          "Confirm the audit boundary before enabling intake"
-        ]
-      ]
+      "copy": "Proposed Sprint Goal: an eligible submitter can save and send a complete change without losing work when a reference is invalid or unavailable. Assignment and reviewer decisions are later work. At Sprint Planning, the Developers select what to take on after discussing priorities with the Product Owner. A Done increment meets tested workflow rules, accessibility, scoped access and audit requirements. UAT and release are separate readiness decisions.",
+      "caption": "Proposed sprint backlog for a fictional approval flow."
     },
     {
       "id": "delivery",
@@ -328,7 +306,7 @@
     {
       "id": "measurement",
       "title": "KPI tree and baseline",
-      "copy": "Use median and p90 time from submission to terminal decision as the lagging signals. Decompose time into assignment, review and rework. Before rollout, measure the same request type during a comparable period. Compare pilot and baseline cohorts using the same definitions and disclose volume or complexity differences. Do not use missing events as evidence of improvement. The pilot OKR is faster traceable decisions. Select a numeric key result only after a reliable baseline. If parallel cohorts are feasible, compare eligible requests under the incumbent and pilot paths using the same definitions and audit stop criteria.",
+      "copy": "Pilot objective: shorten traceable approval decisions. Use median and p90 time from submission to terminal decision, with the same request type and comparable intake periods. Set a numeric KR after establishing a baseline. Compare returns, assignment wait and audit coverage before expanding. If audit integrity or access checks fail, pause the rollout.",
       "headers": [
         "Signal",
         "Definition",
@@ -357,32 +335,37 @@
         ]
       ],
       "secondary": {
-        "caption": "Dashboard concept and comparison rules. Targets follow discovery and a reliable baseline.",
+        "caption": "Proposed KPI tree and operating thresholds. Set numeric targets after establishing a baseline.",
         "headers": [
-          "Dashboard view",
-          "Readout",
-          "Decision or safeguard"
+          "Branch",
+          "Definition and source",
+          "Cadence and decision"
         ],
         "rows": [
           [
-            "Outcome / OKR",
-            "Median and p90 submission-to-decision time; decompose waiting and rework",
-            "Use comparable cases and publish volume and missing-event coverage."
+            "Product outcome",
+            "Median and p90 elapsed hours from submitted to approved or rejected. Source: transition events.",
+            "Weekly. Favor the pilot if comparable cases move faster and audit coverage holds."
           ],
           [
-            "Workflow funnel",
-            "Eligible → submitted → assigned → decided, segmented by request type",
-            "Investigate the first meaningful drop before adding features."
+            "Business outcome",
+            "Avoided returns × median handling minutes per return, compared with onboarding and support cost.",
+            "At pilot review. Expand only if avoided work plausibly exceeds the cost of onboarding."
           ],
           [
-            "Pilot comparison",
-            "Run one cohort against a comparable baseline with the same outcome definitions",
-            "Document mix, novelty and seasonal effects before attributing a change to the pilot."
+            "Adoption",
+            "First valid submissions ÷ eligible submitters. Source: pilot eligibility list and submitted events.",
+            "Weekly. Investigate first-use blockers before wider rollout."
           ],
           [
-            "Stop criteria",
-            "Audit coverage, unauthorized actions and unresolved requests",
-            "Stop rollout if audit events or access rules fail; reconcile records before resuming."
+            "Delivery flow",
+            "Median time from work started to Done, plus age of blocked work. Source: Jira history in the exercise.",
+            "During review. Escalate dependencies before taking on more work."
+          ],
+          [
+            "Reliability guardrail",
+            "Audited transitions ÷ accepted transitions, checked against stored requests. Also review authorization failures.",
+            "Daily during pilot. Pause on unauthorized decisions or missing audit events."
           ]
         ]
       }
@@ -443,7 +426,7 @@
     {
       "id": "technical",
       "title": "API and system context",
-      "copy": "The request service reads contract references, checks role scope and commits state plus its audit event together. Use retry-safe submission identifiers, explicit conflict responses and a versioned API contract. Prefer a read-only dependency for the first release. Avoid copying contract values into events. If the dependency is unavailable, retain drafts and surface a retryable error.",
+      "copy": "The request service reads contract references, checks role scope and commits state plus its audit event together. Use retry-safe submission identifiers, explicit conflict responses and a versioned API contract. Prefer a read-only dependency for the first release. Avoid copying contract values into events. If the dependency is unavailable, retain drafts and surface a retryable error. Proposed contract: POST /changes/{id}/submit uses a scoped identity, expected draft version and idempotency key. An invalid reference returns 422, a stale version 409, and an unavailable lookup 503 while retaining the draft. Authorized decisions persist the audit event with the state change.",
       "headers": [
         "Boundary",
         "Contract",
@@ -505,24 +488,22 @@
   ],
   "functional": [
     [
-      "Problem and operating constraints",
-      "Offline Survey responds to unreliable connectivity and the need to correct coordinates while the surveyor is still on site.",
-      "work/offline-survey.html#scope"
+      "Translate workflows into requirements",
+      "At Top Tec I work through engineering and selected commercial process rules before changing application behavior and records.",
+      "experience.html#top-tec",
+      "Requirements at Top Tec"
     ],
     [
-      "Requirements and feature behavior",
-      "Hiro translates workflow and permission needs into backend contracts, access rules and administrator-visible signals.",
-      "hiro-operations-management-platform.html#requirements"
+      "Connect access rules to the user interface",
+      "At Hiromap I defined which actions the API allows and integrated dashboard data for the teams doing the work.",
+      "hiro-operations-management-platform.html#decision",
+      "Hiro access and dashboard case"
     ],
     [
-      "Quality and delivery",
-      "Tender ties lifecycle and permission rules to documented API behavior and automated tests.",
-      "work/tender-management.html#architecture"
-    ],
-    [
-      "Engineering and commercial context",
-      "Top Tec work spans engineering and selected commercial processes within EPC ERP.",
-      "experience.html#top-tec"
+      "Design for unreliable connections",
+      "I built local validation, sync and device-transfer recovery so feedback and progress could survive a dropped connection.",
+      "work/connected-systems.html",
+      "Connected systems case"
     ]
   ],
   "engineering": [
@@ -709,6 +690,287 @@
         "infrastructure",
         "delivery"
       ]
+    }
+  ],
+  "backlog": [
+    {
+      "id": 1,
+      "parent": 0,
+      "type": "Epic",
+      "summary": "Request intake",
+      "priority": "High",
+      "points": null,
+      "risk": "Medium",
+      "release": "Pilot 1",
+      "scope": "Roadmap",
+      "dependencies": [],
+      "intent": "Submit one eligible type with a valid read-only reference.",
+      "acceptance": "A saved draft and an accepted submission can be traced to the same request."
+    },
+    {
+      "id": 2,
+      "parent": 0,
+      "type": "Epic",
+      "summary": "Scoped review and decision",
+      "priority": "High",
+      "points": null,
+      "risk": "High",
+      "release": "Pilot 1",
+      "scope": "Roadmap",
+      "dependencies": [],
+      "intent": "Give each submitted request an eligible owner and a traceable decision.",
+      "acceptance": "Assigned reviewers can approve, reject or return with history."
+    },
+    {
+      "id": 3,
+      "parent": 0,
+      "type": "Epic",
+      "summary": "Pilot assurance and learning",
+      "priority": "High",
+      "points": null,
+      "risk": "High",
+      "release": "Pilot 1",
+      "scope": "Roadmap",
+      "dependencies": [],
+      "intent": "Release only when the workflow can be measured and disabled safely.",
+      "acceptance": "UAT, event reconciliation and rollback checks are recorded before activation."
+    },
+    {
+      "id": 4,
+      "parent": 1,
+      "type": "Story",
+      "summary": "Save and resume a request draft",
+      "priority": "High",
+      "points": 3,
+      "risk": "Low",
+      "release": "Pilot 1",
+      "scope": "Sprint 1",
+      "dependencies": [],
+      "intent": "As a project engineer, I can save and reopen a draft while gathering supporting information.",
+      "acceptance": "Reopening restores the draft. Validation failures preserve unsent edits."
+    },
+    {
+      "id": 5,
+      "parent": 1,
+      "type": "Task",
+      "summary": "Connect read-only contract lookup",
+      "priority": "High",
+      "points": 3,
+      "risk": "High",
+      "release": "Pilot 1",
+      "scope": "Sprint 1",
+      "dependencies": [],
+      "intent": "Read the minimum eligible reference data from the existing source.",
+      "acceptance": "A timeout returns a retryable error and leaves the draft editable."
+    },
+    {
+      "id": 6,
+      "parent": 1,
+      "type": "Story",
+      "summary": "Validate required reference before submission",
+      "priority": "Highest",
+      "points": 5,
+      "risk": "High",
+      "release": "Pilot 1",
+      "scope": "Sprint 1",
+      "dependencies": [
+        4,
+        5
+      ],
+      "intent": "As a submitter, I can identify missing or invalid information before sending.",
+      "acceptance": "Missing or ineligible references leave the request in Draft and show how to correct it."
+    },
+    {
+      "id": 7,
+      "parent": 1,
+      "type": "Task",
+      "summary": "Make repeated submissions idempotent",
+      "priority": "High",
+      "points": 3,
+      "risk": "Medium",
+      "release": "Pilot 1",
+      "scope": "Sprint 2",
+      "dependencies": [
+        6
+      ],
+      "intent": "Protect the request service from repeated submission during network retries.",
+      "acceptance": "The same valid submission identifier produces a single transition."
+    },
+    {
+      "id": 8,
+      "parent": 2,
+      "type": "Story",
+      "summary": "Assign an eligible commercial reviewer",
+      "priority": "Highest",
+      "points": 5,
+      "risk": "High",
+      "release": "Pilot 1",
+      "scope": "Sprint 2",
+      "dependencies": [
+        6
+      ],
+      "intent": "As an operations coordinator, I can assign an eligible reviewer and see who owns the request.",
+      "acceptance": "A scoped reviewer can be assigned. An out-of-scope assignment changes no state."
+    },
+    {
+      "id": 9,
+      "parent": 2,
+      "type": "Story",
+      "summary": "Approve, reject or return with a reason",
+      "priority": "Highest",
+      "points": 5,
+      "risk": "High",
+      "release": "Pilot 1",
+      "scope": "Sprint 2",
+      "dependencies": [
+        8,
+        10
+      ],
+      "intent": "As an assigned reviewer, I can record a traceable decision.",
+      "acceptance": "Approve and reject are terminal. Return requires a reason and allows correction and resubmission."
+    },
+    {
+      "id": 10,
+      "parent": 2,
+      "type": "Task",
+      "summary": "Enforce reviewer scope and stale-version checks",
+      "priority": "Highest",
+      "points": 3,
+      "risk": "High",
+      "release": "Pilot 1",
+      "scope": "Sprint 2",
+      "dependencies": [
+        6
+      ],
+      "intent": "Verify project scope, assignment and current version on every decision.",
+      "acceptance": "Unauthorized and stale requests change no state. A conflict tells the user to reload."
+    },
+    {
+      "id": 11,
+      "parent": 2,
+      "type": "Task",
+      "summary": "Record auditable state transitions",
+      "priority": "Highest",
+      "points": 3,
+      "risk": "High",
+      "release": "Pilot 1",
+      "scope": "Sprint 2",
+      "dependencies": [
+        6
+      ],
+      "intent": "Persist the transition and audit record atomically.",
+      "acceptance": "Each accepted transition records actor, prior state, next state and timestamp."
+    },
+    {
+      "id": 12,
+      "parent": 3,
+      "type": "Task",
+      "summary": "Instrument assignment dwell and rework",
+      "priority": "High",
+      "points": 3,
+      "risk": "Medium",
+      "release": "Pilot 1",
+      "scope": "Sprint 2",
+      "dependencies": [
+        8,
+        11
+      ],
+      "intent": "Emit or derive eligible events with stable, privacy-aware fields.",
+      "acceptance": "Assignment dwell and returned share reconcile against sample workflow records."
+    },
+    {
+      "id": 13,
+      "parent": 3,
+      "type": "Task",
+      "summary": "Exercise UAT and rollback",
+      "priority": "Highest",
+      "points": 3,
+      "risk": "High",
+      "release": "Pilot 1",
+      "scope": "Release gate",
+      "dependencies": [
+        7,
+        9,
+        11,
+        12
+      ],
+      "intent": "Rehearse stale edits, denials, outages and rollback with pilot roles.",
+      "acceptance": "Support can stop intake. Open requests reconcile before rerouting. Failed audit or scope checks block activation."
+    },
+    {
+      "id": 14,
+      "parent": 3,
+      "type": "Task",
+      "summary": "Consolidate duplicated transition validation",
+      "priority": "Medium",
+      "points": 3,
+      "risk": "Medium",
+      "release": "Pilot 2",
+      "scope": "Later",
+      "dependencies": [
+        9,
+        11
+      ],
+      "intent": "Remove duplicated workflow rules while preserving outward behavior.",
+      "acceptance": "Contract tests show the same responses for allowed, rejected and stale transitions."
+    },
+    {
+      "id": 15,
+      "parent": 3,
+      "type": "Task",
+      "summary": "Review activation and support load",
+      "priority": "Medium",
+      "points": 2,
+      "risk": "Low",
+      "release": "Pilot 1",
+      "scope": "After launch",
+      "dependencies": [
+        12,
+        13
+      ],
+      "intent": "Compare first submission, first valid decision, return reasons and support questions by role.",
+      "acceptance": "A weekly readout uses eligible denominators and recommends one change or holds expansion."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Put the precheck ahead of escalations",
+      "kind": "Illustrative · ERP pilot",
+      "problem": "Incomplete contract changes may cause avoidable returns.",
+      "options": "Required-field precheck, ownership queue or escalation rules.",
+      "constraint": "One change type, one project team and read-only contract lookup.",
+      "criteria": "Expected rework reduction, evidence confidence, dependency readiness and delivery effort.",
+      "decision": "Test validation first. The modeled RICE comparison favors precheck while assignment evidence is incomplete.",
+      "tradeoff": "Teams wait longer for ownership visibility. Lookup outages can block submission.",
+      "success": "Fewer returns in comparable cases, with a preserved draft and complete audit trails.",
+      "revisit": "Prioritize ownership visibility if assignment delay dominates baseline cycle time.",
+      "route": "lab/erp-approval.html#roadmap"
+    },
+    {
+      "title": "Separate writes from read projections",
+      "kind": "Retrospective · LedgerFlow",
+      "problem": "Order and wallet commands enforce business rules while query consumers need a different data shape.",
+      "options": "One shared model or separate command and query models.",
+      "constraint": "Projection events can lag and may be delivered more than once.",
+      "criteria": "Write integrity, read freshness, operational cost and supportability.",
+      "decision": "LedgerFlow implements CQRS and asynchronous RabbitMQ events as an independent reference project.",
+      "tradeoff": "Consumers need to understand staleness and the system needs replay and duplicate handling.",
+      "success": "Demonstrate reliable writes and an explainable projection lag under retry.",
+      "revisit": "Prefer a shared model when immediate consistency outweighs the read-model benefit.",
+      "route": "work/ledgerflow.html"
+    },
+    {
+      "title": "Keep the final reference decision with a reviewer",
+      "kind": "Illustrative · AI evaluation",
+      "problem": "A reviewer may still need help finding an ambiguous contract reference.",
+      "options": "Rules-only search, optional suggestion with abstention, or automatic assignment.",
+      "constraint": "Reference access is scoped and a wrong assignment creates downstream risk.",
+      "criteria": "Correctness by scenario, unauthorized suggestions, p95 latency, and cost per accepted suggestion.",
+      "decision": "Start with rules. Test an optional suggestion only on unresolved cases and require reviewer confirmation.",
+      "tradeoff": "Human review limits automation savings while preserving the ability to catch errors.",
+      "success": "Beat the rules baseline without scope failures or unacceptable latency and cost.",
+      "revisit": "Disable suggestions when the dependency fails or an access violation survives evaluation.",
+      "route": "lab/ai-assist.html"
     }
   ]
 }

@@ -5,6 +5,7 @@ from urllib.parse import urljoin
 
 from editorial import about, case_page, experience, home, lab_index, lab_page, work
 from engineering import ENGINEERING, expertise_page
+from operations import BACKLOG_CSV, backlog_csv
 from product import (AI_DRAFT, COMPETENCIES, FLAGSHIP, PLAYBOOK, PRODUCT, ai_page, approach_page,
                      competency_page, engineering_page, flagship, flagship_text)
 from site_shared import BASE, CASE_STUDIES, DATA, PROFILE, PROJECTS, RESUME, ROOT, dates, e, head, site_page
@@ -16,7 +17,7 @@ PAGES = ("", "about.html", "experience.html", ENGINEERING, "work/index.html", "l
 
 
 def skill_lines(groups):
-    return ''.join(f'<p><strong>{e(label)}.</strong> {e(copy)}</p>' for label, copy in groups)
+    return ''.join(f'<p class="skill-line"><strong>{e(label)}.</strong> {e(copy)}</p>' for label, copy in groups)
 
 
 def resume():
@@ -34,19 +35,26 @@ def resume():
             case_url = e(urljoin(BASE, project["route"]))
             label = e(role["caseLabel"])
             descriptions[0] = descriptions[0].replace(label, f'<a href="{case_url}">{label}</a>', 1)
-        page_break = ' resume-page-two' if role["id"] == "ghalamchi" else ''
-        roles.append(f'''<article class="entry{page_break}">
-  <div class="entry-heading"><h3>{e(role["title"])}</h3><span class="date">{e(dates(role))}</span></div>
-  <p class="organization">{e(role["company"])}</p><ul>{''.join(f'<li>{item}</li>' for item in descriptions)}</ul>
+        roles.append(f'''<article class="entry role-entry">
+  <div class="entry-heading"><h3>{e(role["company"])}</h3><span class="date">{e(dates(role))}</span></div>
+  <p class="organization">{e(role["title"])}</p><ul>{''.join(f'<li>{item}</li>' for item in descriptions)}</ul>
 </article>''')
     project_routes = {item["id"]: item["route"] for item in PRODUCT["engineering"]}
     project_routes.update({item["id"]: item["route"] for item in CASE_STUDIES})
-    projects = "".join(
-        f'<article class="entry project"><h3><a href="{e(urljoin(BASE, project_routes[key]))}">{e(PROJECTS[key]["title"])}</a></h3>'
-        f'<p>{e(PROJECTS[key]["resume"])}</p></article>'
-        for key in DATA["resumeProjects"]
-    )
-    competencies = DATA["resumeCompetencies"]
+    project_details = PROJECTS | {item["id"]: item for item in DATA["labs"]}
+    projects = []
+    for key in DATA["resumeProjects"]:
+        item = project_details[key]
+        title = e(item["title"])
+        if case_route := project_routes.get(key):
+            title = f'<a href="{e(urljoin(BASE, case_route))}">{title}</a>'
+        projects.append(f'<article class="entry project"><h3>{title}</h3><p>{e(item["resume"])}</p></article>')
+    *competencies, (engineering_label, engineering_summary) = DATA["resumeCompetencies"]
+    stack_skills = [
+        ("C# and .NET", "ASP.NET Core, Entity Framework Core, SQL Server, MediatR, Dapper and OpenAPI."),
+        ("Java and Spring Boot", "REST, Android, Hibernate and PostgreSQL/PostGIS."),
+        ("Systems and delivery", engineering_summary),
+    ]
     degrees = "".join(
         f'<p><strong>{e(item["degree"])}</strong>, {e(item["institution"])}. {e(item["date"])}. {e(item["detail"])}</p>'
         for item in DATA["education"]
@@ -70,14 +78,15 @@ def resume():
   <main id="home" class="resume">
     <header class="resume-header"><h1>{e(PROFILE["name"])}</h1>
       <p class="role">{e(PROFILE["role"])}</p>
+      <p class="specialization">{e(PROFILE["support"])}</p>
       <ul class="contact" aria-label="Contact and profiles">{contact}</ul>
-      <p class="summary">{e(PROFILE["summary"])}</p>
     </header>
-    <section class="skills" aria-labelledby="competencies"><h2 id="competencies">Core Product &amp; Business Competencies</h2>{skill_lines(competencies["product"] + competencies["business"])}</section>
-    <section class="skills" aria-labelledby="skills"><h2 id="skills">Core Software Engineering Expertise</h2>{skill_lines(competencies["engineering"])}</section>
-    <section aria-labelledby="experience"><h2 id="experience">Professional Experience</h2>{''.join(roles)}</section>
-    <section aria-labelledby="projects"><h2 id="projects">Selected Product &amp; Engineering Projects</h2>{projects}</section>
-    <section class="skills" aria-labelledby="additional-skills"><h2 id="additional-skills">Additional Technical Expertise</h2>{skill_lines(competencies["additional"])}</section>
+    <section class="profile-summary" aria-labelledby="profile-title"><h2 id="profile-title">Professional Summary</h2><p class="summary">{e(PROFILE["summary"])}</p></section>
+    <section aria-labelledby="experience"><h2 id="experience">Professional Experience</h2>{''.join(roles[:2])}</section>
+    <section class="skills primary-skills" aria-labelledby="competencies"><h2 id="competencies">Product &amp; Business Competencies</h2>{skill_lines(competencies)}</section>
+    <section class="skills resume-page-two" aria-labelledby="skills"><h2 id="skills">{e(engineering_label)}</h2>{skill_lines(stack_skills)}</section>
+    <section aria-labelledby="projects"><h2 id="projects">Selected Product &amp; Engineering Projects</h2>{''.join(projects)}</section>
+    <section aria-labelledby="additional-experience"><h2 id="additional-experience">Additional Experience</h2>{''.join(roles[2:])}</section>
     <section class="education" aria-labelledby="education"><h2 id="education">Education</h2>{degrees}</section>
     <section class="education" aria-labelledby="research"><h2 id="research">Research and Publication</h2>
       <p><strong><a href="{e(research["url"])}">{e(research["title"])}</a></strong>. {e(research["resume"])}</p>{publications}</section>
@@ -103,18 +112,17 @@ def redirect():
 
 
 def social():
-    product_role, engineering_role = PROFILE["role"].split(" | ")
     return f'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><title>{e(PROFILE["name"])} social preview</title>
 <style>
 *{{box-sizing:border-box}}body{{margin:0;background:#152236;color:#fbf8f1;font:24px/1.3 "Segoe UI",sans-serif}}
 main{{width:1200px;height:630px;padding:68px;display:grid;grid-template-columns:1fr 345px;gap:50px;align-items:center;border-top:8px solid #ffd0a1}}
 h1{{font-family:Georgia,serif;font-size:65px;line-height:1.02;letter-spacing:-.055em;margin:12px 0 23px}}
-h1 span{{display:block;color:#ffd0a1;font-size:.85em;margin-top:.2em}}
 small{{color:#ffd0a1;font-weight:650;letter-spacing:.045em}}p{{color:#d8e0ed;margin:0}}
+.specialization{{margin-top:12px;color:#ffd0a1}}
 img{{display:block;width:345px;height:410px;object-fit:cover;object-position:63% 20%;border-top:2px solid #ffd0a1}}
 </style>
-<main><div><small>{e(PROFILE["name"])}</small><h1>{e(product_role)}<span>&amp; {e(engineering_role)}</span></h1><p>{e(PROFILE["support"])}</p></div>
+<main><div><small>{e(PROFILE["name"])}</small><h1>{e(PROFILE["role"])}</h1><p>{e(PROFILE["support"])}</p><p class="specialization">Scrum · Jira · C#/.NET · Java/Spring Boot</p></div>
 <img src="../{e(PROFILE["photo"])}" alt=""></main></html>
 '''
 
@@ -134,6 +142,7 @@ def outputs():
     for lab in DATA["labs"]:
         yield lab["route"], flagship() if lab["route"] == FLAGSHIP else lab_page(lab)
     yield "lab/erp-approval-brief.txt", flagship_text()
+    yield BACKLOG_CSV, backlog_csv(PRODUCT["backlog"])
     for project in CASE_STUDIES:
         yield project["route"], case_page(project)
     yield RESUME + ".html", resume()

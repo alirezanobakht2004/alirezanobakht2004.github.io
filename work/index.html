@@ -17,9 +17,9 @@
   <meta property="og:image" content="https://alirezanobakht2004.github.io/assets/images/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Manager | Software Engineer">
+  <meta property="og:image:alt" content="Alireza Nobakht, Technical Product Manager">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alirezanobakht2004.github.io/#person","name":"Alireza Nobakht","url":"https://alirezanobakht2004.github.io/","image":"https://alirezanobakht2004.github.io/assets/images/full_profile.webp","sameAs":["https://www.linkedin.com/in/alireza-nobakht-work","https://github.com/alirezanobakht2004"],"description":"Technical Product Manager | Software Engineer","knowsAbout":["Technical Product Management","Software Engineering","Enterprise Resource Planning","Product Discovery","C#/.NET","Java","Spring Boot","REST APIs","Software Architecture"],"worksFor":{"@type":"Organization","name":"Top Tec · MVM Group"},"jobTitle":"Backend Developer & Software Engineer"},{"@type":"CreativeWork","@id":"https://alirezanobakht2004.github.io/work/index.html#page","name":"Work | Alireza Nobakht","description":"Technical product case studies and selected software engineering work.","url":"https://alirezanobakht2004.github.io/work/index.html","author":{"@id":"https://alirezanobakht2004.github.io/#person"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alirezanobakht2004.github.io/#person","name":"Alireza Nobakht","url":"https://alirezanobakht2004.github.io/","image":"https://alirezanobakht2004.github.io/assets/images/full_profile.webp","sameAs":["https://www.linkedin.com/in/alireza-nobakht-work","https://github.com/alirezanobakht2004"],"description":"Technical Product Manager | Product Strategy · Agile Delivery · Software Engineering","knowsAbout":["Technical Product Management","Product Strategy","Product Discovery","Agile Delivery","Scrum","Jira","Requirements Engineering","Product Analytics","C#/.NET","Java","Software Architecture"],"worksFor":{"@type":"Organization","name":"Top Tec · MVM Group"},"jobTitle":"Backend Developer & Software Engineer"},{"@type":"CreativeWork","@id":"https://alirezanobakht2004.github.io/work/index.html#page","name":"Work | Alireza Nobakht","description":"Technical product case studies and selected software engineering work.","url":"https://alirezanobakht2004.github.io/work/index.html","author":{"@id":"https://alirezanobakht2004.github.io/#person"}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -33,20 +33,38 @@
 <main id="main">
 
 <div class="shell interior"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-current="page">Work</span></nav>
-<header class="interior-header"><h1>Selected work</h1><p class="hero-lede">Enterprise operations, field software, procurement and reservations. Each case study traces the workflow, the engineering decisions and what the work delivered.</p></header>
-<aside class="note"><strong>Current ERP work at Top Tec</strong><p>Read the public scope of my EPC ERP contribution.</p><a href="../experience.html#top-tec">View Top Tec experience</a></aside>
-<section class="section" aria-labelledby="flagship-title">
-<div class="feature"><div><p class="eyebrow">Professional work <span>Enterprise operations · Hiromap</span></p>
-<h2 id="flagship-title">Hiro Operations Management Platform</h2><p>One operations platform for devices, manufacturing, inventory, and repairs.</p>
-<p>Software developer, backend and admin integration · C#/.NET · SQL Server · Next.js integration</p>
-<a class="plain-link" href="../hiro-operations-management-platform.html">Read the Hiro case study</a></div>
-<figure class="artifact flow-art"><ol class="flow"><li><strong>Operational workflows</strong><span>Devices, inventory, manufacturing, and repairs</span></li><li><strong>Workflow rules</strong><span>API contracts, permissions, and data validation</span></li><li><strong>Admin dashboard</strong><span>Action items, KPIs, and service health</span></li></ol><figcaption>Conceptual workflow based on the delivered platform.</figcaption></figure></div></section>
-<section class="section"><h2>More professional work</h2><article class="case-row">
+<header class="interior-header"><h1>Selected work</h1><p class="hero-lede">Examples of defining product behavior, scoping features and building reliable software. The cases identify the constraints, my contribution and the delivered behavior.</p></header>
+<section class="section" id="decisions" aria-labelledby="work-decisions-title">
+  <div class="section-head"><h2 id="work-decisions-title">Selected product decisions</h2></div>
+  <div class="evidence-grid"><article class="evidence-item" id="evidence-hiro">
+  <p class="eyebrow">Product behavior <span>Professional work</span></p>
+  <h3>Make access rules part of the API contract</h3><p>I implemented role and device-ownership checks alongside dashboard integration so operations users could see work in context while the API enforced access.</p>
+  <a href="../hiro-operations-management-platform.html#decision">Read the Hiro Operations Management Platform decision</a>
+</article><article class="evidence-item" id="evidence-tender">
+  <p class="eyebrow">Requirements and validation <span>Portfolio project</span></p>
+  <h3>Make lifecycle rules testable</h3><p>I modeled allowed transitions and permissions, documented the API contract and tested expected behavior for different roles.</p>
+  <a href="../work/tender-management.html#decision">Read the Tender &amp; Vendor Management decision</a>
+</article><article class="evidence-item" id="evidence-travel">
+  <p class="eyebrow">Scope and feasibility <span>Independent portfolio project</span></p>
+  <h3>Share a booking model across three modes</h3><p>I used one reservation model for common booking rules, preserved role-specific actions and tuned the API read path.</p>
+  <a href="../work/multi-modal-reservations.html#decision">Read the Multi-Modal Reservations decision</a>
+</article><article class="evidence-item" id="evidence-field">
+  <p class="eyebrow">UX and reliability <span>Professional work</span></p>
+  <h3>Give users feedback without a connection</h3><p>I added on-device validation and persistence so users could correct data at capture time and synchronize it later.</p>
+  <a href="../work/offline-survey.html#decision">Read the Offline Survey Data Collection decision</a>
+</article></div>
+</section>
+<section class="section"><h2>Full case studies</h2><article class="case-row">
+      <p class="eyebrow">Professional work <span>Enterprise operations · Hiromap</span></p>
+      <div><h3><a href="../hiro-operations-management-platform.html">Hiro Operations Management Platform <span aria-hidden="true">↗</span></a></h3>
+      <p>One operations platform for devices, manufacturing, inventory, and repairs.</p><p class="project-detail">Software developer, backend and admin integration · C#/.NET · SQL Server · Next.js integration</p></div>
+      <p class="case-proof">Operations staff could see action items and service health. API actions were checked against role and device ownership.</p>
+    </article><article class="case-row">
       <p class="eyebrow">Professional work <span>Field software · Hiromap</span></p>
       <div><h3><a href="../work/offline-survey.html">Offline Survey Data Collection <span aria-hidden="true">↗</span></a></h3>
-      <p>Capture and validate field observations even when a connection drops.</p><p class="project-detail">Software developer, Android and backend integration · Java / Android · Spring Boot · REST</p></div>
-      <p class="case-proof">Field users could validate observations before leaving the site.</p>
-    </article></section><section class="section"><h2>Independent and portfolio projects</h2><article class="case-row">
+      <p>Let surveyors correct invalid coordinates while they are still on site, even when the connection drops.</p><p class="project-detail">Software developer, Android and backend integration · Java / Android · Spring Boot · REST</p></div>
+      <p class="case-proof">Surveyors could validate and correct observations on site before synchronizing them later.</p>
+    </article><article class="case-row">
       <p class="eyebrow">Portfolio project <span>Procurement · .NET</span></p>
       <div><h3><a href="../work/tender-management.html">Tender &amp; Vendor Management <span aria-hidden="true">↗</span></a></h3>
       <p>Model tender and bid lifecycles with role-based rules.</p><p class="project-detail">Backend design and implementation · C#/.NET · REST APIs · SQL Server</p></div>
@@ -58,7 +76,18 @@
       <p class="case-proof">One reservation model with role-specific permissions and a cached read path.</p>
     </article></section>
 <section class="section"><h2>Engineering and research</h2><ul class="records"><li><strong><a href="../work/geospatial.html">Geospatial Data Platform</a></strong><span>Data platform · Java</span><span>Built Spring Boot and PostGIS services for uploading, querying, and visualizing survey data.</span></li><li><strong><a href="../work/ledgerflow.html">LedgerFlow CQRS Backend</a></strong><span>Public reference project · .NET</span><span>Modeled orders, wallet activity, and audit events with RabbitMQ and separate read and write models.</span></li><li><strong><a href="../work/connected-systems.html">Diagnostics &amp; Secure Transfer</a></strong><span>Connected systems</span><span>Implemented progress, retry, and resume behavior across Android, desktop tools, and firmware.</span></li><li><strong>Surveying Rover Firmware</strong><span>Embedded systems</span><span>Built STM32 navigation, telemetry, and fault recovery for surveying equipment.</span></li></ul>
-<a href="tinyml.html">Read the TinyML case study</a> · <a href="../about.html#research">View academic work</a></section></div>
+<a href="tinyml.html">Read the TinyML case study</a> · <a href="../about.html#research">View academic work</a></section>
+<section class="section"><h2>Independent and illustrative decisions</h2>
+<div class="decision-records"><article class="decision-record" id="decision-1">
+<p class="eyebrow">Illustrative · ERP pilot</p><h3>Put the precheck ahead of escalations</h3>
+<dl><div><dt>Problem</dt><dd>Incomplete contract changes may cause avoidable returns.</dd></div><div><dt>Options</dt><dd>Required-field precheck, ownership queue or escalation rules.</dd></div><div><dt>Constraint</dt><dd>One change type, one project team and read-only contract lookup.</dd></div><div><dt>Criteria</dt><dd>Expected rework reduction, evidence confidence, dependency readiness and delivery effort.</dd></div><div><dt>Decision</dt><dd>Test validation first. The modeled RICE comparison favors precheck while assignment evidence is incomplete.</dd></div><div><dt>Trade-off and risk</dt><dd>Teams wait longer for ownership visibility. Lookup outages can block submission.</dd></div><div><dt>Success signal</dt><dd>Fewer returns in comparable cases, with a preserved draft and complete audit trails.</dd></div><div><dt>Reconsider when</dt><dd>Prioritize ownership visibility if assignment delay dominates baseline cycle time.</dd></div></dl>
+<a href="../lab/erp-approval.html#roadmap">Read the related case</a></article><article class="decision-record" id="decision-2">
+<p class="eyebrow">Retrospective · LedgerFlow</p><h3>Separate writes from read projections</h3>
+<dl><div><dt>Problem</dt><dd>Order and wallet commands enforce business rules while query consumers need a different data shape.</dd></div><div><dt>Options</dt><dd>One shared model or separate command and query models.</dd></div><div><dt>Constraint</dt><dd>Projection events can lag and may be delivered more than once.</dd></div><div><dt>Criteria</dt><dd>Write integrity, read freshness, operational cost and supportability.</dd></div><div><dt>Decision</dt><dd>LedgerFlow implements CQRS and asynchronous RabbitMQ events as an independent reference project.</dd></div><div><dt>Trade-off and risk</dt><dd>Consumers need to understand staleness and the system needs replay and duplicate handling.</dd></div><div><dt>Success signal</dt><dd>Demonstrate reliable writes and an explainable projection lag under retry.</dd></div><div><dt>Reconsider when</dt><dd>Prefer a shared model when immediate consistency outweighs the read-model benefit.</dd></div></dl>
+<a href="../work/ledgerflow.html">Read the related case</a></article><article class="decision-record" id="decision-3">
+<p class="eyebrow">Illustrative · AI evaluation</p><h3>Keep the final reference decision with a reviewer</h3>
+<dl><div><dt>Problem</dt><dd>A reviewer may still need help finding an ambiguous contract reference.</dd></div><div><dt>Options</dt><dd>Rules-only search, optional suggestion with abstention, or automatic assignment.</dd></div><div><dt>Constraint</dt><dd>Reference access is scoped and a wrong assignment creates downstream risk.</dd></div><div><dt>Criteria</dt><dd>Correctness by scenario, unauthorized suggestions, p95 latency, and cost per accepted suggestion.</dd></div><div><dt>Decision</dt><dd>Start with rules. Test an optional suggestion only on unresolved cases and require reviewer confirmation.</dd></div><div><dt>Trade-off and risk</dt><dd>Human review limits automation savings while preserving the ability to catch errors.</dd></div><div><dt>Success signal</dt><dd>Beat the rules baseline without scope failures or unacceptable latency and cost.</dd></div><div><dt>Reconsider when</dt><dd>Disable suggestions when the dependency fails or an access violation survives evaluation.</dd></div></dl>
+<a href="../lab/ai-assist.html">Read the related case</a></article></div></section></div>
 </main>
 <footer class="shell footer">
   <span>Alireza Nobakht</span>

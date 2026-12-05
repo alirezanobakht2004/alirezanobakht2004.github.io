@@ -2,6 +2,7 @@
 import json
 
 from editorial import crumb, flow, intro, links, matrix
+from operations import backlog_artifact, operating_model
 from site_shared import PROFILE, ROOT, e, prefix, site_page
 
 PRODUCT = json.loads((ROOT / "_content/product.json").read_text(encoding="utf-8"))
@@ -10,7 +11,7 @@ FLAGSHIP = "lab/erp-approval.html"
 COMPETENCIES = "competencies.html"
 PLAYBOOK = "approach.html"
 AI_DRAFT = "lab/ai-assist.html"
-LAB_DRAFT = "Independent conceptual draft · for review"
+LAB_DRAFT = "Independent product exercise"
 
 
 def competency_page():
@@ -22,7 +23,7 @@ def competency_page():
                 continue
             alias = '<span id="technical"></span>' if domain["id"] == "architecture" else ""
             rows.append(f'''<article class="competency" id="{e(domain["id"])}">
-  <div>{alias}<p class="eyebrow">{e(domain["context"])}</p><h3>{e(domain["title"])}</h3><p>{e(domain["statement"])}</p></div>
+  <div>{alias}<h3>{e(domain["title"])}</h3><p>{e(domain["statement"])}</p></div>
   <details><summary>Application and methods<span class="visually-hidden"> for {e(domain["title"])}</span></summary>
     <p>{e(domain["application"])}</p><p class="methods">{e(domain["methods"])}</p>
     <p><strong>Output:</strong> {e(domain["deliverable"])}</p>
@@ -35,11 +36,16 @@ def competency_page():
     return site_page(COMPETENCIES, f'Competencies | {PROFILE["name"]}',
         "Eight technical product management pillars and 20 capability domains, with project and artifact evidence.", f'''
 <div class="shell interior">{crumb(COMPETENCIES,"Competencies")}
-{intro("Technical Product Management Competencies", "Eight pillars and 20 domains. Examples show how I apply these capabilities in professional work, engineering projects, research and explicitly labeled drafts.")}
+{intro("Technical Product Management Competencies", "Eight pillars and 20 domains across the product lifecycle, with examples from professional work, engineering projects, research and independent exercises.")}
+<nav class="quick-links" aria-label="Start with product evidence">
+  <a href="{PLAYBOOK}#jira">Jira and Scrum in practice</a>
+  <a href="work/index.html#decisions">Decisions across products</a>
+  <a href="{PLAYBOOK}#product-analytics">KPIs and OKRs across products</a>
+</nav>
 {pillar_grid('#')}
 <div class="competency-groups">{''.join(groups)}</div>
 <div class="actions"><a class="button secondary" href="{PLAYBOOK}">See the product playbook</a>
-<a href="{FLAGSHIP}">Review the ERP pilot draft</a></div>
+<a href="lab/index.html">Browse worked examples</a></div>
 {links(COMPETENCIES)}<p class="evidence-contact"><a href="mailto:{e(PROFILE['email'])}">Contact Alireza</a></p></div>''')
 
 
@@ -66,26 +72,70 @@ def approach_page():
         "An applied technical product management playbook from discovery to improvement.", f'''
 <div class="shell interior">{crumb(PLAYBOOK,"Product approach")}
 {intro("The product development lifecycle", "From understanding the customer and deciding what to build to architecture, hands-on development, release and continuous improvement.")}
+{operating_model()}
+{strategy_and_measurement()}
 <nav class="lifecycle-phases" aria-label="Lifecycle stages">{stage_index}</nav>
 <ol class="playbook">{rows}</ol>
-<div class="actions"><a class="button primary" href="{FLAGSHIP}">Read the ERP proposal</a>
+<div class="actions"><a class="button primary" href="lab/index.html">Browse product artifacts</a>
 <a class="button secondary" href="{COMPETENCIES}">Explore competencies</a></div></div>''')
+
+
+def strategy_and_measurement():
+    prioritization = matrix(
+        ["Decision", "Methods", "What determines scope"],
+        [
+            ("Compare opportunities", "RICE or ICE", "Start with reach or impact hypotheses, state confidence and check whether effort changes the ranking."),
+            ("Shape the first release", "MoSCoW, impact–effort and Kano", "Protect required behavior, test assumptions about user expectations and defer lower-value work."),
+            ("Sequence constrained work", "Cost of Delay and WSJF", "Make urgency and dependencies visible. In WSJF, weigh the cost of delay against job size."),
+            ("Resolve competing trade-offs", "Weighted decision matrix", "Agree on criteria and weights, then test whether changing an uncertain assumption changes the decision."),
+        ],
+        "Use a decision tool that fits the question. Record its assumptions and revisit them with new evidence.",
+    )
+    measurement = matrix(
+        ["Product context", "Outcome to track", "Leading signals and guardrails"],
+        [
+            ("Onboarding funnel", "Retention of activated users by signup cohort", "Time to first valuable action and activation conversion. Watch satisfaction and support contacts."),
+            ("Multi-step workflow", "Median and p90 time to a completed decision", "Queue age and rework. Guard against missing audit records, bad data and permission failures."),
+            ("Developer API", "Integrations reaching a successful recurring workflow", "First successful call and time to integration. Track error rates, data quality and reliability."),
+        ],
+        "Illustrative measures for different products. The baseline and key-result target depend on the use case.",
+    )
+    return f'''
+<section class="section" aria-labelledby="priorities-framework-title">
+  <div class="section-head"><h2 id="priorities-framework-title">Make priorities explicit</h2><a href="lab/enterprise-prioritization.html">Worked prioritization example</a></div>
+  <p class="readable">Compare user value, business impact, feasibility, dependencies and risk. Include the cost of technical debt or leaving a workflow broken. Set a roadmap milestone with a decision gate and revisit it when the evidence changes.</p>
+  {prioritization}
+</section>
+<section class="section" id="product-analytics" aria-labelledby="product-analytics-title">
+  <div class="section-head"><h2 id="product-analytics-title">KPIs, OKRs and product analytics</h2></div>
+  <p class="readable">Use a North Star Metric when recurring user value can be measured consistently. For a release, state the objective, define the metric and denominator, capture the baseline and use it to set a time-bound key result. Measure user and business outcomes alongside delivery, reliability and data quality.</p>
+  {measurement}
+  <p class="readable">Use funnels to locate drop-off and cohorts to compare adoption or retention over time. Use an A/B test when assignment and sample size support it. Otherwise use comparable cohorts and document uncertainty, including seasonality or intake changes. Review the outcome and guardrails before deciding to expand, iterate or pause.</p>
+</section>'''
 
 
 def flagship():
     route = FLAGSHIP
-    toc = "".join(f'<li><a href="#{e(section["id"])}">{e(section["title"])}</a></li>' for section in PRODUCT["flagship"])
+    toc = "".join(f'<li><a href="#{e(section["id"])}">{e(section["title"])}</a></li>' +
+                  ('<li><a href="#backlog">Jira-ready Product Backlog</a></li>' if section["id"] == "sprint" else "")
+                  for section in PRODUCT["flagship"])
     sections = []
     for item in PRODUCT["flagship"]:
         table = matrix(item["headers"], item["rows"], item.get("caption", "Illustrative artifact for the proposed pilot.")) if "rows" in item else ""
         if example := item.get("secondary"):
             table += matrix(example["headers"], example["rows"], example["caption"])
         workflow = flow(item["flow"], "BPMN-style view of a fictional workflow with its validation gateway and return path.") if "flow" in item else ""
-        sections.append(f'<section id="{e(item["id"])}"><h2>{e(item["title"])}</h2><p>{e(item["copy"])}</p>{workflow}{table}</section>')
+        back = '<p><a href="#artifacts-nav">Return to pilot artifacts</a></p>' if item["id"] in {"requirements", "sprint", "measurement", "technical"} else ""
+        sections.append(f'<section id="{e(item["id"])}"><h2>{e(item["title"])}</h2><p>{e(item["copy"])}</p>{workflow}{table}{back}</section>')
+        if item["id"] == "sprint":
+            sections.append(backlog_artifact(PRODUCT["backlog"]))
     return site_page(route, f'ERP approval pilot | {PROFILE["name"]}', "An independent conceptual ERP approval pilot with requirements, rollout and measurement artifacts.", f'''
 <div class="shell interior">{crumb(route,"ERP proposal",("lab/index.html","Product Workbench"))}
-{intro("Contract changes without approval rework", "A proposed ERP pilot for project engineers and commercial reviewers handling contract changes.", LAB_DRAFT)}
-<aside class="note"><strong>Proposal status</strong><p>Fictional workflow and assumptions. This draft is for review and makes no claims about employer processes or delivered results.</p></aside>
+{intro("Contract changes without approval rework", "A fictional ERP pilot. Start with a reference precheck, preserve drafts, and expand only when the pilot protects auditability.", LAB_DRAFT)}
+<nav class="quick-links" id="artifacts-nav" aria-label="Pilot artifact shortcuts">
+  <a href="#requirements">Requirements</a><a href="#backlog">Jira backlog</a><a href="#roadmap">Roadmap</a>
+  <a href="#delivery">Delivery</a><a href="#measurement">KPIs and OKR</a><a href="#technical">API specification</a>
+</nav>
 {flow([("Draft","Preserve changes and validate the contract reference"),("Review","Assign an eligible reviewer and record their decision"),("Learn","Compare review time, rework and audit coverage")],"Proposed workflow for the fictional pilot.")}
 <div class="interior-grid"><nav class="toc" aria-label="Case contents"><h2>On this page</h2><ol>{toc}</ol></nav>
 <div class="story">{''.join(sections)}</div></div>
@@ -128,8 +178,8 @@ def engineering_page(item):
 
 
 def functional_experience():
-    entries = "".join(f'<article><h3>{e(title)}</h3><p>{e(copy)}</p><a href="{e(url)}">View evidence</a></article>'
-                      for title, copy, url in PRODUCT["functional"])
+    entries = "".join(f'<article><h3>{e(title)}</h3><p>{e(copy)}</p><a href="{e(url)}">{e(label)}</a></article>'
+                      for title, copy, url, label in PRODUCT["functional"])
     return f'''<section class="section" id="product-contributions">
 <div class="section-head"><h2>Product contributions in engineering roles</h2><a href="{COMPETENCIES}">Competency map</a></div>
 <div class="skills-grid">{entries}</div></section>'''
@@ -137,15 +187,12 @@ def functional_experience():
 
 def workbench_collections():
     entries = (
-        ("Strategy", "Vision, opportunity comparison and the economics of a narrow pilot.", "erp-approval.html#strategy", "Open strategy brief"),
-        ("Discovery", "Research questions, jobs to be done, journey and assumption checks.", "erp-approval.html#discovery", "Open discovery plan"),
-        ("Requirements", "Business boundaries, PRD, stories, acceptance behavior and traceability.", "erp-approval.html#requirements", "Open requirements matrix"),
-        ("Planning", "Now / Next / Later roadmap, dependencies and a worked RICE comparison.", "erp-approval.html#roadmap", "Open roadmap and scope"),
-        ("Delivery", "Scrum sprint goal, product backlog, UAT and rollout gates.", "erp-approval.html#sprint", "Open sprint and release planning"),
-        ("Analytics", "KPI tree, baseline, events, comparison design and guardrails.", "erp-approval.html#measurement", "Open measurement plan"),
-        ("Business and growth", "Option economics, pilot launch, onboarding and adoption checkpoints.", "erp-approval.html#launch", "Open adoption plan"),
-        ("Technical product", "Versioning, sandbox access, failure contracts and developer onboarding.", "api-product-brief.html", "Open API brief"),
-        ("AI product", "Rules versus an assistive model, evaluation slices and human approval.", "ai-assist.html", "Open AI evaluation draft"),
+        ("Product requirements document", "One workflow, clear boundaries, traceable stories and acceptance behavior.", "erp-approval.html#requirements", "Open PRD and traceability"),
+        ("Jira-ready Product Backlog", "Epics, stories, tasks, dependencies, priorities and an import CSV.", "erp-approval.html#backlog", "Open backlog and CSV"),
+        ("Roadmap and prioritization", "Now / Next / Later with decision gates and a worked RICE comparison.", "erp-approval.html#roadmap", "Open the roadmap"),
+        ("Scrum delivery and release", "A proposed Sprint Goal, role-aware UAT, rollout and rollback.", "erp-approval.html#sprint", "Open Sprint and release plan"),
+        ("KPI tree and OKR plan", "Baseline, reliable denominators, cadence and stop criteria.", "erp-approval.html#measurement", "Open the measurement plan"),
+        ("Architecture and API specification", "State and audit boundaries, version checks, retries and failure contracts.", "erp-approval.html#technical", "Open architecture and API"),
     )
     rows = ''.join(f'<article><h3>{e(title)}</h3><p>{e(copy)}</p><a href="{e(url)}">{e(label)}</a></article>'
                    for title, copy, url, label in entries)

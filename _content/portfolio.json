@@ -1,9 +1,9 @@
 {
   "profile": {
     "name": "Alireza Nobakht",
-    "role": "Technical Product Manager | Software Engineer",
-    "intake": "I turn business needs into working software, from discovery and scope through API design, hands-on development and release. My work spans ERP, enterprise operations and connected field software.",
-    "summary": "Technical product manager and software engineer with 3+ years of hands-on development across enterprise ERP, operational platforms and field systems. I turn business rules and user needs into testable software behavior, then build the APIs and integrations behind it. My work connects product strategy, discovery, prioritization, Agile delivery and measurement with software architecture, C#/.NET, Java/Spring Boot and relational data.",
+    "role": "Technical Product Manager",
+    "intake": "I turn user needs and business constraints into clear requirements, buildable releases and measurable outcomes. I develop software in .NET and Java and use that experience to make better scope and architecture decisions.",
+    "summary": "Technical Product Manager with 3+ years of hands-on software engineering in .NET and Java. I use discovery, requirements engineering and prioritization to turn user needs and business constraints into a roadmap. I bring practical Agile, Scrum and Jira experience to backlog refinement, planning and delivery. I work with stakeholders to clarify trade-offs, define KPIs and OKRs for releases, and use product analytics to guide what to improve next.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
     "url": "https://alirezanobakht2004.github.io/",
@@ -14,51 +14,47 @@
     "social": "assets/images/social-preview.png",
     "proof": [
       [
-        "3+ years",
-        "Software engineering"
+        "Product direction",
+        "Discovery, roadmap and prioritization"
       ],
       [
-        ".NET + Java",
-        "Backend and connected software"
+        "Agile delivery",
+        "Scrum, Jira and backlog refinement"
       ],
       [
-        "ERP + B2B",
-        "Enterprise workflows"
-      ],
-      [
-        "M.Sc. in progress",
-        "Software Engineering"
+        "Active engineering",
+        "C#/.NET and Java/Spring Boot"
       ]
     ],
-    "support": "Product Strategy & Delivery · .NET & Java · Enterprise Software",
-    "availability": "Open to technical product management, product ownership and software engineering roles in enterprise software, B2B platforms and API-driven products."
+    "support": "Product Strategy · Agile Delivery · Software Engineering",
+    "availability": "Open to technical product management roles across software products, industries and business models."
   },
   "about": [
     [
-      "Enterprise software and product decisions",
-      "I work on EPC ERP at Top Tec, where engineering workflows and selected commercial processes meet. At Hiromap I built .NET operations APIs, Java/Android field software and Spring Boot services. The work taught me to define who can take an action, what they need to see and how to recover when a dependency fails."
+      "From a product problem to a release",
+      "I start by asking whose workflow needs to change, what outcome would justify the investment and what would make the release unsafe. I use discovery, requirements and a roadmap to connect that decision to work a team can deliver and measure."
     ],
     [
-      "How I work across the lifecycle",
-      "I use discovery and customer research to understand the workflow, then define rules, acceptance criteria and the smallest useful release. I use Scrum or Kanban practices to make dependencies and decisions visible. For each release I want an outcome, a measurement plan and a clear response if the evidence calls for a change."
+      "Product and engineering in practice",
+      "At Top Tec I translate engineering and selected commercial requirements into software behavior. At Hiromap I built APIs, access controls and dashboard integrations for operations teams, alongside Java services and connected applications. I use practical Scrum and Jira experience to connect product goals, testable work and delivery."
     ],
     [
-      "Computer engineering and applied research",
-      "My computer engineering degree and graduate study in software engineering inform my work on backend architecture, data systems and connected devices. In my TinyML graduation project, I built a testbed for choosing between local and cloud inference."
+      "Software engineering and research",
+      "I build and evaluate software in .NET and Java, from APIs and data models to integrations and recovery behavior. My graduate studies in software engineering and TinyML research deepen how I evaluate architectures under real constraints."
     ]
   ],
   "value": [
     [
-      "Translate the workflow",
-      "At Hiro, I turned device, inventory, and repair workflows into API contracts, access rules, and dashboard signals."
+      "Set a direction",
+      "Define who benefits, what should change and how to tell whether it worked."
     ],
     [
-      "Design for the operating conditions",
-      "When surveyors could lose connectivity, I helped define what the app should capture locally, validate on site, and synchronize later."
+      "Make scope executable",
+      "Turn business rules and user needs into acceptance criteria, dependencies and an ordered backlog."
     ],
     [
-      "Scope with engineering",
-      "Hands-on work in .NET and Java helps me identify upstream dependencies and describe trade-offs in terms of what users can do."
+      "Deliver and learn",
+      "Test the system across UX and API boundaries, then use release evidence to refine the roadmap."
     ]
   ],
   "experience": [
@@ -68,24 +64,20 @@
       "short": "Top Tec · MVM Group",
       "start": "Aug 2026",
       "end": "Present",
-      "web": "I build C# and ASP.NET Core functionality for an enterprise ERP in engineering, procurement and construction (EPC). My work is primarily in engineering workflows and also covers selected commercial processes with contractual, legal and financial context.",
+      "web": "I translate requirements for engineering and selected commercial workflows into application behavior. The work calls for understanding which process steps, business rules and records a change affects before implementing it in C# and ASP.NET Core.",
       "resume": [
-        "Develop ASP.NET Core features for engineering workflows in an enterprise engineering, procurement and construction (EPC) ERP.",
-        "Contribute to selected commercial ERP workflows where contractual, legal and financial rules shape backend behavior.",
-        "Implement C# application and persistence changes with Entity Framework Core and SQL Server in the existing ERP."
+        "Translate engineering process requirements into C# and ASP.NET Core features for an EPC ERP.",
+        "Work through contractual, legal and financial rules that shape selected commercial workflows and the records they depend on.",
+        "Implement application and persistence changes with Entity Framework Core and SQL Server within existing process and data boundaries."
       ],
       "details": [
         [
-          "Workflow context",
-          "Engineering and selected commercial processes run within the same ERP. I translate workflow needs into backend behavior while accounting for existing records and the boundaries between processes."
+          "Requirements and workflows",
+          "Work through what needs to change in engineering workflows and how that change fits into the wider process. Translate the required behavior into application changes."
         ],
         [
-          "Commercial work",
-          "Selected commercial workflows require understanding the contractual, legal and financial context behind the records the software handles."
-        ],
-        [
-          "Backend implementation",
-          "I develop C# and ASP.NET Core application changes and use Entity Framework Core and SQL Server for persistence within the ERP."
+          "Business rules and data",
+          "Contribute to selected commercial workflows where contractual, legal and financial rules affect the required behavior. Implement changes to the application and its records using Entity Framework Core and SQL Server."
         ]
       ],
       "id": "top-tec"
@@ -98,34 +90,29 @@
       "caseLabel": "Hiro",
       "start": "Sep 2023",
       "end": "Aug 2026",
-      "web": "I built operational and field software across two stacks. For Hiro, I developed .NET APIs and SQL Server data access for operations teams. For surveyors, I built Java/Android capture and Spring Boot services that support work in areas with unreliable connectivity.",
+      "web": "I designed API contracts and access rules for operational workflows, integrated them into an admin dashboard and built Java services and connected applications that could handle unreliable connectivity.",
       "resume": [
-        "Designed Hiro REST APIs for devices, manufacturing, inventory and repairs using ASP.NET Core, MediatR, Dapper and SQL Server.",
-        "Enforced role-based and device ownership rules and integrated operational signals with a Next.js admin dashboard.",
-        "Built offline-first Java/Android survey capture with GPS, local validation and Spring Boot REST synchronization.",
-        "Built geospatial services with Spring Boot, Hibernate and PostgreSQL/PostGIS for spatial queries and map views.",
-        "Implemented retry and resume for Android and desktop transfers and built STM32-connected diagnostics."
+        "Defined API contracts for Hiro’s inventory, device, manufacturing and repair workflows using ASP.NET Core, MediatR, Dapper and SQL Server.",
+        "Implemented role and device-ownership rules and integrated action items and service-health data into the Next.js admin dashboard.",
+        "Built Spring Boot REST services backed by Hibernate and PostgreSQL/PostGIS, wiring data into interactive React map views.",
+        "Built Java/Android capture with local validation and sync, and implemented progress, retry and resume for cross-platform device transfers."
       ],
       "details": [
         [
-          "Operations APIs and data",
-          "Designed REST APIs and SQL Server data access for device, manufacturing, inventory and repair workflows with ASP.NET Core, MediatR and Dapper."
+          "Workflow rules and API contracts",
+          "Designed REST APIs and SQL Server data access for device, manufacturing, inventory and repair workflows. Enforced role-based access and device ownership checks at the API boundary."
         ],
         [
-          "Access and operational visibility",
-          "Enforced role and device ownership checks. Integrated action items, trend data and service health into the Next.js admin dashboard."
+          "Frontend and backend integration",
+          "Integrated action items, trend data and service-health signals into the Next.js admin dashboard so operations teams could see work that needed attention."
         ],
         [
-          "Offline-first field software",
-          "Built Java/Android GPS capture for coordinates, notes and images. Added local caching and validation, with Spring Boot synchronization after reconnection."
+          "Java services and integration",
+          "Built Spring Boot REST services with Hibernate and PostgreSQL/PostGIS and connected their data to interactive React map views."
         ],
         [
-          "Spatial data and maps",
-          "Built Java and Spring Boot REST services with Hibernate and PostgreSQL/PostGIS for ingesting and querying survey data. Integrated interactive map views."
-        ],
-        [
-          "Diagnostics and transfers",
-          "Built C++/Qt and C# diagnostics tools and implemented progress, retry and resume for device transfers across Android, desktop and firmware."
+          "Reliability and diagnostics",
+          "Built local capture, validation and synchronization in Java/Android. Developed diagnostics in C++/Qt and C# and implemented progress, retry and resume for device transfers."
         ]
       ],
       "id": "hiromap"
@@ -217,11 +204,11 @@
       "role": "Software developer, backend and admin integration",
       "stack": "C#/.NET · SQL Server · Next.js integration",
       "lede": "One operations platform for devices, manufacturing, inventory, and repairs.",
-      "proof": "Operational action items and service health surfaced in one admin view.",
+      "proof": "Operations staff could see action items and service health. API actions were checked against role and device ownership.",
       "problem": "Operations teams needed one place to manage devices, stock, manufacturing records, and repairs. Each area had its own states and access rules, but users needed a coherent way to work across them.",
       "constraints": "The platform needed to respect role-based permissions and device ownership while surfacing operational information through an admin dashboard. Customer-facing Android flows also depended on some of the same backend domains.",
       "contribution": "I designed and implemented backend contracts, SQL Server data access, authorization rules, and the integration points used by the admin dashboard. I worked on device, manufacturing, store, inventory, and repair workflows.",
-      "decision": "Separate workflow rules by domain and expose a shared dashboard view so the admin interface can summarize health and action items without duplicating the rules that govern individual workflows.",
+      "decision": "Keep action permissions and device ownership checks in the backend, and align the dashboard with the same operational rules.",
       "solution": "ASP.NET Core and SQL Server support domain workflows and admin APIs. Dapper-backed data access and MediatR command/query handlers structure the application path. Next.js dashboard integration surfaces action items, trends and service health. Backend authorization controls which actions each role can take.",
       "outcome": "The admin dashboard gave operations teams one view of the work that needed attention and the state of each domain.",
       "resume": "Designed backend contracts, role-based permissions, and dashboard integration for an enterprise operations platform.",
@@ -240,7 +227,7 @@
         ]
       ],
       "users": "Operations staff tracking devices, stock and repairs, with role-specific access.",
-      "alternative": "A dashboard that simply counted records would show volume without explaining what needed attention. The implemented dashboard surfaced action items and service health alongside counts.",
+      "alternative": "An admin UI can hide an action, but a direct API request still needs an authorization decision.",
       "artifact": [
         [
           "Devices",
@@ -266,7 +253,8 @@
         "architecture",
         "security",
         "analytics"
-      ]
+      ],
+      "acceptance": "A caller without the required role or device relationship cannot perform the restricted action, even when invoking the API directly."
     },
     {
       "id": "field",
@@ -276,31 +264,31 @@
       "type": "Professional work",
       "role": "Software developer, Android and backend integration",
       "stack": "Java / Android · Spring Boot · REST",
-      "lede": "Capture and validate field observations even when a connection drops.",
-      "proof": "Field users could validate observations before leaving the site.",
-      "problem": "Surveyors needed to capture coordinates, notes, and images where connectivity could be unreliable. Errors discovered after the survey could require another trip to the field.",
-      "constraints": "The workflow had to support local capture, coordinate validation, and delayed synchronization with a central service. The field experience needed to stay usable while connectivity changed.",
-      "contribution": "I designed the capture and synchronization behavior and implemented GPS tracking, local caching, validation, and REST synchronization with the Spring Boot backend.",
-      "decision": "Validate coordinates during capture and keep records locally until synchronization is possible. This brings feedback forward to the moment the surveyor can still correct a reading.",
-      "solution": "The Java Android app captures coordinates, notes and images locally, validates coordinates and sends records to the Spring Boot service when a connection is available. Local caching separates completion of an observation from its server arrival.",
-      "outcome": "Surveyors could record and check observations on site and synchronize them later. The workflow reduced dependence on live connectivity.",
-      "resume": "Designed offline capture, validation, and synchronization with Java/Android and Spring Boot for surveyors in low-connectivity environments.",
+      "lede": "Let surveyors correct invalid coordinates while they are still on site, even when the connection drops.",
+      "proof": "Surveyors could validate and correct observations on site before synchronizing them later.",
+      "problem": "Field surveyors recorded coordinates, notes and images at locations with unreliable connectivity. If input checks depended on a server response, feedback could arrive too late to correct the observation while still on site.",
+      "constraints": "Core capture and coordinate checks had to remain usable offline. Local data needed to survive between capture and synchronization, while uploaded records still had to reach the central backend.",
+      "contribution": "I built the Java/Android capture and local validation behavior, and integrated synchronization with the Spring Boot backend.",
+      "decision": "Validate coordinates locally in the Android capture flow, persist observations on the device, and synchronize through Spring Boot when connectivity returns.",
+      "solution": "The Android client captures GPS coordinates, notes and images, validates coordinates locally and caches observations on the device. When a connection is available, the client synchronizes the stored observations with Spring Boot. Local checks give immediate feedback and do not replace backend data handling.",
+      "outcome": "The delivered workflow supported field capture and local corrections under limited connectivity. The backend received stored observations after reconnection.",
+      "resume": "Designed Java/Android capture and local validation so surveyors could correct field data before Spring Boot synchronization.",
       "diagram": [
         [
-          "Capture",
-          "Record field observations and coordinates"
+          "Capture in the field",
+          "Record GPS, notes and images in Java/Android"
         ],
         [
-          "Validate & cache",
-          "Check entries and save locally"
+          "Validate on the device",
+          "Flag invalid coordinates while the surveyor is still on site"
         ],
         [
-          "Synchronize",
-          "Send records when connectivity returns"
+          "Keep and sync",
+          "Persist observations locally and synchronize through Spring Boot after reconnection"
         ]
       ],
       "users": "Field surveyors collecting coordinates, notes and images with unreliable connectivity.",
-      "alternative": "Server-only validation would delay feedback until the user reconnected. Local checks surface fixable coordinate issues while the surveyor is still on site.",
+      "alternative": "A server-only check would centralize validation rules but would make on-site correction depend on a network round trip.",
       "artifact": [
         [
           "Capture",
@@ -318,7 +306,7 @@
           "Send staged records to Spring Boot"
         ]
       ],
-      "measure": "Track validation failures per 100 observations, median time from local capture to successful sync, and the share of pending records older than one shift. Segment by connectivity and app version.",
+      "measure": "Proposed success measures: median time to correct an invalid observation; the share of offline observations later accepted by the backend; and duplicate or rejected uploads. Compare by connectivity conditions and establish a baseline before attributing an improvement.",
       "reflection": "Offline behavior is part of the core user journey. Capture, validation and sync each need distinct feedback and a clear definition of completion.",
       "implications": "Offline capture changes the workflow itself. Coordinate validation belongs at the moment of data entry, while synchronization needs a distinct state that tells a surveyor when a record is safe to leave.",
       "links": [
@@ -344,7 +332,7 @@
       "decision": "Keep permission checks and lifecycle validation explicit at the API boundary. Document expected behavior so clients can integrate against a stable contract.",
       "solution": "The .NET API handles tender, bid, vendor, and identity workflows with standardized validation, errors, and documented contracts.",
       "outcome": "The project demonstrates a procurement workflow with testable lifecycle and permission behavior. It also includes query optimization and API documentation.",
-      "resume": "Built an ASP.NET Core procurement API with tender and bid lifecycle rules, role-based permissions, OpenAPI documentation, and xUnit unit and integration tests.",
+      "resume": "Modeled tender and bid transitions and user permissions in ASP.NET Core, documented the API in OpenAPI and verified behavior with xUnit tests.",
       "users": "Procurement staff and vendors using a portfolio demonstration of structured bidding.",
       "alternative": "Client-only checks would make the workflow depend on which client issued a request. Putting transition and permission checks behind a documented API gave all callers the same rules.",
       "artifact": [
@@ -453,7 +441,7 @@
       "category": "Data platform · Java",
       "type": "Engineering evidence",
       "lede": "Built Spring Boot and PostGIS services for uploading, querying, and visualizing survey data.",
-      "resume": "Built Java/Spring Boot REST services for survey ingestion, spatial queries and map layers using Hibernate and PostgreSQL/PostGIS."
+      "resume": "Built Java/Spring Boot services for data ingestion, spatial queries and map layers using Hibernate and PostgreSQL/PostGIS."
     },
     {
       "id": "ledger",
@@ -462,7 +450,7 @@
       "type": "Personal project",
       "url": "https://github.com/alirezanobakht2004/ledgerflow-cqrs-backend",
       "lede": "Modeled orders, wallet activity, and audit events with RabbitMQ and separate read and write models.",
-      "resume": "Built a Dockerized .NET CQRS reference system with SQL Server writes, MongoDB read projections and RabbitMQ integration events."
+      "resume": "Built a Dockerized .NET CQRS reference system with transactional writes, MongoDB read projections and RabbitMQ integration events."
     },
     {
       "id": "diagnostics",
@@ -483,7 +471,7 @@
     "tender",
     "geo",
     "ledger",
-    "travel"
+    "design-handoff"
   ],
   "research": {
     "title": "Adaptive Edge–Cloud Intelligent System Based on TinyML",
@@ -534,6 +522,51 @@
         [
           "Approve or return",
           "Record the decision and reason"
+        ]
+      ]
+    },
+    {
+      "id": "design-handoff",
+      "type": "Independent product exercise",
+      "route": "lab/design-handoff.html",
+      "title": "Design Handoff Hub",
+      "lede": "A concept for linking approved Figma states, Jira acceptance criteria and versioned API contracts so teams can review a change before it reaches implementation.",
+      "decision": "Start with a linked handoff checklist and visible ownership. Consider automation only if a pilot shows that manual traceability regularly breaks.",
+      "resume": "Designed an independent concept linking Figma states, Jira acceptance criteria and API contracts, with a scoped pilot for frontend, backend and QA handoff.",
+      "sections": [
+        [
+          "Problem to validate",
+          "A Figma screen, a Jira story and an API specification can describe the same feature differently. Interview a designer, a product lead, a frontend developer, a backend developer and a QA reviewer about recent handoffs. Trace one rejected or reopened change before deciding whether a new tool is justified."
+        ],
+        [
+          "Scope and feasibility",
+          "Start with links and stable references, a named owner and a review state on one team’s existing workflow. Compare that with a connector that can read approved metadata. Defer synchronization and automation until the team knows where links go stale, which permissions are available and how a revision is detected."
+        ],
+        [
+          "Traceability example",
+          "For a submit action, link the Figma frame and version to a Jira story and the OpenAPI operation. While the response is pending, keep the draft and prevent double submission. On invalid input, show inline feedback. On access denied, explain the restriction without exposing restricted content. On a transient error, preserve the draft and offer a safe retry."
+        ],
+        [
+          "Acceptance and ownership",
+          "Product owns the agreed behavior, design owns the states, engineering owns the contract and QA verifies the states and records gaps. Review a sample that links each visible state to a response and an acceptance criterion. Flag stale versions for review and preserve access boundaries on the linked source systems."
+        ],
+        [
+          "Pilot measures",
+          "Compare comparable changes before and during the pilot. Track the share of handoffs accepted with traceable states, clarification cycles and review time. If review overhead rises without fewer unresolved mismatches, simplify the workflow before considering connectors."
+        ]
+      ],
+      "diagram": [
+        [
+          "Design state",
+          "Link the approved Figma frame and version"
+        ],
+        [
+          "Requirement",
+          "Record the expected behavior and acceptance criteria in Jira"
+        ],
+        [
+          "Contract and verification",
+          "Link the API operation and exercise success, error and retry states"
         ]
       ]
     },
@@ -650,70 +683,76 @@
       ]
     }
   ],
-  "resumeCompetencies": {
-    "product": [
-      [
-        "Strategy & discovery",
-        "Product strategy and vision, product discovery, customer research and market analysis."
-      ],
-      [
-        "Planning & requirements",
-        "Product roadmaps, prioritization and MVP scope. Requirements engineering, business analysis, PRDs, user stories and acceptance criteria."
-      ],
-      [
-        "Agile delivery",
-        "Product backlog refinement, Scrum, Kanban, sprint planning and release readiness."
-      ]
+  "resumeCompetencies": [
+    [
+      "Product Strategy & Discovery",
+      "Vision, discovery, customer research, MVP scope, roadmapping and prioritization."
     ],
-    "business": [
-      [
-        "Analytics & commercial decisions",
-        "Product analytics, KPIs, OKRs, experimentation, commercial analysis, go-to-market and product growth."
-      ],
-      [
-        "Leadership & user experience",
-        "Stakeholder management, cross-functional facilitation, user journeys and usability."
-      ]
+    [
+      "Agile & Product Operations",
+      "Scrum, Kanban, Jira, Product Backlog refinement, Sprint Planning and release readiness."
     ],
-    "engineering": [
-      [
-        "Engineering with .NET",
-        "C#, .NET, ASP.NET Core Web API, Entity Framework Core, Dapper, SQL Server, REST and OpenAPI."
-      ],
-      [
-        "Engineering with Java",
-        "Java, Spring Boot, Android, Hibernate/JPA, REST APIs, PostgreSQL and PostGIS."
-      ]
+    [
+      "Requirements & Product Design",
+      "PRDs and BRDs, workflow modeling, business rules, user stories, acceptance criteria and UX handoff."
     ],
-    "additional": [
-      [
-        "Architecture & delivery",
-        "System design, Clean Architecture, DDD, CQRS, distributed workflows, Redis, RabbitMQ, Docker, Git and automated testing. Cloud and DevOps practices include CI/CD and release readiness."
-      ],
-      [
-        "Data, security & AI",
-        "Relational data modeling, role-based authorization, privacy and compliance constraints, AI Product Management and TinyML evaluation."
-      ]
+    [
+      "Analytics & Business",
+      "KPIs, OKRs, product analytics, experimentation, business value, go-to-market and adoption."
+    ],
+    [
+      "Stakeholder Management & Leadership",
+      "Cross-functional alignment, trade-offs, risk and dependency management."
+    ],
+    [
+      "Engineering & Technical Product Management",
+      "System design, APIs, data modeling and event-driven systems. Docker and CI/CD practices, cloud release planning, testing, access control and AI evaluation."
     ]
-  },
+  ],
   "professionalDimensions": [
     [
-      "Product Management",
-      "Define the problem, scope the minimum useful release and translate priorities into roadmap and backlog decisions.",
+      "Product management",
+      "Use discovery and customer research to frame opportunities, define an MVP and prioritize the roadmap around outcomes and dependencies.",
       "competencies.html#strategy-discovery",
-      "Explore product competencies"
+      "Strategy and discovery"
     ],
     [
-      "Business, Analytics & Leadership",
-      "Weigh commercial trade-offs, define KPIs and OKRs, and make decisions clear across business, design and engineering.",
-      "competencies.html#analytics-growth",
-      "Explore business and analytics"
+      "Business and stakeholders",
+      "Clarify decision rights and business rules, compare costs and risk, and define KPIs and OKRs before expanding a release.",
+      "competencies.html#business",
+      "Business and stakeholder skills"
     ],
     [
-      "Software Engineering & Technology",
-      "Build .NET and Java systems with predictable API contracts, reliable data and recoverable workflows.",
-      "engineering.html",
-      "Explore engineering expertise"
+      "Software engineering",
+      "Build with C#/.NET and Java/Spring Boot. Evaluate API contracts, architecture, data, reliability and what teams can actually ship.",
+      "engineering.html#stacks",
+      "Engineering expertise"
     ]
+  ],
+  "selectedDecisions": [
+    {
+      "id": "hiro",
+      "title": "Make access rules part of the API contract",
+      "lens": "Product behavior",
+      "summary": "I implemented role and device-ownership checks alongside dashboard integration so operations users could see work in context while the API enforced access."
+    },
+    {
+      "id": "tender",
+      "title": "Make lifecycle rules testable",
+      "lens": "Requirements and validation",
+      "summary": "I modeled allowed transitions and permissions, documented the API contract and tested expected behavior for different roles."
+    },
+    {
+      "id": "travel",
+      "title": "Share a booking model across three modes",
+      "lens": "Scope and feasibility",
+      "summary": "I used one reservation model for common booking rules, preserved role-specific actions and tuned the API read path."
+    },
+    {
+      "id": "field",
+      "title": "Give users feedback without a connection",
+      "lens": "UX and reliability",
+      "summary": "I added on-device validation and persistence so users could correct data at capture time and synchronize it later."
+    }
   ]
 }

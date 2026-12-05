@@ -56,14 +56,11 @@
       "pillar": "strategy-discovery",
       "title": "Product Strategy & Vision",
       "statement": "Frame the user, market context, product vision and outcomes that justify investment.",
-      "confirmedByOwner": true,
-      "context": "Owner-confirmed capability",
       "application": "Compare a focused ERP approval pilot with a broader workflow rollout. Prefer the option that tests the highest-risk assumption at lower commitment.",
-      "methods": "Market analysis · product strategy · outcome-driven planning",
+      "methods": "Product vision · Lean opportunity framing · market comparison and product–market fit",
       "deliverable": "Product strategy brief",
-      "route": "lab/erp-approval.html#strategy",
-      "label": "ERP strategy options",
-      "kind": "draft"
+      "route": "approach.html#roadmap",
+      "label": "Link goals to a roadmap"
     },
     {
       "number": 2,
@@ -71,14 +68,11 @@
       "pillar": "strategy-discovery",
       "title": "Product Discovery",
       "statement": "Use product discovery to identify workflow friction, make assumptions explicit and define what evidence would change scope.",
-      "confirmedByOwner": true,
-      "context": "Professional workflow work + draft discovery plan",
       "application": "Offline Survey addressed an operating constraint: surveyors needed to capture and validate data without a dependable connection. The ERP draft shows how to test similar assumptions.",
-      "methods": "Problem framing · discovery interviews · feasibility checks",
+      "methods": "Assumption mapping · discovery interviews · Lean problem validation",
       "deliverable": "Workflow constraints and assumption register",
-      "route": "work/offline-survey.html#scope",
-      "label": "Offline Survey problem and users",
-      "kind": "professional"
+      "route": "lab/design-handoff.html",
+      "label": "Discovery plan for a handoff problem"
     },
     {
       "number": 3,
@@ -86,14 +80,11 @@
       "pillar": "strategy-discovery",
       "title": "User & Customer Research",
       "statement": "Plan customer research, map journeys and synthesize evidence into product decisions.",
-      "confirmedByOwner": true,
-      "context": "Owner-confirmed capability",
       "application": "Use the draft research guide to separate what an operator says from what the latest request and its event history show.",
-      "methods": "Contextual inquiry · JTBD · interviews · journey mapping",
+      "methods": "Contextual inquiry · JTBD · customer journey mapping",
       "deliverable": "Interview guide and assumption map",
-      "route": "lab/erp-approval.html#discovery",
-      "label": "ERP research plan",
-      "kind": "draft"
+      "route": "lab/design-handoff.html",
+      "label": "Interview and workflow review plan"
     },
     {
       "number": 4,
@@ -101,29 +92,23 @@
       "pillar": "requirements-planning",
       "title": "Requirements Engineering & Business Analysis",
       "statement": "Translate business rules into states, API behavior and acceptance criteria.",
-      "confirmedByOwner": true,
-      "context": "Professional contribution",
       "application": "Designed backend contracts and role-aware workflows for Hiro across inventory, manufacturing, devices and repairs.",
-      "methods": "Workflow modeling · state and role rules · traceability",
+      "methods": "PRD, BRD and SRS · functional and non-functional requirements · BPMN and UML/state modeling · gap analysis, traceability and acceptance criteria",
       "deliverable": "API and access contracts",
       "route": "hiro-operations-management-platform.html#requirements",
-      "label": "Hiro requirements and constraints",
-      "kind": "professional"
+      "label": "Hiro requirements and constraints"
     },
     {
       "number": 5,
       "id": "prioritization",
       "pillar": "requirements-planning",
       "title": "Product Prioritization",
-      "statement": "Use impact, effort, dependencies and decision gates to choose the smallest useful release.",
-      "confirmedByOwner": true,
-      "context": "Owner-confirmed capability",
+      "statement": "Use explicit criteria to choose the smallest useful release and make technical debt, risk and opportunity cost visible.",
       "application": "The fictional ERP release comparison puts required-field validation ahead of escalations, with a reversal condition if assignment delays dominate.",
-      "methods": "Impact versus effort · RICE · MVP scope",
+      "methods": "RICE and ICE for comparing opportunities · MoSCoW and impact–effort for scope · Kano for customer expectations · WSJF and Cost of Delay for sequencing",
       "deliverable": "Prioritization matrix",
       "route": "lab/enterprise-prioritization.html",
-      "label": "Enterprise prioritization draft",
-      "kind": "draft"
+      "label": "Enterprise prioritization draft"
     },
     {
       "number": 6,
@@ -131,29 +116,23 @@
       "pillar": "requirements-planning",
       "title": "Product Roadmapping",
       "statement": "Sequence outcomes in a product roadmap and revisit the plan as dependencies and evidence change.",
-      "confirmedByOwner": true,
-      "context": "Owner-confirmed capability",
       "application": "The ERP roadmap gates wider rollout on pilot results, audit checks and stable assignment rules.",
       "methods": "Outcome roadmapping · Now / Next / Later",
       "deliverable": "Outcome roadmap",
       "route": "lab/erp-approval.html#roadmap",
-      "label": "ERP roadmap and RICE example",
-      "kind": "draft"
+      "label": "ERP roadmap and RICE example"
     },
     {
       "number": 7,
       "id": "agile",
       "pillar": "execution-leadership",
       "title": "Agile Product Management",
-      "statement": "Use Agile, Scrum and Kanban practices to refine the product backlog, plan small increments and assess delivery flow.",
-      "confirmedByOwner": true,
-      "context": "Owner-confirmed capability",
-      "application": "The release packet illustrates sprint goals, concise backlog slices and readiness checks. It is a practice example, separate from employer delivery history.",
-      "methods": "Scrum sprint planning · Kanban work-in-progress limits · backlog refinement",
+      "statement": "Apply Scrum and Jira to make backlog priorities, sprint objectives, dependencies and delivery risks visible. Use Kanban to manage flow when continuous intake is a better fit.",
+      "application": "In practice I use Scrum and Jira as delivery tools. The fictional ERP backlog shows how acceptance criteria, ordering, dependencies and release scope stay traceable from refinement through review.",
+      "methods": "Jira issues and boards · Scrum refinement and planning · Kanban WIP",
       "deliverable": "Sprint and readiness packet",
-      "route": "lab/erp-approval.html#sprint",
-      "label": "Scrum backlog and Kanban controls",
-      "kind": "draft"
+      "route": "approach.html#jira",
+      "label": "Applied Jira and Scrum operating model"
     },
     {
       "number": 8,
@@ -161,29 +140,23 @@
       "pillar": "execution-leadership",
       "title": "Product Delivery & Execution",
       "statement": "Connect requirements, dependencies and quality evidence to a release decision.",
-      "confirmedByOwner": true,
-      "context": "Applied engineering and conceptual planning",
       "application": "Tender ties lifecycle and permissions to documented API behavior and automated tests. The ERP draft adds a pilot, UAT and rollback plan.",
       "methods": "Contract testing · UAT · rollout",
       "deliverable": "Validated rules and release gates",
       "route": "work/tender-management.html#architecture",
-      "label": "Tender implementation evidence",
-      "kind": "project"
+      "label": "Tender implementation evidence"
     },
     {
       "number": 9,
       "id": "stakeholders",
       "pillar": "execution-leadership",
       "title": "Stakeholder Management",
-      "statement": "Identify who owns a decision, whose input is needed and when to escalate.",
-      "confirmedByOwner": true,
-      "context": "Owner-confirmed capability + professional context",
-      "application": "Top Tec work spans engineering and selected commercial process areas. The ERP draft shows a stakeholder map, accountability and escalation cadence.",
-      "methods": "Stakeholder mapping · RACI · escalation",
+      "statement": "Align product, commercial, engineering and QA around decision rights, dependencies and acceptance.",
+      "application": "Hiro backend and admin integration is a concrete example of coordinating role, workflow and dashboard behavior. The ERP rollout plan illustrates resolving a commercial rule with a named accountable role and documenting what changes.",
+      "methods": "Decision rights · RACI for handoffs · dependency communication",
       "deliverable": "Decision ownership and escalation plan",
-      "route": "lab/erp-approval.html#delivery",
-      "label": "ERP stakeholder and delivery plan",
-      "kind": "draft"
+      "route": "hiro-operations-management-platform.html#architecture",
+      "label": "Hiro backend and admin integration"
     },
     {
       "number": 20,
@@ -191,29 +164,23 @@
       "pillar": "execution-leadership",
       "title": "Leadership & Soft Skills",
       "statement": "Communicate decisions clearly, adjust explanations to the audience and use feedback to improve the work.",
-      "confirmedByOwner": true,
-      "context": "Professional communication + owner-confirmed capability",
       "application": "Designed programming lessons and adapted exercises to learner feedback at Ghalamchi. The ERP draft provides a separate facilitation example.",
       "methods": "Technical communication · feedback synthesis · mentoring",
       "deliverable": "Feedback-informed instructional work",
       "route": "experience.html#ghalamchi",
-      "label": "Teaching and communication experience",
-      "kind": "professional"
+      "label": "Teaching and communication experience"
     },
     {
       "number": 15,
       "id": "analytics",
       "pillar": "analytics-growth",
       "title": "Product Analytics & Experimentation",
-      "statement": "Define KPIs and OKRs, instrument events and design experiments that link product behavior to outcomes.",
-      "confirmedByOwner": true,
-      "context": "Professional dashboard contribution + draft measurement plan",
+      "statement": "Define KPIs and OKRs with baselines, data sources, guardrails and decision thresholds. Keep product outcomes, delivery flow and technical reliability visible separately.",
       "application": "Hiro contributed operational dashboard signals. The fictional ERP KPI tree separates assignment, review, rework and audit coverage.",
-      "methods": "Product analytics · KPI trees · OKRs · experimentation",
+      "methods": "KPI trees · OKRs · funnels and cohorts · A/B tests when assignment is feasible",
       "deliverable": "Dashboard inputs and proposed evaluation",
-      "route": "lab/erp-approval.html#measurement",
-      "label": "ERP measurement plan",
-      "kind": "draft"
+      "route": "approach.html#product-analytics",
+      "label": "Measurement examples across products"
     },
     {
       "number": 16,
@@ -221,14 +188,11 @@
       "pillar": "analytics-growth",
       "title": "Business & Commercial Acumen",
       "statement": "Evaluate workflow value in terms of time, costs, adoption and control requirements.",
-      "confirmedByOwner": true,
-      "context": "Professional EPC ERP context + draft value model",
       "application": "Top Tec work crosses engineering and selected commercial workflows. The ERP business case distinguishes operating benefits from build and adoption costs.",
       "methods": "EPC ERP · cost-benefit analysis · comparative options",
       "deliverable": "Commercial scope and value model",
       "route": "experience.html#top-tec",
-      "label": "Top Tec ERP context",
-      "kind": "professional"
+      "label": "Top Tec ERP context"
     },
     {
       "number": 17,
@@ -236,14 +200,11 @@
       "pillar": "analytics-growth",
       "title": "Go-to-Market & Product Growth",
       "statement": "Plan launch scope, onboarding and adoption signals, then use feedback to decide whether to expand.",
-      "confirmedByOwner": true,
-      "context": "Owner-confirmed capability",
       "application": "The ERP draft defines a staged adoption plan for one reviewer group, with readiness criteria, feedback, support and expansion gates.",
       "methods": "Launch planning · onboarding · adoption funnel",
       "deliverable": "Pilot communication and adoption plan",
       "route": "lab/erp-approval.html#launch",
-      "label": "ERP launch and adoption draft",
-      "kind": "draft"
+      "label": "ERP launch and adoption draft"
     },
     {
       "number": 18,
@@ -251,14 +212,11 @@
       "pillar": "experience-design",
       "title": "UI/UX & Product Design",
       "statement": "Specify what users see and can do when a workflow is waiting, blocked, offline or incomplete.",
-      "confirmedByOwner": true,
-      "context": "Professional workflow design",
       "application": "Offline Survey separates capture, validation and synchronization; local feedback lets surveyors address data issues before leaving the site.",
-      "methods": "User flows · validation feedback · failure-state design",
+      "methods": "User journeys · interaction states · accessible feedback · design-to-engineering handoff",
       "deliverable": "Offline user journey",
-      "route": "work/offline-survey.html#artifacts",
-      "label": "Survey workflow artifact",
-      "kind": "professional"
+      "route": "lab/design-handoff.html",
+      "label": "Design Handoff Hub concept"
     },
     {
       "number": 10,
@@ -266,14 +224,11 @@
       "pillar": "technical-architecture",
       "title": "Software Engineering & Architecture",
       "statement": "Evaluate architecture in terms of scope, consistency, reliability and cost to operate.",
-      "confirmedByOwner": true,
-      "context": "Professional and public project work",
       "application": "C#/.NET and Java/Spring Boot span ERP, enterprise APIs, data and field software. LedgerFlow illustrates separate models and event delivery.",
       "methods": "System design · CQRS · event-driven integration",
       "deliverable": "Read/write architecture",
       "route": "work/ledgerflow.html",
-      "label": "LedgerFlow architecture case",
-      "kind": "project"
+      "label": "LedgerFlow architecture case"
     },
     {
       "number": 11,
@@ -281,14 +236,11 @@
       "pillar": "technical-architecture",
       "title": "API & Platform Product Management",
       "statement": "Design contracts, error behavior and integration expectations around developer needs.",
-      "confirmedByOwner": true,
-      "context": "Professional API work + independent concept",
       "application": "Hiro uses API and permission contracts for operational workflows. The partner API draft defines versioning, scoped access and first-use metrics.",
       "methods": "REST/OpenAPI · API lifecycle · developer onboarding",
       "deliverable": "API contract and onboarding brief",
       "route": "lab/api-product-brief.html",
-      "label": "Partner API product brief",
-      "kind": "draft"
+      "label": "Partner API product brief"
     },
     {
       "number": 12,
@@ -296,14 +248,11 @@
       "pillar": "infrastructure-trust",
       "title": "Cloud, DevOps & Infrastructure",
       "statement": "Evaluate deployment, observability and reliability trade-offs against release and recovery needs.",
-      "confirmedByOwner": true,
-      "context": "Owner-confirmed capability + public project foundation",
       "application": "LedgerFlow provides an implementation example involving distinct services and events. The ERP draft defines rollout checks and rollback triggers.",
       "methods": "Deployment strategy · observability planning · feature flags",
       "deliverable": "Release and recovery gates",
       "route": "lab/erp-approval.html#delivery",
-      "label": "Pilot readiness and rollback",
-      "kind": "draft"
+      "label": "Pilot readiness and rollback"
     },
     {
       "number": 13,
@@ -311,14 +260,11 @@
       "pillar": "infrastructure-trust",
       "title": "Data Engineering & Database",
       "statement": "Define data needs, query behavior and integrity at system boundaries.",
-      "confirmedByOwner": true,
-      "context": "Applied engineering",
       "application": "Geospatial work used Spring Boot and PostgreSQL/PostGIS for survey uploads, spatial queries and map visualization.",
       "methods": "SQL · spatial data · validation",
       "deliverable": "Upload-to-query flow",
       "route": "work/geospatial.html",
-      "label": "Geospatial case",
-      "kind": "project"
+      "label": "Geospatial case"
     },
     {
       "number": 14,
@@ -326,14 +272,11 @@
       "pillar": "infrastructure-trust",
       "title": "Security, Privacy & Compliance",
       "statement": "Make access, least privilege, auditability and privacy visible in requirements.",
-      "confirmedByOwner": true,
-      "context": "Professional security contribution + owner-confirmed capability",
       "application": "Implemented role and device ownership checks in Hiro. The ERP draft models audit, sensitive telemetry and authorization failure handling.",
       "methods": "RBAC · authorization rules · data minimization",
       "deliverable": "Role-aware workflow contract",
       "route": "hiro-operations-management-platform.html#architecture",
-      "label": "Hiro permission design",
-      "kind": "professional"
+      "label": "Hiro permission design"
     },
     {
       "number": 19,
@@ -341,14 +284,11 @@
       "pillar": "ai-product",
       "title": "AI Product Management",
       "statement": "Frame AI use cases around decision quality, cost, latency, human review and fallback.",
-      "confirmedByOwner": true,
-      "context": "Academic evidence + draft product exercise",
       "application": "TinyML evaluates a local-versus-cloud inference route. The Workbench AI brief applies explicit gates to a fictional contract-reference suggestion.",
       "methods": "Edge AI · evaluation design · human-in-the-loop",
       "deliverable": "TinyML case and proposed evaluation rubric",
       "route": "work/tinyml.html",
-      "label": "TinyML academic implementation",
-      "kind": "academic"
+      "label": "TinyML academic implementation"
     }
   ],
   "lifecycle": [
@@ -405,8 +345,8 @@
       "Make the workflow and system feedback understandable.",
       "Review offline, invalid, empty and waiting states.",
       "User journey and interface contract",
-      "work/offline-survey.html#artifacts",
-      "Offline journey and feedback"
+      "lab/design-handoff.html",
+      "Design Handoff Hub concept"
     ],
     [
       "Architecture",
@@ -442,11 +382,11 @@
     ],
     [
       "Measurement",
-      "Understand if the workflow became faster or safer.",
+      "Understand whether the release changed user behavior or a business outcome.",
       "Choose comparable cohorts, event denominators and safeguards.",
       "KPI tree and event taxonomy",
-      "lab/erp-approval.html#measurement",
-      "Measurement plan"
+      "approach.html#product-analytics",
+      "Measurement examples across products"
     ],
     [
       "Improvement",
