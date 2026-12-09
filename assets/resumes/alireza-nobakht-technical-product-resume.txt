@@ -16,13 +16,13 @@ Hiromap (Hirongar Pars Company) Sep 2023 - Aug 2026
 Software Developer & Embedded Systems Engineer
 Designed and built offline validation and sync for a Java/Android workflow so field users could correct
 invalid observations on site and sync after reconnecting.
-Defined role-aware ASP.NET Core contracts and gave operations staff a Next.js view of action items
-and service health across inventory, devices, manufacturing and repairs.
+Defined role-aware ASP.NET Core contracts and gave operations staff a Next.js view of action items and
+service health across inventory, devices, manufacturing and repairs.
 Built Spring Boot and PostgreSQL/PostGIS services behind interactive React maps so field users could
 inspect observations by location.
 Ghalamchi Educational Institute Aug 2022 - Jun 2023
-Technical Instructor & Educational Consultant. Designed programming lessons and adapted exercises
-based on learner feedback.
+Technical Instructor & Educational Consultant. Designed programming lessons and adapted exercises based
+on learner feedback.
 Independent Product Work
 Partner API Launch · Independent product simulation
 Prioritized a sandbox and status endpoint before webhooks. Defined acceptance criteria, a stakeholder
