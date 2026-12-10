@@ -85,11 +85,11 @@ def home():
     </article>''')
     decisions = {item["id"]: item for item in DATA["selectedDecisions"]}
     featured = []
-    for key in ("supplier-selection", "field"):
+    for key in ("supplier-selection", "field", "hiro"):
         project, decision = projects[key], decisions[key]
         featured.append(f'''<article>
       <p class="case-company">{e(project["category"])}</p>
-      <h3><a href="{e(project["route"])}#decision">{e(decision["title"])}</a></h3>
+      <h3><a href="{e(project["route"])}">{e(decision["title"])}</a></h3>
       <p>{e(decision["summary"])}</p>
     </article>''')
     stack_links = "".join(
@@ -247,7 +247,7 @@ def case_page(project):
         art = diagram + art
     if example := project.get("acceptance"):
         art += f'<p class="note"><strong>Illustrative acceptance criterion.</strong> {e(example)}</p>'
-    result_label = "Delivered" if project["type"] == "Professional work" else "Built"
+    result_label = project.get("proofLabel", "Delivered" if project["type"] == "Professional work" else "Built")
     copy = {
         "scope": f'<p>{e(project["problem"])}</p><p><strong>Users.</strong> {e(project["users"])}</p>',
         "requirements": f'<p>{e(project["constraints"])}</p>',

@@ -2,7 +2,7 @@
   "profile": {
     "name": "Alireza Nobakht",
     "role": "Technical Product Manager & Backend Developer",
-    "summary": "I define how operational software should work, from supplier awards in ERP to field data capture without a connection. I turn workflow rules into testable requirements and bring 3+ years of engineering experience building the C#/.NET and Java backends behind them.",
+    "summary": "I turn operational workflows into testable product requirements and build the C#/.NET and Java services behind them. I bring 3+ years of engineering experience across ERP and field software.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
     "url": "https://alirezanobakht.cv/",
@@ -91,8 +91,9 @@
       "short": "Top Tec · MVM Group",
       "start": "Aug 2026",
       "end": "Present",
-      "case": "supplier-selection",
-      "caseLabel": "supplier selection",
+      "resumeLinks": {
+        "supplier selection": "supplier-selection"
+      },
       "web": "I translate changes to engineering and commercial workflows into application behavior. I trace the affected process steps and rules, then implement the corresponding C# API and persistence changes.",
       "resume": [
         "Turned commercial requirements into two supplier selection paths: a shared award across requests or a separate choice per request. Built candidate filters and validated both paths in C#/.NET.",
@@ -114,15 +115,18 @@
       "title": "Software Developer & Embedded Systems Engineer",
       "company": "Hiromap (Hirongar Pars Company)",
       "short": "Hiromap · Hirongar Pars Company",
-      "case": "field",
-      "caseLabel": "offline validation and sync",
+      "resumeLinks": {
+        "ERP workflow design": "hiro",
+        "offline validation and sync": "field",
+        "Spring Boot and PostgreSQL/PostGIS APIs": "geo"
+      },
       "start": "Sep 2023",
       "end": "Aug 2026",
       "web": "I contributed to the design of the company ERP, management tools and user-facing workflows. My work spanned operational rules and access, the Next.js management dashboard, and Java services and Android tools for field teams.",
       "resume": [
-        "Designed offline validation and sync so surveyors could correct invalid observations on site. Built local validation and storage in Java/Android and synchronized records when connectivity returned.",
-        "Defined which actions users could take by role and device ownership. Enforced those rules in ASP.NET Core and surfaced pending work and service health in Next.js.",
-        "Built Spring Boot and PostgreSQL/PostGIS APIs for ingesting and querying survey data that field teams reviewed in interactive React maps."
+        "Contributed to ERP workflow design by defining who could act by role and device ownership. Enforced the rules in ASP.NET Core and connected the dashboard so operations staff could see pending work and service health.",
+        "Designed offline validation and sync so surveyors could correct invalid observations on site. Built on-device validation and storage in Java/Android and synced records on reconnect.",
+        "Built Spring Boot and PostgreSQL/PostGIS APIs for survey data ingestion and spatial queries. Field teams could find and review observations by location on a React map."
       ],
       "details": [
         [
@@ -258,7 +262,7 @@
       "constraints": "Reviewers needed to filter eligible candidates by product, supplier and prior offer. The workflow also needed validation that accounted for whether the reviewer was making a shared award or a request-specific selection.",
       "decision": "Offer two decision paths: apply one award across requests, or record a supplier choice per request.",
       "alternative": "A shared-award-only workflow would be simpler but would leave no direct way to represent requests needing different suppliers. A request-only flow would force reviewers to repeat the choice when one award covers the group.",
-      "contribution": "I implemented the selection workflow in C#/.NET, including candidate queries, filters and validation for shared and request-specific decisions.",
+      "contribution": "I mapped the commercial requirements to two selection paths and implemented how each was checked in C#/.NET. That included the candidate queries, filters and validation rules for shared and request-specific awards.",
       "artifact": [
         ["Candidate review", "Find the offers relevant to the decision", "Filter candidates by product, supplier or prior offer"],
         ["Shared award", "Use one selection when the requests can be handled together", "Apply one award across the requests"],
@@ -267,7 +271,8 @@
       ],
       "acceptance": "A reviewer can make one shared award or select different eligible candidates for separate requests, subject to the validation rules for that path.",
       "solution": "Candidate queries and filters narrow the set of offers under consideration. The selection workflow applies the shared or request-specific choice and validates the submission before it is accepted.",
-      "proof": "The implemented workflow supports shared and request-specific decisions, with validation and candidate filters.",
+      "proof": "Both award paths were merged with candidate filtering and validation for each.",
+      "proofLabel": "Merged",
       "outcome": "The code was merged with both decision paths implemented. The result documented here is the supported workflow behavior.",
       "reflection": "The decision model needs to represent the reviewer’s intent. The workflow is easier to understand when the two paths are explicit and the same mode is reflected in selection and validation.",
       "measure": "After rollout, compare time to review a group of requests and the share of submissions that need correction. Segment by award mode and check which validation rules account for the most corrections.",
@@ -281,14 +286,14 @@
       "type": "Professional work",
       "role": "Software developer contributing to product design, backend and interface integration",
       "stack": "C#/.NET · ASP.NET Core · SQL Server · React/Next.js integration",
-      "lede": "Designing a company ERP and connecting how managers oversee operations with how users carry out the work.",
-      "proof": "Operations staff could see action items and service health. API actions were checked against role and device ownership.",
+      "lede": "Give operations staff one place to see pending work, and make it clear which actions each user can take.",
+      "proof": "Operations staff could see pending work and service health in one dashboard. The API checked which actions users could take by role and device ownership.",
       "problem": "The company needed an ERP that reflected how it managed devices, inventory, manufacturing and repairs. Managers needed a view of work in each area. Operational users needed actions and feedback that matched their role, including in Android flows that used some of the same backend domains.",
       "constraints": "The platform needed to respect role-based permissions and device ownership while surfacing operational information through an admin dashboard. Customer-facing Android flows also depended on some of the same backend domains.",
-      "contribution": "I contributed to the ERP and the design of both management and user-facing workflows across devices, manufacturing, stores, inventory and repairs. I defined backend contracts and access rules, implemented SQL Server data access, and connected the Next.js management dashboard to the operational data it needed.",
-      "decision": "Give managers visibility into pending work and service health. Give users actions that fit their role and device ownership. Enforce the shared workflow rules in the API across management and user-facing clients.",
+      "contribution": "I helped design management and user workflows for inventory, devices, manufacturing and repairs. My part was defining access rules and API contracts, implementing SQL Server data access, and connecting pending work and service health to the Next.js dashboard.",
+      "decision": "Show pending work and service health in one management view. Define permitted actions by role and device ownership and enforce them at the API boundary for both management and user-facing clients.",
       "solution": "ASP.NET Core and SQL Server support domain workflows and admin APIs. Dapper-backed data access and MediatR command/query handlers structure the application path. Next.js dashboard integration surfaces action items, trends and service health. Backend authorization controls which actions each role can take.",
-      "outcome": "The admin dashboard gave operations teams one view of the work that needed attention and the state of each domain.",
+      "outcome": "Operations staff could see items that needed attention and service health in one view across devices, inventory, manufacturing and repairs. The same API rules checked whether a user could act on a record regardless of which client sent the request.",
       "resume": "Designed backend contracts, role-based permissions, and dashboard integration for an enterprise operations platform.",
       "diagram": [
         [
@@ -528,7 +533,7 @@
       "type": "Personal project",
       "url": "https://github.com/alirezanobakht2004/ledgerflow-cqrs-backend",
       "lede": "Modeled orders, wallet activity, and audit events with RabbitMQ and separate read and write models.",
-      "resume": "Built a Dockerized .NET CQRS reference system with transactional writes, MongoDB read projections and RabbitMQ integration events."
+      "resume": "Built a Dockerized .NET CQRS backend with SQL Server writes, MongoDB projections, RabbitMQ events and xUnit tests for order and wallet rules."
     },
     {
       "id": "diagnostics",
@@ -789,9 +794,9 @@
     },
     {
       "id": "hiro",
-      "title": "Make access rules part of the API contract",
+      "title": "Define who can act and surface pending work",
       "lens": "Product behavior",
-      "summary": "I implemented role and device-ownership checks alongside dashboard integration so operations users could see work in context while the API enforced access."
+      "summary": "I defined who could act by role and device ownership and connected the dashboard so operations staff could see pending work and service health."
     },
     {
       "id": "tender",

@@ -23,6 +23,11 @@ PRACTICES = (
 
 
 def expertise_page():
+    from product import PRODUCT
+
+    engineering_cases = {item["id"]: item for item in PRODUCT["engineering"]}
+    ledger = engineering_cases["ledger"]
+    geo = engineering_cases["geo"]
     stacks = ''.join(
         f'<section id="{e(stack["id"])}"><h2>{e(stack["title"])}</h2><p>{e(stack["details"])}</p>'
         + ''.join(f'<a href="{e(url)}">{e(label)}</a>' for label, url in stack["evidence"]) + '</section>'
@@ -36,8 +41,25 @@ def expertise_page():
     )
     return site_page(ENGINEERING, f'Engineering Expertise | {PROFILE["name"]}',
         "C#/.NET and Java/Spring Boot backend engineering, React/Next.js integration, and system design evidence.", f'''
-<div class="shell interior">{crumb(ENGINEERING, "Engineering")}
-{intro("Engineering expertise", "I build services in .NET and Java and connect them to React and Next.js interfaces. These projects show how I translate user actions into contracts, data and failure behavior.")}
+<div class="shell interior engineering-page">{crumb(ENGINEERING, "Engineering")}
+{intro("Backend engineering", "I build C#/.NET and Java services for business rules, operational data and field workflows.")}
+<section class="engineering-proof" aria-labelledby="engineering-proof-title">
+  <h2 id="engineering-proof-title">Selected backend work</h2>
+  <div class="evidence-grid">
+    <article class="evidence-item">
+      <p class="case-company">C#/.NET · Public independent project</p>
+      <h3><a href="{e(ledger["route"])}">LedgerFlow CQRS Backend</a></h3>
+      <p>Built the .NET write path, RabbitMQ integration and MongoDB projections. The source includes Docker setup and xUnit tests for order and wallet rules.</p>
+      <a class="plain-link" href="{e(ledger["url"])}">View source on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="evidence-item">
+      <p class="case-company">Java/Spring Boot · Professional work</p>
+      <h3><a href="{e(geo["route"])}">Field Operations &amp; Geospatial Data Platform</a></h3>
+      <p>Built APIs for survey intake and spatial queries with Spring Boot and PostGIS, then connected the results to React map layers.</p>
+      <a class="plain-link" href="{e(geo["route"])}#contribution">See my Java contribution <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</section>
 <nav id="stacks" class="quick-links" aria-label="Jump to a stack">
   {stack_links}
 </nav>

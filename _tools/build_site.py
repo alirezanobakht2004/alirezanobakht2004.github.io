@@ -28,16 +28,18 @@ def resume():
       <li><a href="{e(PROFILE["github"])}">GitHub</a></li>
       <li><a href="{e(BASE)}">Portfolio</a></li>'''
     roles = []
+    project_routes = {item["id"]: item["route"] for item in PRODUCT["engineering"]}
+    project_routes.update({item["id"]: item["route"] for item in CASE_STUDIES + DATA["labs"]})
     for position, role in enumerate(DATA["experience"]):
         descriptions = [e(item) for item in role["resume"]]
-        if case_id := role.get("case"):
-            project = PROJECTS[case_id]
-            case_url = e(urljoin(BASE, project["route"]))
-            label = e(role["caseLabel"])
-            for index, description in enumerate(descriptions):
-                if label in description:
-                    descriptions[index] = description.replace(label, f'<a class="evidence-link" href="{case_url}">{label}</a>', 1)
-                    break
+        for phrase, case_id in role.get("resumeLinks", {}).items():
+            label = e(phrase)
+            index = next((i for i, description in enumerate(descriptions) if label in description), None)
+            if index is None:
+                raise ValueError(f'Resume link text "{phrase}" is missing from {role["id"]}.')
+            case_url = e(urljoin(BASE, project_routes[case_id]))
+            link = f'<a class="evidence-link" href="{case_url}">{label}</a>'
+            descriptions[index] = descriptions[index].replace(label, link, 1)
         if position < 2:
             bullets = "".join(f"<li>{item}</li>" for item in descriptions)
             body = f'<p class="organization">{e(role["title"])}</p><ul>{bullets}</ul>'
@@ -47,8 +49,6 @@ def resume():
   <div class="entry-heading"><h3>{e(role["company"])}</h3><span class="date">{e(dates(role))}</span></div>
   {body}
 </article>''')
-    project_routes = {item["id"]: item["route"] for item in PRODUCT["engineering"]}
-    project_routes.update({item["id"]: item["route"] for item in CASE_STUDIES + DATA["labs"]})
     project_details = PROJECTS | {item["id"]: item for item in DATA["labs"]}
     projects = []
     for key in DATA["resumeProjects"]:

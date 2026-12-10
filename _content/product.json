@@ -574,6 +574,10 @@
           "A shared model is simpler initially. Separate projections are useful when the read shape differs materially, but consumers need a way to reason about stale data and delayed updates."
         ],
         [
+          "Testing and local verification",
+          "The repository includes xUnit tests for order totals, payment status and wallet debits, including insufficient funds. The Docker quickstart documents how to create and pay an order and inspect its projected read model locally."
+        ],
+        [
           "What I would measure",
           "Projection lag, replay and duplicate behavior, and the time it takes a consumer to understand inconsistent read states."
         ]

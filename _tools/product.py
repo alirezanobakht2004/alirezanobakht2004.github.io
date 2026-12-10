@@ -171,7 +171,10 @@ def competency_links(keys, route):
 
 def engineering_page(item):
     route = item["route"]
-    copy = "".join(f'<section><h2>{e(title)}</h2><p>{e(body)}</p></section>' for title, body in item["sections"])
+    sections = []
+    for title, body in item["sections"]:
+        fragment = ' id="contribution"' if title == "My contribution" else ""
+        sections.append(f'<section{fragment}><h2>{e(title)}</h2><p>{e(body)}</p></section>')
     interface = (
         f'<section id="interface"><h2>React interface integration</h2><p>{e(item["interface"])}</p></section>'
         if "interface" in item else ""
@@ -182,7 +185,7 @@ def engineering_page(item):
 {intro(item["title"],item["lede"],item["classification"])}
 <p class="note"><strong>Engineering foundation.</strong> {e(item["stack"])}</p>
 {flow(item["flow"], "Conceptual view of the implemented system.")}
-<div class="story readable">{interface}{copy}</div>
+<div class="story readable">{interface}{''.join(sections)}</div>
 <nav class="actions related-competencies" aria-label="Related competencies">{competency_links(item["competencies"], route)}</nav>
 <div class="actions">{public}<a href="index.html">All work</a></div></div>''')
 
