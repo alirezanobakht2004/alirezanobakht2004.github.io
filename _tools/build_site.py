@@ -82,17 +82,22 @@ def resume():
     </div>
   </nav>
   <main id="home" class="resume">
-    <header class="resume-header"><h1>{e(PROFILE["name"])}</h1>
-      <p class="role">{e(PROFILE["role"])}</p>
+    <header class="resume-header">
+      <div class="resume-identity">
+        <h1>{e(PROFILE["name"])}</h1>
+        <p class="role">{e(PROFILE["role"])}</p>
+      </div>
       <ul class="contact" aria-label="Contact and profiles">{contact}</ul>
     </header>
-    <section class="profile-summary" aria-labelledby="profile-title"><h2 id="profile-title">Profile</h2><p>{e(PROFILE["summary"])}</p></section>
+    <section class="profile-summary" aria-label="Profile"><p>{e(PROFILE["summary"])}</p></section>
     <section aria-labelledby="experience"><h2 id="experience">Professional Experience</h2>{''.join(roles)}</section>
-    <section aria-labelledby="projects"><h2 id="projects">Independent Product Work</h2>{''.join(projects)}</section>
-    <section class="skills" aria-labelledby="skills"><h2 id="skills">Skills</h2>{skill_lines(DATA["resumeCompetencies"])}</section>
-    <section class="education" aria-labelledby="education"><h2 id="education">Education &amp; Research</h2>{degrees}
-      <p><strong>Research.</strong> <a href="{e(research["url"])}">TinyML edge-cloud inference</a> · {publications}</p>
-    </section>
+    <section aria-labelledby="projects"><h2 id="projects">Independent Projects</h2>{''.join(projects)}</section>
+    <div class="resume-details">
+      <section class="skills" aria-labelledby="skills"><h2 id="skills">Skills</h2>{skill_lines(DATA["resumeCompetencies"])}</section>
+      <section class="education" aria-labelledby="education"><h2 id="education">Education &amp; Research</h2>{degrees}
+        <p><strong>Research.</strong> <a href="{e(research["url"])}">TinyML edge-cloud inference</a> · {publications}</p>
+      </section>
+    </div>
   </main>
 </body>
 </html>
@@ -117,15 +122,16 @@ def redirect():
 def social():
     return f'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><title>{e(PROFILE["name"])} social preview</title>
+<link rel="stylesheet" href="../css/type.css">
 <style>
-*{{box-sizing:border-box}}body{{margin:0;background:#16332e;color:#fcf9f2;font:23px/1.4 "Segoe UI",system-ui,sans-serif}}
-main{{width:1200px;height:630px;padding:62px;display:grid;grid-template-columns:1fr 315px;gap:48px;align-items:center;border-top:8px solid #e8b47c}}
-h1{{font-family:Georgia,serif;font-size:65px;line-height:1.02;letter-spacing:-.05em;margin:12px 0 23px;text-wrap:balance}}
-small{{color:#f4bf86;font-weight:650;letter-spacing:.045em}}p{{color:#d2ded7;margin:0}}
-.specialization{{margin-top:12px;color:#f4bf86}}
-img{{display:block;width:315px;height:397px;object-fit:cover;object-position:63% 20%;border-radius:10px}}
+*{{box-sizing:border-box}}body{{margin:0;color:#fff8ec;font:23px/1.4 "Source Sans 3","Segoe UI",system-ui,sans-serif}}
+main{{width:1200px;height:630px;padding:62px;display:grid;grid-template-columns:1fr 315px;gap:48px;align-items:center;background:linear-gradient(115deg,#112521 40%,#213b32);border-top:6px solid #efb882}}
+h1{{font-family:"Source Serif 4",Georgia,serif;font-size:76px;font-weight:500;line-height:1.02;letter-spacing:-.055em;margin:14px 0 26px}}
+small{{color:#efb882;font-size:23px;font-weight:600}}p{{color:#d1ddd5;margin:0}}
+.specialization{{margin-top:24px;border-top:1px solid #53655c;padding-top:12px}}
+img{{display:block;width:315px;height:363px;object-fit:cover;object-position:right 20%;border-top:3px solid #efb882}}
 </style>
-<main><div><small>{e(PROFILE["name"])}</small><h1>{e(PROFILE["role"])}</h1><p>{e(PROFILE["support"])}</p><p class="specialization">C#/.NET · Java/Spring Boot · React/Next.js</p></div>
+<main><div><small>{e(PROFILE["role"])}</small><h1>{e(PROFILE["name"])}</h1><p>{e(PROFILE["support"])}</p><p class="specialization">C#/.NET · Java/Spring Boot · React/Next.js</p></div>
 <img src="../{e(PROFILE["photo"])}" alt=""></main></html>
 '''
 

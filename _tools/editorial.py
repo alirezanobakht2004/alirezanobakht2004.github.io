@@ -83,6 +83,15 @@ def home():
       <p>{e(item["summary"])}</p>
       <p class="project-detail">{e(project["stack"])}</p>
     </article>''')
+    decisions = {item["id"]: item for item in DATA["selectedDecisions"]}
+    featured = []
+    for key in ("supplier-selection", "field"):
+        project, decision = projects[key], decisions[key]
+        featured.append(f'''<article>
+      <p class="case-company">{e(project["category"])}</p>
+      <h3><a href="{e(project["route"])}#decision">{e(decision["title"])}</a></h3>
+      <p>{e(decision["summary"])}</p>
+    </article>''')
     stack_links = "".join(
         f'<a href="engineering.html#{e(stack["id"])}">{e(stack["label"])}</a>'
         for stack in DATA["engineeringStacks"]
@@ -92,28 +101,35 @@ def home():
   <div><p>{e(story["context"])}</p><p>{e(story["practice"])}</p>
     <a class="plain-link" href="{e(story["route"])}">{e(story["label"])} <span aria-hidden="true">→</span></a></div>
 </article>''' for story in DATA["practiceStories"])
-    return site_page("", f'{PROFILE["name"]} | {PROFILE["role"]}', PROFILE["intake"], f'''
-<section class="shell hero" id="home" aria-labelledby="hero-title">
+    return site_page("", f'{PROFILE["name"]} | {PROFILE["role"]}', PROFILE["summary"], f'''
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="shell hero-layout">
   <div class="hero-intro">
-    <h1 id="hero-title">{e(PROFILE["name"])}</h1>
     <p class="hero-role">{e(PROFILE["role"])}</p>
-    <p class="hero-lede">{e(PROFILE["intake"])}</p>
-    <nav class="stack-links" aria-label="Engineering stacks">{stack_links}</nav>
+    <h1 id="hero-title">{e(PROFILE["name"])}</h1>
+    <p class="hero-lede">{e(PROFILE["summary"])}</p>
     <div class="actions">
-      <a class="button primary" href="#skills">Read how I work</a>
-      <a class="button secondary" href="{RESUME}.pdf" download>Download resume</a>
+      <a class="button primary" href="#product-decisions">Product case studies <span aria-hidden="true">↓</span></a>
+      <a class="button secondary" href="engineering.html">Backend work <span aria-hidden="true">↗</span></a>
+      <a class="hero-resume" href="{RESUME}.pdf" download>Download resume</a>
     </div>
-    <p class="hero-availability">{e(PROFILE["availability"])}</p>
+    <nav class="stack-links" aria-label="Engineering stacks">{stack_links}</nav>
   </div>
   <figure class="hero-portrait">
     <img src="{e(PROFILE["photo"])}" width="1200" height="1200" fetchpriority="high" alt="Portrait of {e(PROFILE["name"])}">
+    <figcaption>{e(PROFILE["location"])}</figcaption>
   </figure>
+  </div>
+</section>
+<section class="shell decision-feature" id="product-decisions" aria-labelledby="decision-feature-title">
+  <div class="section-head"><h2 id="decision-feature-title">Product decisions in practice</h2><a class="plain-link" href="work/index.html#decisions">All case studies <span aria-hidden="true">→</span></a></div>
+  <div class="decision-feature-grid">{''.join(featured)}</div>
 </section>
 <section class="shell section home-practice" id="skills" aria-labelledby="practice-title">
   <div class="section-head"><h2 id="practice-title">How I work</h2><a class="plain-link" href="competencies.html">Skills and evidence <span aria-hidden="true">→</span></a></div>
   {stories}
 </section>
-<section class="shell section home-work" id="product-decisions" aria-labelledby="projects">
+<section class="shell section home-work" aria-labelledby="projects">
   <div class="section-head"><h2 id="projects">Selected work</h2><a class="plain-link" href="work/index.html#decisions">All case studies <span aria-hidden="true">→</span></a></div>
   <div class="evidence-grid">{''.join(cards)}</div>
   <a class="plain-link" id="experience" href="experience.html">See professional experience <span aria-hidden="true">→</span></a>

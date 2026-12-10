@@ -60,7 +60,7 @@ def check_content():
     profile = DATA["profile"]
     for key in ("name", "role", "summary", "email", "url", "resume"):
         assert profile.get(key), f"Missing profile field {key}"
-    assert profile["role"] == "Technical Product Manager & Backend Engineer"
+    assert profile["role"] == "Technical Product Manager & Backend Developer"
     assert [stack["id"] for stack in DATA["engineeringStacks"]] == ["dotnet", "java", "react"]
     assert all(stack["evidence"] for stack in DATA["engineeringStacks"])
     for collection in ("experience", "projects", "labs"):

@@ -1,9 +1,8 @@
 {
   "profile": {
     "name": "Alireza Nobakht",
-    "role": "Technical Product Manager & Backend Engineer",
-    "intake": "I shape software products from the user workflow to the systems behind it. I turn ambiguous needs into testable requirements, make trade-offs about what to ship, and build the APIs and integrations that support it.",
-    "summary": "Backend engineer with 3+ years building software for operations and field teams. I turn workflow needs into testable product requirements, weigh scope against technical constraints, and build the .NET and Java services behind them.",
+    "role": "Technical Product Manager & Backend Developer",
+    "summary": "I define how operational software should work, from supplier awards in ERP to field data capture without a connection. I turn workflow rules into testable requirements and bring 3+ years of engineering experience building the C#/.NET and Java backends behind them.",
     "email": "alireza.nobakht2004@gmail.com",
     "location": "Tehran, Iran",
     "url": "https://alirezanobakht.cv/",
@@ -12,8 +11,8 @@
     "photo": "assets/images/full_profile.webp",
     "resume": "assets/resumes/alireza-nobakht-technical-product-resume",
     "social": "assets/images/social-preview.png",
-    "support": "Product requirements, delivery and hands-on engineering",
-    "availability": "Seeking Technical Product Manager roles. Also open to backend engineering."
+    "support": "Product requirements, prioritization and delivery",
+    "availability": "Open to Technical Product Manager and Backend Developer roles."
   },
   "practiceStories": [
     {
@@ -96,8 +95,8 @@
       "caseLabel": "supplier selection",
       "web": "I translate changes to engineering and commercial workflows into application behavior. I trace the affected process steps and rules, then implement the corresponding C# API and persistence changes.",
       "resume": [
-        "Implemented supplier selection in C#/.NET so commercial reviewers can choose one supplier across requests or decide per request. Added candidate filters and validation for both paths.",
-        "Translate engineering and commercial rules into ASP.NET Core features for an EPC ERP, tracing each change to the workflows and records it affects in EF Core and SQL Server."
+        "Turned commercial requirements into two supplier selection paths: a shared award across requests or a separate choice per request. Built candidate filters and validated both paths in C#/.NET.",
+        "Map engineering and commercial rules to ERP workflows, then implement the affected ASP.NET Core APIs and data changes in EF Core and SQL Server."
       ],
       "details": [
         [
@@ -121,9 +120,9 @@
       "end": "Aug 2026",
       "web": "I contributed to the design of the company ERP, management tools and user-facing workflows. My work spanned operational rules and access, the Next.js management dashboard, and Java services and Android tools for field teams.",
       "resume": [
-        "Designed and built offline validation and sync for a Java/Android workflow so field users could correct invalid observations on site and sync after reconnecting.",
-        "Defined role-aware ASP.NET Core contracts and gave operations staff a Next.js view of action items and service health across inventory, devices, manufacturing and repairs.",
-        "Built Spring Boot and PostgreSQL/PostGIS services behind interactive React maps so field users could inspect observations by location."
+        "Designed offline validation and sync so surveyors could correct invalid observations on site. Built local validation and storage in Java/Android and synchronized records when connectivity returned.",
+        "Defined which actions users could take by role and device ownership. Enforced those rules in ASP.NET Core and surfaced pending work and service health in Next.js.",
+        "Built Spring Boot and PostgreSQL/PostGIS APIs for ingesting and querying survey data that field teams reviewed in interactive React maps."
       ],
       "details": [
         [
@@ -548,7 +547,7 @@
   ],
   "resumeProjects": [
     "api",
-    "design-handoff"
+    "ledger"
   ],
   "research": {
     "title": "Adaptive Edge–Cloud Intelligent System Based on TinyML",
@@ -786,7 +785,7 @@
       "id": "supplier-selection",
       "title": "Support shared and request-specific awards",
       "lens": "Commercial decision workflows",
-      "summary": "I implemented supplier selection in two modes, with candidate filters and validation for each decision path."
+      "summary": "Commercial reviewers can award one supplier across related requests or choose a supplier per request. I implemented both paths with candidate filters and validation."
     },
     {
       "id": "hiro",
@@ -810,7 +809,7 @@
       "id": "field",
       "title": "Give users feedback without a connection",
       "lens": "UX and reliability",
-      "summary": "I added on-device validation and persistence so users could correct data at capture time and synchronize it later."
+      "summary": "Surveyors can correct invalid observations before leaving the site. I built validation and storage on the device, with sync when connectivity returns."
     }
   ]
 }

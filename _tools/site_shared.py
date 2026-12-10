@@ -111,9 +111,13 @@ def header(route):
     return f'''<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/">{e(PROFILE["name"])}</a>
+    <a class="brand" href="/" aria-label="{e(PROFILE["name"])} home"><span class="brand-mark" aria-hidden="true">AN</span><span>{e(PROFILE["name"])}</span></a>
     <nav class="main-nav" aria-label="Main navigation">{links}</nav>
-    <a class="header-resume" href="{p}{RESUME}.html">Resume</a>
+    <a class="header-resume" href="{p}{RESUME}.html">Resume <span aria-hidden="true">↗</span></a>
+    <details class="mobile-nav">
+      <summary>Menu</summary>
+      <nav aria-label="Main navigation">{links}</nav>
+    </details>
   </div>
 </header>'''
 
